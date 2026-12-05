@@ -30,3 +30,9 @@ playwright-report/
 test-results/
 .wrangler/
 .dev.vars
+
+# Lighthouse: commit only the summary and two sample HTML reports (regenerate with npm run lighthouse)
+docs/lighthouse/*
+!docs/lighthouse/README.md
+!docs/lighthouse/home-mobile.html
+!docs/lighthouse/pd-meter-mobile.html

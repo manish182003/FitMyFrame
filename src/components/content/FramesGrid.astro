@@ -124,6 +124,7 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
   <div class="mt-4">
     <AffiliateDisclosure />
   </div>
+  <h2 class="sr-only">Matching frames</h2>
   <ul data-finder-list class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {frames.map((f) => (
       <FrameCard frame={f} />
