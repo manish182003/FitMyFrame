@@ -25,6 +25,7 @@ test.describe('camera tools', () => {
   });
 
   test('reports no face in a photo without a face (runs the real model locally)', async ({ page }) => {
+    test.setTimeout(120_000); // loads the real face model; slow when many workers run in parallel
     const requests: string[] = [];
     page.on('request', (r) => {
       if (r.method() !== 'GET') requests.push(`${r.method()} ${r.url()}`);

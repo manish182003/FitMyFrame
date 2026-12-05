@@ -24,6 +24,20 @@ const PAGES = [
   '/terms/',
   '/affiliate-disclosure/',
   '/medical-disclaimer/',
+  '/how-it-works/',
+  '/try-on/',
+  '/how-to-read-glasses-prescription/',
+  '/glasses-to-contacts-calculator/',
+  '/best-glasses-for-round-face/',
+  '/hairstyles-for-square-face/',
+  '/beard-styles-for-oval-face/',
+  '/guides/',
+  '/guides/2/',
+  '/guides/category/pd-prescription/',
+  '/guides/how-to-tell-if-glasses-fit/',
+  '/dual-pd-vs-single-pd/',
+  '/how-to-measure-pd-at-home/',
+  '/embed/',
 ];
 
 test.describe('page basics', () => {
