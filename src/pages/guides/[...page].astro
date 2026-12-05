@@ -3,6 +3,8 @@
 import type { GetStaticPaths, PaginateFunction } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideList from '../../components/content/GuideList.astro';
+import FaqBlock from '../../components/content/FaqBlock.astro';
+import { faqPage } from '../../lib/seo/schema';
 import { GUIDES_PER_PAGE, getGuides, type Guide } from '../../lib/guides';
 import { guidePath } from '../../lib/seo/routes';
 import { absoluteUrl, ogImageFor } from '../../lib/seo/meta';
@@ -20,7 +22,25 @@ const { page } = Astro.props as {
 };
 const path = page.currentPage === 1 ? '/guides/' : `/guides/${page.currentPage}/`;
 const suffix = page.currentPage > 1 ? ` – page ${page.currentPage}` : '';
+const faq =
+  page.currentPage === 1
+    ? [
+        {
+          q: 'Who writes the FitMyFrames guides?',
+          a: 'The FitMyFrames Editorial Team. Every health figure is checked against the source listed at the bottom of the guide, and each guide shows when it was last updated. A medical review by a licensed eye care professional is planned; until then, guides are marked “Medical review: pending”.',
+        },
+        {
+          q: 'Are the guides a substitute for an eye exam?',
+          a: 'No. They explain measurements and how to shop for glasses. For a strong prescription, progressives, prism or a child’s glasses, see an optician or optometrist.',
+        },
+        {
+          q: 'Do you earn money from the guides?',
+          a: 'Some guides link to stores, and we may earn a commission when you buy through those links. That never changes what the guides say or what our tools measure. See our affiliate disclosure.',
+        },
+      ]
+    : [];
 const jsonLd = [
+  faq.length ? faqPage(faq) : null,
   {
     '@type': 'CollectionPage',
     name: `Glasses fit guides${suffix}`,
@@ -40,16 +60,27 @@ const jsonLd = [
 
 <BaseLayout
   title={`Glasses Guides: Fit, PD, Prescriptions${suffix}`}
-  description="Practical, sourced guides to buying glasses that fit: face shape, PD and prescriptions, frame sizing and ordering online without mistakes."
+  description={
+    page.currentPage === 1
+      ? 'Practical, sourced guides to buying glasses that fit: face shape, PD and prescriptions, frame sizing and ordering online without mistakes.'
+      : `More sourced guides on glasses fit, PD, prescriptions and buying online – page ${page.currentPage} of ${page.lastPage}.`
+  }
   path={path}
   ogImage={ogImageFor('/guides/')}
   crumbs={[{ name: 'Guides', path: '/guides/' }]}
   jsonLd={jsonLd}
 >
   <GuideList
-    h1="Glasses guides"
+    h1={`Glasses guides${suffix}`}
     intro="Clear, sourced answers about glasses fit: what your numbers mean, how to measure your PD, how to pick a frame size and how to order online without getting it wrong."
     guides={page.data}
     page={{ current: page.currentPage, last: page.lastPage, prev: page.url.prev, next: page.url.next }}
   />
+  {faq.length > 0 && (
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <FaqBlock faq={faq} />
+      </div>
+    </div>
+  )}
 </BaseLayout>

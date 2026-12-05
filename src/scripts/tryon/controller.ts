@@ -473,6 +473,13 @@ export function initTryOn(root: HTMLElement): void {
     snapshotUrl = null;
     snapBox.hidden = true;
     $<HTMLImageElement>('[data-snapshot-img]')!.removeAttribute('src');
+    $('[data-snapshot-download]')?.remove();
+  };
+  const downloadLink = () => {
+    const tpl = $<HTMLTemplateElement>('[data-snapshot-download-tpl]')!;
+    const a = tpl.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
+    tpl.after(a);
+    return a;
   };
   $('[data-action="discard"]')!.addEventListener('click', () => {
     discard();
@@ -500,7 +507,7 @@ export function initTryOn(root: HTMLElement): void {
         discard();
         snapshotUrl = URL.createObjectURL(blob);
         $<HTMLImageElement>('[data-snapshot-img]')!.src = snapshotUrl;
-        const a = $<HTMLAnchorElement>('[data-snapshot-download]')!;
+        const a = downloadLink();
         a.href = snapshotUrl;
         a.download = `fitmyframes-try-on-${current.sel}.jpg`;
         snapBox.hidden = false;

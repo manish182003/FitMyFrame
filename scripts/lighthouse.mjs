@@ -19,6 +19,14 @@ const PAGES = [
   { path: '/average-pupillary-distance/', name: 'average-pd' },
   { path: '/glasses-size-calculator/', name: 'size-calculator' },
   { path: '/frames/', name: 'frames' },
+  { path: '/try-on/', name: 'try-on' },
+  { path: '/how-to-read-glasses-prescription/', name: 'rx-reader' },
+  { path: '/glasses-to-contacts-calculator/', name: 'contacts-calculator' },
+  { path: '/best-glasses-for-round-face/', name: 'best-glasses-round' },
+  { path: '/hairstyles-for-oval-face/', name: 'hairstyles-oval' },
+  { path: '/guides/', name: 'guides' },
+  { path: '/guides/how-to-tell-if-glasses-fit/', name: 'guide-fit-checklist' },
+  { path: '/how-it-works/', name: 'how-it-works' },
 ];
 
 if (!fs.existsSync('dist/index.html')) {

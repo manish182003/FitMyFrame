@@ -242,7 +242,10 @@ const btn =
             <option value={s}>{SHAPE_LABELS[s]} face</option>
           ))}
         </select>
-        <a href="/face-shape-detector/" class="text-link underline underline-offset-4">
+        <a
+          href="/face-shape-detector/"
+          class="inline-flex min-h-6 items-center text-link underline underline-offset-4"
+        >
           Not sure? Check your face shape
         </a>
       </div>
@@ -364,13 +367,16 @@ const btn =
         Saved only on this device until you close the page. Nothing is uploaded.
       </p>
       <div class="mt-3 flex flex-wrap gap-2">
-        <a
-          data-snapshot-download
-          download="fitmyframes-try-on.jpg"
-          class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
-        >
-          Download
-        </a>
+        <!-- Added by the script only when a snapshot exists, so the page never has a link without a URL. -->
+        <template data-snapshot-download-tpl>
+          <a
+            data-snapshot-download
+            download="fitmyframes-try-on.jpg"
+            class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
+          >
+            Download
+          </a>
+        </template>
         <button
           type="button"
           data-action="discard"

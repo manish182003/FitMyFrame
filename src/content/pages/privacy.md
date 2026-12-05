@@ -11,7 +11,19 @@ faq:
     a: "In your browser’s local storage on this device only. We cannot see them. Delete them with the “Delete from this device” button on your Fit Profile, or by clearing your browser’s site data."
   - q: "How do I change my cookie choice?"
     a: "Click “Cookie settings” in the footer of any page and choose Accept or Reject. Your choice is saved in your browser."
-sources: []
+sources:
+  - title: "Face landmark detection guide (MediaPipe Face Landmarker)"
+    url: "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker"
+    publisher: "Google AI Edge"
+    note: "The on-device face model our camera tools run in your browser."
+  - title: "Consent mode overview"
+    url: "https://developers.google.com/tag-platform/security/concepts/consent-mode"
+    publisher: "Google for Developers"
+    note: "How Google Consent Mode controls analytics cookies."
+  - title: "How Google uses information from sites or apps that use our services"
+    url: "https://policies.google.com/technologies/partner-sites"
+    publisher: "Google"
+
 published: 2026-12-05
 updated: 2026-12-05
 ---

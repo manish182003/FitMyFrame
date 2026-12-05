@@ -67,7 +67,10 @@ const embeds = [
           >
             Copy embed code
           </button>
-          <a href={e.preview} class="text-sm text-link underline underline-offset-4">
+          <a
+            href={e.preview}
+            class="inline-flex min-h-6 items-center text-sm text-link underline underline-offset-4"
+          >
             Preview
           </a>
           <span role="status" aria-live="polite" class="text-sm text-mute" data-status-for={`code-${e.id}`} />
