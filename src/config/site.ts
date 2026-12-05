@@ -25,6 +25,16 @@ export const site = {
   },
   /** Author/organization shown on articles. */
   author: { name: 'FitMyFrames Editorial Team', url: '/about/' },
+  /**
+   * Guide author – PLACEHOLDER. Fill in the real person who writes the guides (name, role, a
+   * one-sentence bio and a profile URL). While `name` is empty, guides show the editorial team.
+   */
+  guideAuthor: {
+    name: '',
+    role: '',
+    bio: '',
+    url: '',
+  },
   /** Date the site's content was first published (update on launch day). */
   launched: '2026-12-05',
 } as const;

@@ -1,0 +1,9 @@
+---
+/** Guide with a top-level URL – content in src/content/guides/dual-pd-vs-single-pd. */
+import { getEntry } from 'astro:content';
+import GuideArticle from '../components/content/GuideArticle.astro';
+const entry = await getEntry('guides', 'dual-pd-vs-single-pd');
+if (!entry) throw new Error('Missing guide: dual-pd-vs-single-pd');
+---
+
+<GuideArticle entry={entry} />

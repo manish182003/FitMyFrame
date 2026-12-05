@@ -1,0 +1,45 @@
+---
+/** Renders one guide entry (used by /guides/[slug]/ and the top-level PD article pages). */
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import GuideAuthorBox from './GuideAuthorBox.astro';
+import { categoryLabel, categoryPath, readingMinutes, relatedFor, type Guide } from '../../lib/guides';
+import { guidePath } from '../../lib/seo/routes';
+import { howTo } from '../../lib/seo/schema';
+
+interface Props {
+  entry: Guide;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const path = guidePath(entry);
+const { Content } = await render(entry);
+const related = await relatedFor(entry);
+const minutes = readingMinutes(entry.body);
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow ?? categoryLabel(d.category)}
+  path={path}
+  crumbs={[
+    { name: 'Guides', path: '/guides/' },
+    { name: categoryLabel(d.category), path: categoryPath(d.category) },
+    { name: d.h1, path },
+  ]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+  related={related}
+  extraJsonLd={[d.howto ? howTo(d.howto) : null]}
+>
+  <p slot="top" class="not-prose mb-6 text-sm text-mute">
+    {minutes} min read
+  </p>
+  <Content />
+  <GuideAuthorBox slot="bottom" />
+</ArticleLayout>

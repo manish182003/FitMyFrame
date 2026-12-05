@@ -1,0 +1,14 @@
+---
+/** /guides/<id>/ – every guide without its own top-level permalink. */
+import GuideArticle from '../../components/content/GuideArticle.astro';
+import { getGuides } from '../../lib/guides';
+
+export async function getStaticPaths() {
+  return (await getGuides())
+    .filter((g) => !g.data.permalink)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+
+<GuideArticle entry={entry} />

@@ -1,0 +1,9 @@
+---
+/** Guide with a top-level URL – content in src/content/guides/near-pd-for-reading-glasses. */
+import { getEntry } from 'astro:content';
+import GuideArticle from '../components/content/GuideArticle.astro';
+const entry = await getEntry('guides', 'near-pd-for-reading-glasses');
+if (!entry) throw new Error('Missing guide: near-pd-for-reading-glasses');
+---
+
+<GuideArticle entry={entry} />

@@ -1,0 +1,98 @@
+---
+/** Shared body of the guides index and category pages: intro, category nav, cards, pager. */
+import GuideCard from './GuideCard.astro';
+import { CATEGORY_IDS, categoryLabel, categoryPath, type Guide, type GuideCategory } from '../../lib/guides';
+
+interface Props {
+  h1: string;
+  intro: string;
+  guides: Guide[];
+  current?: GuideCategory;
+  page?: { current: number; last: number; prev?: string | undefined; next?: string | undefined };
+}
+const { h1, intro, guides, current, page } = Astro.props;
+---
+
+<div class="container-page">
+  <header class="mx-auto max-w-3xl pt-8 text-center sm:pt-12">
+    <p class="eyebrow">Guides</p>
+    <h1 class="mt-3 text-display-sm">{h1}</h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-body" data-answer>
+      {intro}
+    </p>
+    <p class="mt-3 text-sm">
+      <a href="/guides/rss.xml" class="text-link underline underline-offset-4">
+        RSS feed
+      </a>
+    </p>
+  </header>
+  <nav aria-label="Guide categories" class="mx-auto mt-8 max-w-5xl">
+    <ul class="flex flex-wrap justify-center gap-2">
+      <li>
+        <a
+          href="/guides/"
+          aria-current={!current ? 'page' : undefined}
+          class:list={[
+            'inline-flex h-10 items-center rounded-pill border px-4 text-sm font-medium',
+            !current
+              ? 'border-primary bg-primary text-on-primary'
+              : 'border-hairline-strong text-ink hover:bg-soft',
+          ]}
+        >
+          All guides
+        </a>
+      </li>
+      {CATEGORY_IDS.map((c) => (
+        <li>
+          <a
+            href={categoryPath(c)}
+            aria-current={current === c ? 'page' : undefined}
+            class:list={[
+              'inline-flex h-10 items-center rounded-pill border px-4 text-sm font-medium',
+              current === c
+                ? 'border-primary bg-primary text-on-primary'
+                : 'border-hairline-strong text-ink hover:bg-soft',
+            ]}
+          >
+            {categoryLabel(c)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <ul class="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3" data-guide-list>
+    {guides.map((g) => (
+      <GuideCard guide={g} />
+    ))}
+  </ul>
+  {guides.length === 0 && <p class="mt-10 text-center text-body">No guides in this category yet.</p>}
+  {page && page.last > 1 && (
+    <nav aria-label="Pagination" class="mx-auto mt-10 flex max-w-5xl items-center justify-between text-sm">
+      {page.prev ? (
+        <a
+          href={page.prev}
+          rel="prev"
+          class="rounded-pill border border-hairline-strong px-4 py-2 text-ink hover:bg-soft"
+        >
+          ← Newer guides
+        </a>
+      ) : (
+        <span />
+      )}
+      <span class="text-mute">
+        Page {page.current} of {page.last}
+      </span>
+      {page.next ? (
+        <a
+          href={page.next}
+          rel="next"
+          class="rounded-pill border border-hairline-strong px-4 py-2 text-ink hover:bg-soft"
+        >
+          Older guides →
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )}
+</div>

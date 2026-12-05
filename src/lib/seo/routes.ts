@@ -1,6 +1,6 @@
 /** Every indexable page with its OG title – used by OG image generation and llms.txt. */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { SHAPE_IDS } from '../../content.config';
+import { GUIDE_CATEGORIES, SHAPE_IDS } from '../../content.config';
 
 /** URL of a guide/article entry. */
 export const guidePath = (e: CollectionEntry<'guides'>): string => e.data.permalink ?? `/guides/${e.id}/`;
@@ -9,7 +9,7 @@ export interface RouteInfo {
   path: string;
   title: string;
   description: string;
-  kind: 'tool' | 'guide' | 'style' | 'article' | 'data' | 'legal';
+  kind: 'tool' | 'guide' | 'style' | 'article' | 'hub' | 'data' | 'legal';
 }
 
 const PAGE_PATHS: Record<string, { path: string; kind: RouteInfo['kind'] }> = {
@@ -68,5 +68,18 @@ export async function allRoutes(): Promise<RouteInfo[]> {
     });
   for (const a of await getCollection('guides'))
     out.push({ path: guidePath(a), title: a.data.h1, description: a.data.description, kind: 'article' });
+  out.push({
+    path: '/guides/',
+    title: 'Glasses guides',
+    description: 'Sourced guides to glasses fit, PD, prescriptions and buying glasses online.',
+    kind: 'hub',
+  });
+  for (const [id, label] of Object.entries(GUIDE_CATEGORIES))
+    out.push({
+      path: `/guides/category/${id}/`,
+      title: `${label} guides`,
+      description: 'Guides from FitMyFrames',
+      kind: 'hub',
+    });
   return out;
 }

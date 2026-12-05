@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuideList from '../../../components/content/GuideList.astro';
+import {
+  CATEGORY_IDS,
+  categoryLabel,
+  categoryPath,
+  getGuides,
+  type GuideCategory,
+} from '../../../lib/guides';
+
+const INTRO: Record<GuideCategory, string> = {
+  'face-shape':
+    'How to find your face shape, what it really tells you about frames, and where the usual rules fall short.',
+  'pd-prescription':
+    'Pupillary distance and prescriptions explained: how to measure your PD, read your prescription and know your rights.',
+  'frame-fit': 'Frame sizes, fit checks and choosing glasses for wide, narrow and small faces.',
+  'buying-online':
+    'How to order glasses online with fewer returns: sizing, try-on options and what to check before you pay.',
+};
+export function getStaticPaths() {
+  return CATEGORY_IDS.map((category) => ({ params: { category } }));
+}
+const category = Astro.params.category as GuideCategory;
+const guides = (await getGuides()).filter((g) => g.data.category === category);
+const label = categoryLabel(category);
+const path = categoryPath(category);
+---
+
+<BaseLayout
+  title={`${label} Guides | FitMyFrames`}
+  description={`${INTRO[category]}`.slice(0, 155)}
+  path={path}
+  crumbs={[
+    { name: 'Guides', path: '/guides/' },
+    { name: label, path },
+  ]}
+>
+  <GuideList h1={`${label} guides`} intro={INTRO[category]} guides={guides} current={category} />
+</BaseLayout>

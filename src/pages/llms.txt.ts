@@ -26,6 +26,12 @@ ${section('tool')}
 ## Guides
 ${section('guide')}
 
+## Articles
+${section('article')}
+
+## Hairstyles and beards by face shape
+${section('style')}
+
 ## Data
 ${section('data')}
 

@@ -1,0 +1,55 @@
+---
+/** /guides/ and /guides/2/ … – all guides, newest first. */
+import type { GetStaticPaths, PaginateFunction } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideList from '../../components/content/GuideList.astro';
+import { GUIDES_PER_PAGE, getGuides, type Guide } from '../../lib/guides';
+import { guidePath } from '../../lib/seo/routes';
+import { absoluteUrl, ogImageFor } from '../../lib/seo/meta';
+
+export const getStaticPaths = (async ({ paginate }: { paginate: PaginateFunction }) =>
+  paginate(await getGuides(), { pageSize: GUIDES_PER_PAGE })) satisfies GetStaticPaths;
+
+const { page } = Astro.props as {
+  page: {
+    data: Guide[];
+    currentPage: number;
+    lastPage: number;
+    url: { current: string; prev?: string; next?: string };
+  };
+};
+const path = page.currentPage === 1 ? '/guides/' : `/guides/${page.currentPage}/`;
+const suffix = page.currentPage > 1 ? ` – page ${page.currentPage}` : '';
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: `Glasses fit guides${suffix}`,
+    url: absoluteUrl(path),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: page.data.map((g, i) => ({
+        '@type': 'ListItem',
+        position: (page.currentPage - 1) * GUIDES_PER_PAGE + i + 1,
+        url: absoluteUrl(guidePath(g)),
+        name: g.data.h1,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={`Glasses Guides: Fit, PD, Prescriptions${suffix}`}
+  description="Practical, sourced guides to buying glasses that fit: face shape, PD and prescriptions, frame sizing and ordering online without mistakes."
+  path={path}
+  ogImage={ogImageFor('/guides/')}
+  crumbs={[{ name: 'Guides', path: '/guides/' }]}
+  jsonLd={jsonLd}
+>
+  <GuideList
+    h1="Glasses guides"
+    intro="Clear, sourced answers about glasses fit: what your numbers mean, how to measure your PD, how to pick a frame size and how to order online without getting it wrong."
+    guides={page.data}
+    page={{ current: page.currentPage, last: page.lastPage, prev: page.url.prev, next: page.url.next }}
+  />
+</BaseLayout>

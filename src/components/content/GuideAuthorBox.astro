@@ -1,0 +1,50 @@
+---
+/**
+ * Author box at the end of each guide. Shows the guide author from src/config/site.ts
+ * (PLACEHOLDER until filled in) or, while that is empty, the editorial team.
+ */
+import { site } from '../../config/site';
+const a = site.guideAuthor;
+const name = a.name || site.author.name;
+const url = a.url || site.author.url;
+const role = a.name ? a.role : 'Independent guides to glasses fit and sizing';
+const bio = a.name
+  ? a.bio
+  : 'We research frame sizing, PD and face shape from optical standards, published data and eye-care sources, and cite them on every page. We are not eye doctors: our guides are general information, not medical advice.';
+const initials = name
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<aside
+  class="mt-12 flex gap-4 rounded-lg border border-hairline bg-elevated p-5"
+  aria-label="About the author"
+>
+  <div
+    class="grid size-12 shrink-0 place-items-center rounded-full bg-soft font-semibold text-ink"
+    aria-hidden="true"
+  >
+    {initials}
+  </div>
+  <div>
+    <p class="font-medium text-ink">
+      Written by{' '}
+      <a href={url} class="underline underline-offset-4">
+        {name}
+      </a>
+    </p>
+    {role && <p class="text-sm text-mute">{role}</p>}
+    {bio && <p class="mt-2 text-sm text-body">{bio}</p>}
+    <p class="mt-2 text-sm text-body">
+      {site.reviewer.name ? `Medically reviewed by ${site.reviewer.name}.` : 'Medical review: pending.'}{' '}
+      Spotted an error?{' '}
+      <a href="/contact/" class="text-link underline underline-offset-4">
+        Tell us
+      </a>
+      .
+    </p>
+  </div>
+</aside>
