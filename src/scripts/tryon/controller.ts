@@ -19,6 +19,7 @@ import {
   faceWidthMm,
   fitHint,
   placeFrame,
+  irisImpliedPdMm,
   scaleFromPose,
   type FacePose,
 } from '../../lib/tryon/placement';
@@ -189,7 +190,7 @@ export function initTryOn(root: HTMLElement): void {
   let session: ScanSession | null = null;
   let pose: FacePose | null = null;
   let lostFrames = 0;
-  const smoother = new OneEuroVector(11, { minCutoff: 1.4, beta: 0.04 });
+  const smoother = new OneEuroVector(15, { minCutoff: 1.4, beta: 0.04 });
   const widths: number[] = [];
   let frameTimes: number[] = [];
   let slowChecks = 0;
@@ -200,32 +201,49 @@ export function initTryOn(root: HTMLElement): void {
       [
         p.mid.x,
         p.mid.y,
-        p.roll,
-        p.yaw,
-        p.pitch,
+        p.axes.x.x,
+        p.axes.x.y,
+        p.axes.y.x,
+        p.axes.y.y,
+        p.axes.f.x,
+        p.axes.f.y,
         p.ipdPx,
         p.irisPx,
         p.earLeft.x,
         p.earLeft.y,
         p.earRight.x,
         p.earRight.y,
+        p.faceWidthPx,
       ],
       now,
     );
     return {
+      ...p,
       mid: { x: v[0]!, y: v[1]! },
-      roll: v[2]!,
-      yaw: v[3]!,
-      pitch: v[4]!,
-      ipdPx: v[5]!,
-      irisPx: v[6]!,
-      earLeft: { x: v[7]!, y: v[8]! },
-      earRight: { x: v[9]!, y: v[10]! },
-      faceWidthPx: p.faceWidthPx,
+      axes: { x: { x: v[2]!, y: v[3]! }, y: { x: v[4]!, y: v[5]! }, f: { x: v[6]!, y: v[7]! } },
+      ipdPx: v[8]!,
+      irisPx: v[9]!,
+      earLeft: { x: v[10]!, y: v[11]! },
+      earRight: { x: v[12]!, y: v[13]! },
+      faceWidthPx: v[14]!,
     };
   };
 
-  const scaleOpts = profile?.pd?.pd ? { pdMm: profile.pd.pd } : {};
+  // Without a saved PD, the iris gives a PD estimate. It is noisy frame to frame (and with
+  // glasses on), so we keep the median of recent frames taken while facing the camera.
+  const irisPds: number[] = [];
+  const noteIrisPd = (p: FacePose) => {
+    if (Math.abs(p.yaw) > 0.2 || Math.abs(p.pitch) > 0.3) return;
+    irisPds.push(irisImpliedPdMm(p));
+    if (irisPds.length > 90) irisPds.shift();
+  };
+  const irisPd = (): number | undefined => {
+    if (irisPds.length < 5) return undefined;
+    const sorted = [...irisPds].sort((x, y) => x - y);
+    return sorted[Math.floor(sorted.length / 2)];
+  };
+
+  const scaleOpts = () => (profile?.pd?.pd ? { pdMm: profile.pd.pd } : { irisPdMm: irisPd() });
 
   // ---- Rendering ----
   const render = () => {
@@ -245,7 +263,7 @@ export function initTryOn(root: HTMLElement): void {
       mirror = source.mirror;
     } else return;
     if (!w || !h) return;
-    const scale = pose ? scaleFromPose(pose, scaleOpts) : null;
+    const scale = pose ? scaleFromPose(pose, scaleOpts()) : null;
     const draw = (canvas: HTMLCanvasElement, c: Choice) => {
       const s = sceneFor(c);
       const placement = pose && scale ? placeFrame(placeable(s.frame.asset), pose, scale.pxPerMm) : null;
@@ -568,7 +586,9 @@ export function initTryOn(root: HTMLElement): void {
     if (info) {
       lastRawPx = info.px;
       lostFrames = 0;
-      pose = smooth(facePoseFromLandmarks(info.px), now);
+      const raw = facePoseFromLandmarks(info.px);
+      noteIrisPd(raw);
+      pose = smooth(raw, now);
       showMsg(null);
     } else if (++lostFrames > LOST_AFTER) {
       pose = null;

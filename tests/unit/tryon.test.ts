@@ -7,6 +7,9 @@ import {
   EAR_RIGHT_IMG,
   applyMatrix,
   facePoseFromLandmarks,
+  axesFromAngles,
+  headAxes3d,
+  irisImpliedPdMm,
   faceWidthMm,
   fitHint,
   placeFrame,
@@ -109,7 +112,8 @@ describe('placeFrame', () => {
 
   it('puts the pupil point on the pupils and keeps true scale', () => {
     // Synthetic faces are not calibrated for nod, so test with the head level.
-    const pose = { ...facePoseFromLandmarks(face()), pitch: 0 };
+    const base = facePoseFromLandmarks(face());
+    const pose = { ...base, pitch: 0, axes: axesFromAngles(base.yaw, 0, base.roll) };
     const pl = placeFrame(g, pose, 2);
     const p = applyMatrix(pl.matrix, pupilPoint(g));
     expect(p.x).toBeCloseTo(640, 6);
@@ -141,6 +145,57 @@ describe('placeFrame', () => {
     const other = placeFrame(g, facePoseFromLandmarks(face({ noseShift: -30 })), 2);
     expect(other.arms.right).not.toBeNull();
     expect(other.arms.left).toBeNull();
+  });
+});
+
+describe('3D head axes', () => {
+  // A level face rotated about the vertical axis by `deg`, with depth (z larger = farther).
+  const turned3d = (deg: number) => {
+    const t = (deg * Math.PI) / 180;
+    return face().map((p) => {
+      const x = p.x - 640;
+      const z = 0;
+      return { x: 640 + x * Math.cos(t) - z * Math.sin(t), y: p.y, z: x * Math.sin(t) + z * Math.cos(t) };
+    });
+  };
+
+  it('reads a frontal face as facing the camera', () => {
+    const ax = headAxes3d(turned3d(0.0001))!;
+    expect(ax.x.x).toBeCloseTo(1, 4);
+    expect(ax.y.y).toBeCloseTo(1, 4);
+    expect(Math.abs(ax.f.x)).toBeLessThan(1e-3);
+  });
+
+  it('foreshortens the eye line and moves the forward axis toward the turn', () => {
+    // Image-right side farther away → the nose points toward image right (+x).
+    const pose = facePoseFromLandmarks(turned3d(25));
+    expect(pose.axes.x.x).toBeCloseTo(Math.cos((25 * Math.PI) / 180), 3);
+    expect(pose.axes.f.x).toBeCloseTo(Math.sin((25 * Math.PI) / 180), 3);
+    expect((pose.yaw * 180) / Math.PI).toBeCloseTo(25, 2);
+    expect(placeFrame(buildFrame('rectangle'), pose, 2).arms.left).not.toBeNull();
+    expect(
+      placeFrame(buildFrame('rectangle'), facePoseFromLandmarks(turned3d(-25)), 2).arms.right,
+    ).not.toBeNull();
+  });
+
+  it('keeps the frame front locked to the pupils when the head turns', () => {
+    const g = buildFrame('rectangle', { lens: 52, bridge: 18 });
+    for (const deg of [0.0001, 15, 30]) {
+      const pose = facePoseFromLandmarks(turned3d(deg));
+      const s = scaleFromPose(pose, { pdMm: 63 });
+      const pl = placeFrame(g, pose, s.pxPerMm);
+      const l = applyMatrix(pl.matrix, g.lensCenters[0]);
+      const r = applyMatrix(pl.matrix, g.lensCenters[1]);
+      // Lens centers 70 mm apart vs a 61.5 mm effective PD: the projected ratio is constant.
+      expect((r.x - l.x) / pose.ipdPx).toBeCloseTo(70 / 61.5, 3);
+    }
+  });
+
+  it('keeps the iris-implied PD within a plausible range', () => {
+    const pose = facePoseFromLandmarks(face({ iris: 10 })); // tiny iris → implausibly large PD
+    expect(irisImpliedPdMm(pose)).toBeGreaterThan(72);
+    const s = scaleFromPose(pose);
+    expect(pose.ipdPx / s.pxPerMm + 1.5).toBeCloseTo(72, 6);
   });
 });
 
