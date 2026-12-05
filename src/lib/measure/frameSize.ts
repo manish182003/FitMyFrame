@@ -129,13 +129,16 @@ export function checkFrameFit(frame: FrameDims, rec: FrameSizeRecommendation, to
   const okBridge = within(frame.bridge, rec.bridge);
   const okTemple = within(frame.temple, rec.temple);
   const reasons: string[] = [];
+  const inRange = (v: number, r: Range) => v >= r.min && v <= r.max;
   if (okTotal)
     reasons.push(
-      `${Math.round(total)} mm wide – matches your ${rec.total.min}–${rec.total.max} mm face width`,
+      inRange(total, rec.total)
+        ? `${Math.round(total)} mm wide – inside your ${rec.total.min}–${rec.total.max} mm frame width`
+        : `${Math.round(total)} mm wide – within ${tolerance} mm of your ${rec.total.min}–${rec.total.max} mm frame width`,
     );
   if (okLens && okBridge) reasons.push(`${frame.lens_width}-${frame.bridge} lens/bridge is in your range`);
   if (rec.framePdMin && frame.lens_width + frame.bridge >= rec.framePdMin)
-    reasons.push('lens centres suit your PD');
+    reasons.push('lens centers suit your PD');
   const dev =
     Math.abs(total - rec.total.target) / 8 +
     Math.abs(frame.lens_width - rec.lens.target) / 4 +

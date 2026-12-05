@@ -4,10 +4,10 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:4321', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:4324', trace: 'retain-on-failure' },
   webServer: {
-    command: 'npm run preview -- --port 4321',
-    url: 'http://localhost:4321/',
+    command: 'npm run preview -- --port 4324',
+    url: 'http://localhost:4324/',
     reuseExistingServer: true,
     timeout: 120_000,
   },

@@ -11,6 +11,8 @@ const SITE = 'https://fitmyframes.com';
 export default defineConfig({
   site: SITE,
   output: 'static',
+  // Astro's floating dev toolbar (dev server only) overlaps the cookie banner and tool buttons.
+  devToolbar: { enabled: false },
   // Set once: every URL ends with "/" (Cloudflare Pages serves /page/ from page/index.html).
   trailingSlash: 'always',
   build: { format: 'directory' },

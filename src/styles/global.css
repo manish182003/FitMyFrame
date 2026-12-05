@@ -157,6 +157,10 @@
     font-weight: 600;
     text-wrap: balance;
   }
+  /* WCAG 2.2 target size: sliders are at least 24 px tall. */
+  input[type='range'] {
+    min-height: 1.5rem;
+  }
   :focus-visible {
     outline: 2px solid var(--c-accent);
     outline-offset: 2px;
@@ -192,6 +196,8 @@
   .mesh-hero {
     position: relative;
     isolation: isolate;
+    /* The blurred gradient extends past the edges; never let it cause sideways scrolling. */
+    overflow-x: clip;
   }
   .mesh-hero::before {
     content: '';
