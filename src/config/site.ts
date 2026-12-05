@@ -21,7 +21,7 @@ export const site = {
   reviewer: {
     name: '',
     credentials: '', // e.g. "OD" or "ABOC-certified optician"
-    url: '', // a page that verifies the person (licence lookup / professional profile)
+    url: '', // a page that verifies the person (license lookup / professional profile)
   },
   /** Author/organization shown on articles. */
   author: { name: 'FitMyFrames Editorial Team', url: '/about/' },

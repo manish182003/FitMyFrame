@@ -11,7 +11,7 @@ faq:
   - q: "Is the fit scan really free?"
     a: "Yes. The scan, the face shape detector, the PD meter and the size calculator are free with no account. We earn a commission if you buy frames through some store links, which never changes what the tools measure."
   - q: "Do you store or upload my photo?"
-    a: "No. The camera image is analysed frame by frame inside your browser and is never uploaded, saved or sent to us or anyone else. Only the resulting numbers are kept, on your own device, so you can use them later. You can clear them at any time."
+    a: "No. The camera image is analyzed frame by frame inside your browser and is never uploaded, saved or sent to us or anyone else. Only the resulting numbers are kept, on your own device, so you can use them later. You can clear them at any time."
   - q: "How accurate is the scan?"
     a: "PD is usually within about ±2.5 mm, or about ±1 mm if you hold a standard bank card for calibration. Every result shows its own ± range based on how consistent the measurements were during your scan. Face shape is a styling guide and borderline faces can fit two shapes."
   - q: "Can I use the results to order prescription glasses online?"
@@ -54,11 +54,11 @@ The scan finds 478 points on your face and measures the proportions that define 
 
 ### Your pupillary distance (PD)
 
-PD is the distance between the centres of your pupils, in millimetres. Lens makers use it to put the optical centre of each lens in front of each eye. The scan gives you:
+PD is the distance between the centers of your pupils, in millimeters. Lens makers use it to put the optical center of each lens in front of each eye. The scan gives you:
 
 - **Single PD** – the total distance, for example 63 mm.
-- **Dual (monocular) PD** – each eye to the centre of your nose, for example 31.5 / 31.5. Useful because few faces are perfectly symmetrical.
-- **Near PD** – for reading glasses. Your eyes turn inward when you read, so this is a few millimetres smaller.
+- **Dual (monocular) PD** – each eye to the center of your nose, for example 31.5 / 31.5. Useful because few faces are perfectly symmetrical.
+- **Near PD** – for reading glasses. Your eyes turn inward when you read, so this is a few millimeters smaller.
 
 Adult PD typically falls between 50 and 70 mm, with an average around 63 mm, according to the [Cleveland Clinic](https://my.clevelandclinic.org/health/articles/pupillary-distance). See our [average PD tables](/average-pupillary-distance/) for figures by sex and age.
 
@@ -68,13 +68,13 @@ From your face width and PD, the scan recommends a range for total frame width, 
 
 ## How it works – and why nothing is uploaded
 
-The scan uses MediaPipe Face Landmarker, an open-source face-tracking model from Google, running inside your browser. The model and its runtime are downloaded once from our site. After that, every camera frame is analysed on your own device and then discarded.
+The scan uses MediaPipe Face Landmarker, an open-source face-tracking model from Google, running inside your browser. The model and its runtime are downloaded once from our site. After that, every camera frame is analyzed on your own device and then discarded.
 
-- **No photos are saved.** Live frames are analysed and dropped. In card mode, one still frame is kept in memory while you mark the card’s edges, then discarded – it never leaves your device.
+- **No photos are saved.** Live frames are analyzed and dropped. In card mode, one still frame is kept in memory while you mark the card’s edges, then discarded – it never leaves your device.
 - **No account is needed.** Your results are saved only in your browser’s local storage, where you can clear them with one click.
 - **Analytics never include your image or exact numbers.** If you allow analytics, we see that a scan was completed and the face shape or a rough PD band – never your picture.
 
-The camera needs a scale to turn pixels into millimetres. By default we use your iris: the clear front of the eye is very similar in size from person to person, with an average diameter of about 11.7 mm ([Rüfer et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15778595/)). For more accuracy, you can hold any standard-size bank, ID or loyalty card flat against your forehead. These cards are 85.60 × 53.98 mm under [ISO/IEC 7810](https://www.iso.org/standard/70483.html), so the card becomes a precise ruler: you mark its two edges on a still frame and we use its width. Cover the numbers if you like – only the edges matter.
+The camera needs a scale to turn pixels into millimeters. By default we use your iris: the clear front of the eye is very similar in size from person to person, with an average diameter of about 11.7 mm ([Rüfer et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15778595/)). For more accuracy, you can hold any standard-size bank, ID or loyalty card flat against your forehead. These cards are 85.60 × 53.98 mm under [ISO/IEC 7810](https://www.iso.org/standard/70483.html), so the card becomes a precise ruler: you mark its two edges on a still frame and we use its width. Cover the numbers if you like – only the edges matter.
 
 The scan collects many readings over several seconds, discards outliers caused by blinks or head turns, and reports the median with a ± range. If the readings were inconsistent, the range is wider and the result tells you so.
 
@@ -91,7 +91,7 @@ Your results are saved as a Fit Profile on this device. From there you can:
 
 An online measurement is an estimate. It is fine for many single-vision glasses, but some prescriptions need a professional fitting. The [Cleveland Clinic](https://my.clevelandclinic.org/health/articles/pupillary-distance) recommends a specialist measurement for progressive, bifocal and trifocal lenses, and we add a few more cases:
 
-- A strong prescription (around ±4.00 dioptres or more), where a small PD error matters more.
+- A strong prescription (around ±4.00 diopters or more), where a small PD error matters more.
 - Progressives, bifocals or trifocals, which also need a fitting height measured in the frame you choose.
 - Prism in your prescription, or a known eye-alignment condition such as strabismus.
 - Glasses for a child.
@@ -100,7 +100,7 @@ In these cases, use FitMyFrames to explore styles and sizes, then let an opticia
 
 ## Why we built FitMyFrames
 
-Most online try-on and PD tools belong to a single store and only recommend that store’s frames. Many also upload your photo to a server. We wanted one neutral place to measure once, keep the numbers yourself and compare across stores. The site is funded by affiliate commissions – when you buy through some links, the store pays us a small fee. That never changes your measurements, and every affiliate link is labelled. You can read how this works in our [affiliate disclosure](/affiliate-disclosure/) and how we handle data in our [privacy policy](/privacy/).
+Most online try-on and PD tools belong to a single store and only recommend that store’s frames. Many also upload your photo to a server. We wanted one neutral place to measure once, keep the numbers yourself and compare across stores. The site is funded by affiliate commissions – when you buy through some links, the store pays us a small fee. That never changes your measurements, and every affiliate link is labeled. You can read how this works in our [affiliate disclosure](/affiliate-disclosure/) and how we handle data in our [privacy policy](/privacy/).
 
 ## Tips for an accurate scan
 
@@ -109,6 +109,6 @@ Most online try-on and PD tools belong to a single store and only recommend that
 - **Take off your glasses** for the PD measurement – lenses can bend the image of your eyes.
 - **Pull hair away from your forehead and jaw** for a better face shape reading.
 - **Keep still for a few seconds.** The on-screen guide tells you when to move closer, turn or hold steady.
-- **Scan two or three times.** If the results agree within a millimetre or two, you can trust them more.
+- **Scan two or three times.** If the results agree within a millimeter or two, you can trust them more.
 
 If your camera is blocked or unavailable, the [printable PD ruler](/pd-ruler/) lets you measure with a mirror or a helper instead.

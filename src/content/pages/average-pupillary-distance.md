@@ -17,7 +17,7 @@ faq:
   - q: "What is the average PD for children?"
     a: "It depends on age. In a study of Indian children, mean PD rose from about 46–47 mm at one month to about 53 mm at one year, 55–56 mm at five years and 61–62 mm at fourteen. Children vary a lot, so they should always be measured by an optician."
   - q: "Can I use the average PD to order glasses?"
-    a: "It is not a good idea. Many people are several millimetres away from the average, and an error that large can make glasses uncomfortable, especially with stronger prescriptions. Measure your own PD with our PD meter, a ruler or at an optician."
+    a: "It is not a good idea. Many people are several millimeters away from the average, and an error that large can make glasses uncomfortable, especially with stronger prescriptions. Measure your own PD with our PD meter, a ruler or at an optician."
   - q: "Is a PD of 58 or 70 normal?"
     a: "Both are within the normal adult range of about 50 to 70 mm. A PD of 58 is on the smaller side and 70 on the larger side – both are common."
 sources:
@@ -45,29 +45,29 @@ The adult figures come from the 2012 Anthropometric Survey of US Army Personnel 
 Children’s PD grows quickly in the first year and then steadily through childhood. The table above uses data from Bhalla, Kaur and Kaur (2022), who measured children in India from one month to fourteen years old. Two caveats:
 
 - The study calculated PD from the distances between the inner and outer corners of the eyes, rather than measuring the pupils directly, so the values are indicative.
-- It describes one population. Children elsewhere may differ by a millimetre or two.
+- It describes one population. Children elsewhere may differ by a millimeter or two.
 
 Because children’s faces change quickly and small eyes leave little margin for error, children’s glasses should always be measured and fitted by an optician or optometrist. Our [PD meter](/pd-meter/) has a child mode, but we recommend using it only to get a rough idea or to check a measurement.
 
 ## Why you should measure your own PD
 
-The average is useful for context, but it is not a substitute for your own measurement. Using the ANSUR II figures, a woman with a PD one standard deviation below the mean has a PD of about 58 mm – about 4 mm less than the average. Glasses made for 62 mm would put each lens centre about 2 mm too far out for her.
+The average is useful for context, but it is not a substitute for your own measurement. Using the ANSUR II figures, a woman with a PD one standard deviation below the mean has a PD of about 58 mm – about 4 mm less than the average. Glasses made for 62 mm would put each lens center about 2 mm too far out for her.
 
-A misplaced optical centre creates an unwanted prism effect, which grows with the strength of the lens. With a weak prescription it may go unnoticed; with a strong one it can cause eye strain, headaches or double vision. That is why stores ask for your PD, and why we recommend professional measurements for strong prescriptions, progressives and prism.
+A misplaced optical center creates an unwanted prism effect, which grows with the strength of the lens. With a weak prescription it may go unnoticed; with a strong one it can cause eye strain, headaches or double vision. That is why stores ask for your PD, and why we recommend professional measurements for strong prescriptions, progressives and prism.
 
 Measure your own PD with:
 
 - the [online PD meter](/pd-meter/) – about 10 seconds with your camera, ±2.5 mm, or about ±1 mm with card calibration;
-- the [printable PD ruler](/pd-ruler/) – with a helper, typically within a millimetre or two;
+- the [printable PD ruler](/pd-ruler/) – with a helper, typically within a millimeter or two;
 - an optician – the most accurate option, and the right choice for complex prescriptions.
 
 ## Distance PD, near PD and dual PD
 
 The figures on this page are **distance PD**: the pupils’ separation when looking at something far away. Two related measurements appear on order forms:
 
-- **Near PD** is used for reading glasses. Your eyes turn inward to focus on close objects, so near PD is a few millimetres smaller. Our PD meter calculates it for a 40 cm reading distance.
-- **Dual (monocular) PD** gives each eye’s distance from the centre of the nose separately – for example 31.5 / 32.0. Most faces are slightly asymmetric, so dual PD places each lens more precisely.
+- **Near PD** is used for reading glasses. Your eyes turn inward to focus on close objects, so near PD is a few millimeters smaller. Our PD meter calculates it for a 40 cm reading distance.
+- **Dual (monocular) PD** gives each eye’s distance from the center of the nose separately – for example 31.5 / 32.0. Most faces are slightly asymmetric, so dual PD places each lens more precisely.
 
 ## PD and frame size
 
-Your PD also helps choose a frame. A frame’s “frame PD” – lens width plus bridge width – is the distance between the centres of its two lenses. When your PD is close to the frame PD, the lab barely needs to shift the optical centres, which keeps lenses thinner and more even. Our [glasses size calculator](/glasses-size-calculator/) shows this for any frame, and the [fit scan](/) uses your PD and face width to recommend a frame size.
+Your PD also helps choose a frame. A frame’s “frame PD” – lens width plus bridge width – is the distance between the centers of its two lenses. When your PD is close to the frame PD, the lab barely needs to shift the optical centers, which keeps lenses thinner and more even. Our [glasses size calculator](/glasses-size-calculator/) shows this for any frame, and the [fit scan](/) uses your PD and face width to recommend a frame size.

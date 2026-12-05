@@ -37,7 +37,7 @@ We link to other websites, including online glasses stores, some through affilia
 
 ## 5. Our content
 
-The text, graphics, tools and code on this site belong to us or our licensors. You may share links to any page. You may embed or reproduce our face shape chart with the credit link included, as described on the [face shape chart](/face-shape-chart/) page. Other reuse requires our permission. Third-party software used on the site, such as MediaPipe, is used under its own open-source licence.
+The text, graphics, tools and code on this site belong to us or our licensors. You may share links to any page. You may embed or reproduce our face shape chart with the credit link included, as described on the [face shape chart](/face-shape-chart/) page. Other reuse requires our permission. Third-party software used on the site, such as MediaPipe, is used under its own open-source license.
 
 ## 6. No warranty
 

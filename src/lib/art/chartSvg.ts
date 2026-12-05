@@ -1,4 +1,4 @@
-/** Standalone, embeddable face-shape chart (fixed colours so it works on any site). */
+/** Standalone, embeddable face-shape chart (fixed colors so it works on any site). */
 import { SHAPES, PROTOTYPES } from '../measure/faceShape';
 import { SHAPE_ADVICE } from '../../data/shapeAdvice';
 import { outlineFromRatios } from './faceOutline';

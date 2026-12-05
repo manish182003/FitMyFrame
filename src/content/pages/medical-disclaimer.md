@@ -26,17 +26,17 @@ The information and tools on fitmyframes.com are for general information and for
 Our camera tools estimate distances from images. Results depend on your camera, lighting, head position and how closely your eyes match the population averages we use for scale. Every tool shows a ± range:
 
 - **Pupillary distance (camera):** usually within about ±2.5 mm using the iris as a scale, and about ±1 mm with card calibration. Your result shows the range for your scan.
-- **Pupillary distance (printable ruler):** typically within a millimetre or two with a careful helper; less accurate when measuring yourself in a mirror.
+- **Pupillary distance (printable ruler):** typically within a millimeter or two with a careful helper; less accurate when measuring yourself in a mirror.
 - **Frame size:** total width estimates are about ±4 mm, and brands measure frames slightly differently.
 - **Face shape:** a styling guide with no medical or international standard. Many faces sit between two shapes.
 
-A PD error places the optical centre of each lens in the wrong spot, which creates an unwanted prism effect. The stronger the prescription, the larger the effect, and it can cause eye strain, headaches or double vision.
+A PD error places the optical center of each lens in the wrong spot, which creates an unwanted prism effect. The stronger the prescription, the larger the effect, and it can cause eye strain, headaches or double vision.
 
 ## When to see an eye care professional
 
 Get your measurements taken by an optician, optometrist or ophthalmologist – and do not rely on our tools alone – if any of these apply:
 
-- **Your prescription is strong** – around ±4.00 dioptres or more in any meridian.
+- **Your prescription is strong** – around ±4.00 diopters or more in any meridian.
 - **You need progressive, bifocal or trifocal lenses.** These also need a fitting height, which must be measured with your chosen frame on your face. The [Cleveland Clinic](https://my.clevelandclinic.org/health/articles/pupillary-distance) recommends a specialist PD measurement for these lenses.
 - **Your prescription includes prism**, or you have an eye-alignment condition such as strabismus.
 - **The glasses are for a child.** Children’s faces and eyes change quickly, and their glasses need careful fitting.

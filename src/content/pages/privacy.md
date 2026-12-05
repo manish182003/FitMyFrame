@@ -6,7 +6,7 @@ answer: "Our camera tools run entirely in your browser: photos and video frames 
 eyebrow: "Legal"
 faq:
   - q: "Do you upload or store my face or camera images?"
-    a: "No. Camera frames are analysed in your browser’s memory and discarded immediately. In card mode, one still frame is kept in memory while you mark the card’s edges and then discarded. Nothing is uploaded, and we have no server that could receive images."
+    a: "No. Camera frames are analyzed in your browser’s memory and discarded immediately. In card mode, one still frame is kept in memory while you mark the card’s edges and then discarded. Nothing is uploaded, and we have no server that could receive images."
   - q: "Where are my measurements stored?"
     a: "In your browser’s local storage on this device only. We cannot see them. Delete them with the “Delete from this device” button on your Fit Profile, or by clearing your browser’s site data."
   - q: "How do I change my cookie choice?"
@@ -33,8 +33,10 @@ When you use the fit scan, face shape detector or PD meter, your browser asks fo
 
 1. Video frames are passed to a face-tracking model (Google’s MediaPipe Face Landmarker) that runs inside your browser using WebAssembly. The model files are downloaded from our own website.
 2. The model returns the positions of points on your face for each frame. Our code turns these into measurements – for example, the distance between your pupils.
-3. Each frame is discarded as soon as it has been analysed. No photo or video is recorded.
+3. Each frame is discarded as soon as it has been analyzed. No photo or video is recorded.
 4. In card calibration mode, one still frame is held in your browser’s memory while you mark the card’s edges, then discarded. It is never saved or uploaded.
+
+If you choose **“Use a photo instead”**, the photo you pick is opened by your browser, analyzed in memory in the same way and discarded. It is not uploaded – “choosing a file” here never sends it anywhere.
 
 The camera stops when the scan finishes or when you leave the page. You can also revoke camera permission at any time in your browser settings. Our site tells browsers that only fitmyframes.com itself may request the camera.
 
@@ -48,8 +50,8 @@ Your results – face shape and its percentages, face ratios, PD, face width and
 | --- | --- | --- |
 | fmf.fitProfile.v1 | Your measurements and recommended size | So the tools and frames finder can use them |
 | fmf.consent | “granted” or “denied” | Remembers your cookie choice |
-| fmf.theme | “light” or “dark” | Remembers your colour theme |
-| fmf.screenPxPerMm | Pixels per millimetre for your screen | So you do not need to recalibrate the on-screen ruler |
+| fmf.theme | “light” or “dark” | Remembers your color theme |
+| fmf.screenPxPerMm | Pixels per millimeter for your screen | So you do not need to recalibrate the on-screen ruler |
 
 Local storage stays on your device and is not sent to us with your requests. Delete your Fit Profile with the “Delete from this device” button, or clear all of it by clearing this site’s data in your browser.
 

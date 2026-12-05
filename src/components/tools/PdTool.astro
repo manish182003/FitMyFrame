@@ -164,7 +164,7 @@ import CameraView from './CameraView.astro';
           ctx.drawImage(v, 0, 0);
           still = ctx.getImageData(0, 0, canvas.width, canvas.height);
           irisPx = (irisDiameterPx(f.px, LM.rightIris) + irisDiameterPx(f.px, LM.leftIris)) / 2;
-          // Initial guess: a card is ~7.3 iris diameters wide, centred on the nose bridge.
+          // Initial guess: a card is ~7.3 iris diameters wide, centered on the nose bridge.
           const cx = f.px[LM.noseBridge]!.x;
           const half = (CARD_WIDTH_MM / 11.7) * irisPx * 0.5;
           for (const r of [left, right]) {

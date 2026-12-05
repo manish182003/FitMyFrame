@@ -45,7 +45,7 @@ Our camera tools use **MediaPipe Face Landmarker**, an open-source model from Go
 
 ### Pupillary distance
 
-We measure the distance between your iris centres in pixels and convert it to millimetres using a known size: either the average human iris diameter of about 11.7 mm ([Rüfer et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15778595/)) or a standard bank-size card of 85.60 mm width ([ISO/IEC 7810](https://www.iso.org/standard/70483.html)). We correct for the inward turn of your eyes when looking at a nearby camera, reject frames with blinks or head turns and report the median with a ± range. The [PD meter page](/pd-meter/) explains the method in detail.
+We measure the distance between your iris centers in pixels and convert it to millimeters using a known size: either the average human iris diameter of about 11.7 mm ([Rüfer et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15778595/)) or a standard bank-size card of 85.60 mm width ([ISO/IEC 7810](https://www.iso.org/standard/70483.html)). We correct for the inward turn of your eyes when looking at a nearby camera, reject frames with blinks or head turns and report the median with a ± range. The [PD meter page](/pd-meter/) explains the method in detail.
 
 ### Face shape
 
@@ -53,7 +53,7 @@ We measure face length and the widths of the forehead, cheekbones and jaw, plus 
 
 ### Frame size
 
-We recommend a frame width close to your face width and use your PD to check lens centring. The formulas are simple and documented on the [glasses size calculator](/glasses-size-calculator/) page.
+We recommend a frame width close to your face width and use your PD to check lens centering. The formulas are simple and documented on the [glasses size calculator](/glasses-size-calculator/) page.
 
 ### Testing
 
@@ -61,7 +61,7 @@ The measurement code is covered by automated tests using synthetic faces with kn
 
 ## Editorial standards
 
-Our content is written by the **FitMyFrames Editorial Team**. Every health figure is checked against its source before publishing, and each page shows when it was last updated. Styling advice (such as which frames suit a face shape) reflects common eyewear styling guidance and is labelled as such, not presented as science.
+Our content is written by the **FitMyFrames Editorial Team**. Every health figure is checked against its source before publishing, and each page shows when it was last updated. Styling advice (such as which frames suit a face shape) reflects common eyewear styling guidance and is labeled as such, not presented as science.
 
 ### Medical review
 

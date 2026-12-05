@@ -13,11 +13,11 @@ faq:
   - q: "Are these frames real products?"
     a: "The current listings are clearly marked samples that show how the finder works. Each links to the store’s website, not to a specific product. We will replace them with real products from store feeds as affiliate programs approve us."
   - q: "Do you earn money from these links?"
-    a: "Once affiliate programs are active, we may earn a commission when you buy through a store link, at no extra cost to you. Affiliate links are labelled, and commissions never change how frames are filtered or ranked. See our affiliate disclosure."
+    a: "Once affiliate programs are active, we may earn a commission when you buy through a store link, at no extra cost to you. Affiliate links are labeled, and commissions never change how frames are filtered or ranked. See our affiliate disclosure."
   - q: "How are frames ranked?"
     a: "When you filter by your size, frames closest to your recommended lens width, bridge and total width come first. Otherwise frames are sorted by price. Stores cannot pay for a higher position."
   - q: "What does the tolerance slider do?"
-    a: "It sets how many millimetres a frame’s measurements may differ from your recommended size. ±2 mm is a good default; widen it if you see few results, or narrow it if you want a very close match to glasses you already like."
+    a: "It sets how many millimeters a frame’s measurements may differ from your recommended size. ±2 mm is a good default; widen it if you see few results, or narrow it if you want a very close match to glasses you already like."
 sources:
   - title: "How do I measure my glasses?"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
@@ -29,7 +29,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-Online stores let you filter by colour, material and brand, but rarely by the measurements that decide whether a frame fits. This finder puts size first: it compares every frame’s lens width, bridge, temple length and total width with your Fit Profile and shows you the ones that match.
+Online stores let you filter by color, material and brand, but rarely by the measurements that decide whether a frame fits. This finder puts size first: it compares every frame’s lens width, bridge, temple length and total width with your Fit Profile and shows you the ones that match.
 
 ## How to use the finder
 

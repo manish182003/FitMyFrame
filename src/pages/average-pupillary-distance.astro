@@ -34,7 +34,7 @@ const path = '/average-pupillary-distance/';
     <h2 class="mt-12 text-heading-lg" id="adults">Average PD for adults (table)</h2>
     <div class="mt-4 overflow-x-auto rounded-md border border-hairline bg-elevated">
       <table class="w-full text-left text-sm">
-        <caption class="sr-only">Adult interpupillary distance in millimetres, US Army ANSUR II survey 2012</caption>
+        <caption class="sr-only">Adult interpupillary distance in millimeters, US Army ANSUR II survey 2012</caption>
         <thead class="border-b border-hairline text-mute">
           <tr><th scope="col" class="p-3 font-medium">Group</th><th scope="col" class="p-3 font-medium">People</th><th scope="col" class="p-3 font-medium">Mean</th><th scope="col" class="p-3 font-medium">SD</th><th scope="col" class="p-3 font-medium">5th %</th><th scope="col" class="p-3 font-medium">Median</th><th scope="col" class="p-3 font-medium">95th %</th><th scope="col" class="p-3 font-medium">Min–max</th></tr>
         </thead>
@@ -62,7 +62,7 @@ const path = '/average-pupillary-distance/';
     <PdChart />
     <div class="overflow-x-auto rounded-md border border-hairline bg-elevated">
       <table class="w-full text-left text-sm">
-        <caption class="sr-only">Average children's interpupillary distance by age in millimetres (Bhalla et al. 2022)</caption>
+        <caption class="sr-only">Average children's interpupillary distance by age in millimeters (Bhalla et al. 2022)</caption>
         <thead class="border-b border-hairline text-mute"><tr><th scope="col" class="p-3 font-medium">Age</th><th scope="col" class="p-3 font-medium">Boys (mm)</th><th scope="col" class="p-3 font-medium">Girls (mm)</th></tr></thead>
         <tbody class="divide-y divide-hairline font-mono text-ink">
           {CHILD_PD.map((r) => <tr><th scope="row" class="p-3 font-sans font-normal">{r.label}</th><td class="p-3">{r.boys.toFixed(1)}</td><td class="p-3">{r.girls.toFixed(1)}</td></tr>)}

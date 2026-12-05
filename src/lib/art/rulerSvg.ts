@@ -1,5 +1,5 @@
 /**
- * True-size printable PD ruler (units are millimetres via the viewBox + width/height in mm).
+ * True-size printable PD ruler (units are millimeters via the viewBox + width/height in mm).
  * Print at 100% / "Actual size" and check the 50 mm line with any ruler or a bank card.
  */
 export function pdRulerSvg(opts: { forScreen?: boolean } = {}): string {
@@ -15,10 +15,10 @@ export function pdRulerSvg(opts: { forScreen?: boolean } = {}): string {
     if (mm % 10 === 0) ticks.push(`<text x="${x}" y="33" font-size="3" text-anchor="middle" font-family="Arial, sans-serif">${mm}</text>`);
   }
   const size = opts.forScreen ? '' : ` width="${W}mm" height="${H}mm"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${size} role="img" aria-label="Printable pupillary distance ruler with a 50 millimetre print-scale check line and a bank card outline">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${size} role="img" aria-label="Printable pupillary distance ruler with a 50 millimeter print-scale check line and a bank card outline">
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="#fff" stroke="#999" stroke-width="0.2" stroke-dasharray="2 1"/>
 <text x="${x0}" y="10" font-size="4.2" font-family="Arial, sans-serif" font-weight="bold">FitMyFrames PD ruler (mm)</text>
-<text x="${x0}" y="15" font-size="2.6" font-family="Arial, sans-serif">Cut along the dashed line. Hold the zero under the centre of one pupil, read the centre of the other.</text>
+<text x="${x0}" y="15" font-size="2.6" font-family="Arial, sans-serif">Cut along the dashed line. Hold the zero under the center of one pupil, read the center of the other.</text>
 <rect x="${x0 - 2}" y="18" width="${len + 4}" height="18" fill="none" stroke="#000" stroke-width="0.25"/>
 ${ticks.join('')}
 <line x1="${x0}" y1="20" x2="${x0}" y2="36" stroke="#d00" stroke-width="0.35"/>

@@ -17,7 +17,7 @@ faq:
   - q: "What is the most common face shape?"
     a: "We do not know of a reliable population study that counts face shapes, and different guides define them differently, so we do not quote a figure. Many people sit between two shapes."
   - q: "Which glasses suit every face shape?"
-    a: "No single frame suits everyone, but a frame that matches your face width and has your eyes near the centre of the lenses will look better than a perfectly chosen style in the wrong size. Get your size with the fit scan."
+    a: "No single frame suits everyone, but a frame that matches your face width and has your eyes near the center of the lenses will look better than a perfectly chosen style in the wrong size. Get your size with the fit scan."
 sources:
   - title: "What is my face shape? Use this guide to find out what glasses suit you"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/what-is-my-face-shape/"

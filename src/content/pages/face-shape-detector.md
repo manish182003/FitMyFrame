@@ -87,7 +87,7 @@ Face shape is only half of fit, though. A flattering style in the wrong size wil
 ## Privacy: how your camera is used
 
 - The detection model runs in your browser using WebAssembly. It is loaded from our own site, not a third-party server.
-- Each camera frame is analysed in memory and discarded. No photo or video is recorded, uploaded or stored.
+- Each camera frame is analyzed in memory and discarded. No photo or video is recorded, uploaded or stored.
 - Only the numbers – your face shape, percentages and ratios – are saved, in your browser’s local storage. Delete them at any time from your Fit Profile.
 - If you accept analytics cookies, we record that a scan finished and which face shape came out on top, never your image or measurements.
 
