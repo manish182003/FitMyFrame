@@ -1,0 +1,16 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import RxReader from '../components/tools/RxReader.astro';
+import { pageEntry } from '../lib/content';
+const entry = await pageEntry('how-to-read-glasses-prescription');
+---
+
+<ToolLayout
+  entry={entry}
+  path="/how-to-read-glasses-prescription/"
+  crumbs={[{ name: 'How to read your glasses prescription', path: '/how-to-read-glasses-prescription/' }]}
+  toolName="Glasses Prescription Reader"
+  disclaimerText="This tool checks the format of your prescription only. It cannot tell whether the prescription is right for your eyes."
+>
+  <RxReader />
+</ToolLayout>

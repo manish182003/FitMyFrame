@@ -1,0 +1,86 @@
+---
+/**
+ * Prescription entry grid (OD/OS rows × chosen fields). Inputs are named `<eye>-<field>` and
+ * labelled by their row and column headers. Plain text inputs (not type=number) so a minus
+ * sign, "plano" and comma decimals work on every phone keyboard.
+ */
+type Field = 'sph' | 'cyl' | 'axis' | 'add' | 'prism' | 'base';
+interface Props {
+  id: string;
+  fields: Field[];
+  caption: string;
+}
+const { id, fields, caption } = Astro.props;
+const META: Record<Field, { label: string; hint: string; placeholder: string; width: string }> = {
+  sph: { label: 'SPH', hint: 'Sphere', placeholder: '−2.25', width: 'w-20' },
+  cyl: { label: 'CYL', hint: 'Cylinder', placeholder: '−0.75', width: 'w-20' },
+  axis: { label: 'Axis', hint: '1–180', placeholder: '180', width: 'w-16' },
+  add: { label: 'ADD', hint: 'Reading add', placeholder: '+2.00', width: 'w-20' },
+  prism: { label: 'Prism', hint: 'Δ', placeholder: '1.5', width: 'w-16' },
+  base: { label: 'Base', hint: 'Direction', placeholder: '', width: 'w-24' },
+};
+const eyes = [
+  { id: 'od', label: 'OD', name: 'Right eye' },
+  { id: 'os', label: 'OS', name: 'Left eye' },
+] as const;
+---
+
+<div class="overflow-x-auto">
+  <table class="min-w-max border-separate border-spacing-x-2 border-spacing-y-2 text-left">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <td></td>
+        {fields.map((f) => (
+          <th id={`${id}-h-${f}`} scope="col" class="px-1 align-bottom text-sm font-medium text-ink">
+            {META[f].label}
+            <span class="block text-xs font-normal text-mute">{META[f].hint}</span>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {eyes.map((e) => (
+        <tr>
+          <th id={`${id}-h-${e.id}`} scope="row" class="pr-2 text-sm font-medium text-ink">
+            {e.label}
+            <span class="block text-xs font-normal text-mute">{e.name}</span>
+          </th>
+          {fields.map((f) => (
+            <td>
+              {f === 'base' ? (
+                <select
+                  name={`${e.id}-${f}`}
+                  aria-labelledby={`${id}-h-${e.id} ${id}-h-${f}`}
+                  class:list={[
+                    META[f].width,
+                    'h-11 rounded-sm border border-hairline-strong bg-elevated px-2 text-ink',
+                  ]}
+                >
+                  <option value="">–</option>
+                  <option value="BI">BI (in)</option>
+                  <option value="BO">BO (out)</option>
+                  <option value="BU">BU (up)</option>
+                  <option value="BD">BD (down)</option>
+                </select>
+              ) : (
+                <input
+                  name={`${e.id}-${f}`}
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder={META[f].placeholder}
+                  aria-labelledby={`${id}-h-${e.id} ${id}-h-${f}`}
+                  class:list={[
+                    META[f].width,
+                    'h-11 rounded-sm border border-hairline-strong bg-elevated px-2 font-mono text-ink placeholder:text-faint',
+                  ]}
+                />
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

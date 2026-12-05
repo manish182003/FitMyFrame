@@ -20,6 +20,8 @@ const PAGE_PATHS: Record<string, { path: string; kind: RouteInfo['kind'] }> = {
   'glasses-size-calculator': { path: '/glasses-size-calculator/', kind: 'tool' },
   frames: { path: '/frames/', kind: 'tool' },
   'try-on': { path: '/try-on/', kind: 'tool' },
+  'how-to-read-glasses-prescription': { path: '/how-to-read-glasses-prescription/', kind: 'tool' },
+  'glasses-to-contacts-calculator': { path: '/glasses-to-contacts-calculator/', kind: 'tool' },
   'face-shape-chart': { path: '/face-shape-chart/', kind: 'guide' },
   'average-pupillary-distance': { path: '/average-pupillary-distance/', kind: 'data' },
   about: { path: '/about/', kind: 'legal' },

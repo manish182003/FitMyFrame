@@ -22,6 +22,7 @@ interface Props {
   camera?: boolean;
   hero?: boolean;
   disclaimerRange?: string;
+  disclaimerText?: string;
   showDisclaimer?: boolean;
 }
 const {
@@ -32,6 +33,7 @@ const {
   camera = false,
   hero = false,
   disclaimerRange,
+  disclaimerText,
   showDisclaimer = true,
 } = Astro.props;
 const d = entry.data;
@@ -72,7 +74,7 @@ const jsonLd = [
 
     {showDisclaimer && (
       <div class="mx-auto mt-8 max-w-4xl">
-        <Disclaimer range={disclaimerRange} />
+        <Disclaimer range={disclaimerRange} text={disclaimerText} />
       </div>
     )}
 

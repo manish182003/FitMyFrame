@@ -1,0 +1,16 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ContactsCalculator from '../components/tools/ContactsCalculator.astro';
+import { pageEntry } from '../lib/content';
+const entry = await pageEntry('glasses-to-contacts-calculator');
+---
+
+<ToolLayout
+  entry={entry}
+  path="/glasses-to-contacts-calculator/"
+  crumbs={[{ name: 'Glasses to contacts calculator', path: '/glasses-to-contacts-calculator/' }]}
+  toolName="Glasses to Contacts Calculator"
+  disclaimerRange="±0.25 D from rounding, assuming a 12 mm vertex distance; your fitting decides the final power"
+>
+  <ContactsCalculator />
+</ToolLayout>

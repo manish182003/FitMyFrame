@@ -1,0 +1,227 @@
+---
+/** Interactive prescription reader: explains each value and flags unusual ones. Stores nothing. */
+import RxTable from './RxTable.astro';
+---
+
+<section
+  id="rx-reader"
+  class="rounded-lg border border-hairline bg-elevated p-5 shadow-whisper sm:p-8"
+  aria-labelledby="rx-title"
+>
+  <h2 id="rx-title" class="text-heading-md">
+    Enter your prescription
+  </h2>
+  <p class="mt-1 text-sm text-body">
+    Copy the values as they are written. Leave a box empty if it is blank on your prescription. Nothing you
+    type is saved or sent anywhere – it is checked in your browser and gone when you leave the page.
+  </p>
+  <form data-rx-form class="mt-6" novalidate autocomplete="off">
+    <RxTable
+      id="rx-main"
+      fields={['sph', 'cyl', 'axis', 'add']}
+      caption="Glasses prescription: sphere, cylinder, axis and add for each eye"
+    />
+    <details class="mt-4 rounded-md border border-hairline p-3">
+      <summary class="cursor-pointer text-sm font-medium text-ink">
+        Prism and PD (if your prescription lists them)
+      </summary>
+      <div class="mt-3">
+        <RxTable
+          id="rx-prism"
+          fields={['prism', 'base']}
+          caption="Prism amount and base direction for each eye"
+        />
+      </div>
+      <div class="mt-3 grid gap-4 sm:grid-cols-3">
+        <div>
+          <label for="rx-pd" class="text-sm font-medium text-ink">
+            PD (mm)
+          </label>
+          <input
+            id="rx-pd"
+            name="pd"
+            type="text"
+            inputmode="decimal"
+            placeholder="63"
+            class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink placeholder:text-faint"
+          />
+        </div>
+        <div>
+          <label for="rx-pd-r" class="text-sm font-medium text-ink">
+            Right PD (mm)
+          </label>
+          <input
+            id="rx-pd-r"
+            name="pd-r"
+            type="text"
+            inputmode="decimal"
+            placeholder="31.5"
+            class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink placeholder:text-faint"
+          />
+        </div>
+        <div>
+          <label for="rx-pd-l" class="text-sm font-medium text-ink">
+            Left PD (mm)
+          </label>
+          <input
+            id="rx-pd-l"
+            name="pd-l"
+            type="text"
+            inputmode="decimal"
+            placeholder="31.5"
+            class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink placeholder:text-faint"
+          />
+        </div>
+      </div>
+    </details>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button
+        type="submit"
+        class="h-11 rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        Explain my prescription
+      </button>
+      <button
+        type="button"
+        data-rx-example
+        class="h-11 rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Try an example
+      </button>
+      <button
+        type="reset"
+        class="h-11 rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Clear
+      </button>
+    </div>
+  </form>
+  <div data-rx-error role="alert" class="mt-4 text-sm text-error"></div>
+  <div data-rx-out class="mt-6" aria-live="polite"></div>
+</section>
+
+<script>
+  import {
+    EYE_LABEL,
+    checkBoth,
+    checkEye,
+    checkPd,
+    explainEye,
+    parseEye,
+    sphericalEquivalent,
+    formatDiopter,
+    type EyeId,
+    type EyeRx,
+  } from '../../lib/rx/prescription';
+  import { errorsList, fillForm, h, notesList, readEye } from '../../scripts/rx/dom';
+  import { track } from '../../lib/analytics';
+
+  const form = document.querySelector<HTMLFormElement>('[data-rx-form]');
+  const out = document.querySelector<HTMLElement>('[data-rx-out]');
+  const err = document.querySelector<HTMLElement>('[data-rx-error]');
+
+  const num = (v: FormDataEntryValue | null) => {
+    const t = String(v ?? '')
+      .trim()
+      .replace(',', '.');
+    return t === '' || !Number.isFinite(Number(t)) ? undefined : Number(t);
+  };
+
+  function explain() {
+    if (!form || !out || !err) return;
+    err.replaceChildren();
+    out.replaceChildren();
+    const eyes: EyeId[] = ['od', 'os'];
+    const parsed = eyes.map((e) => parseEye(readEye(form, e), e));
+    const errors = parsed.flatMap((p) => p.errors);
+    if (errors.length) {
+      err.append(errorsList(errors));
+      return;
+    }
+    if (parsed.every((p) => p.empty)) {
+      err.textContent = 'Enter at least the SPH value for one eye, or try the example.';
+      return;
+    }
+    const [od, os] = parsed.map((p) => p.rx) as [EyeRx | null, EyeRx | null];
+    const fd = new FormData(form);
+    const notes = [
+      ...(od ? checkEye(od, 'od') : []),
+      ...(os ? checkEye(os, 'os') : []),
+      ...checkBoth(od, os),
+      ...checkPd({ single: num(fd.get('pd')), right: num(fd.get('pd-r')), left: num(fd.get('pd-l')) }),
+    ];
+
+    out.append(h('h3', 'text-heading-md', 'What your prescription says'));
+    const grid = h('div', 'mt-4 grid gap-4 sm:grid-cols-2');
+    for (const [id, rx] of [
+      ['od', od],
+      ['os', os],
+    ] as const) {
+      if (!rx) continue;
+      const card = h(
+        'div',
+        'rounded-md border border-hairline bg-canvas p-4',
+        h('p', 'font-medium text-ink', EYE_LABEL[id]),
+        h('ul', 'mt-2 grid gap-2 text-sm text-body', ...explainEye(rx, id).map((t) => h('li', '', t))),
+        h(
+          'p',
+          'mt-3 text-xs text-mute',
+          `Spherical equivalent: ${formatDiopter(sphericalEquivalent(rx))} D (SPH + half the CYL – a single-number summary).`,
+        ),
+      );
+      grid.append(card);
+    }
+    out.append(grid);
+    const list = notesList(notes);
+    out.append(h('h3', 'mt-6 text-heading-md', 'Checks'));
+    out.append(
+      list ??
+        h(
+          'p',
+          'mt-2 text-sm text-body',
+          'Nothing unusual found. The values look like a typical single-vision prescription. This is a format check, not a medical review.',
+        ),
+    );
+    if (list) list.classList.add('mt-3');
+    out.append(
+      h(
+        'p',
+        'mt-4 text-sm text-body',
+        'Next: ',
+        Object.assign(h('a', 'text-link underline underline-offset-4', 'measure your PD'), {
+          href: '/pd-meter/',
+        }),
+        ' if it is missing, or ',
+        Object.assign(h('a', 'text-link underline underline-offset-4', 'estimate your contact lens power'), {
+          href: '/glasses-to-contacts-calculator/',
+        }),
+        '.',
+      ),
+    );
+    track('rx_explained', { eyes: [od, os].filter(Boolean).length });
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    explain();
+  });
+  form?.addEventListener('reset', () => {
+    out?.replaceChildren();
+    err?.replaceChildren();
+  });
+  document.querySelector('[data-rx-example]')?.addEventListener('click', () => {
+    if (!form) return;
+    form.reset();
+    fillForm(form, {
+      'od-sph': '-2.25',
+      'od-cyl': '-0.75',
+      'od-axis': '180',
+      'od-add': '+1.50',
+      'os-sph': '-1.75',
+      'os-cyl': '-0.50',
+      'os-axis': '175',
+      'os-add': '+1.50',
+    });
+    explain();
+  });
+</script>
