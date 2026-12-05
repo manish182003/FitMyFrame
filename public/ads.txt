@@ -1,0 +1,4 @@
+# ads.txt for fitmyframes.com
+# Placeholder – no ad networks yet. When ads are approved (AdSense / Ezoic / Mediavine),
+# add the line(s) the network gives you, e.g.:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

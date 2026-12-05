@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import PdTool from '../components/tools/PdTool.astro';
+import { pageEntry } from '../lib/content';
+const entry = await pageEntry('pd-meter');
+---
+
+<ToolLayout entry={entry} path="/pd-meter/" crumbs={[{ name: 'PD meter', path: '/pd-meter/' }]} toolName="Online PD Meter" camera>
+  <PdTool />
+</ToolLayout>

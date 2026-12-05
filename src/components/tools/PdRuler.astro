@@ -1,0 +1,98 @@
+---
+/** Printable true-size ruler + on-screen ruler after card calibration. */
+import { pdRulerSvg } from '../../lib/art/rulerSvg';
+---
+
+<div class="grid gap-6">
+  <section class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6" aria-labelledby="print-ruler-title">
+    <h2 id="print-ruler-title" class="text-heading-md">1. Printable PD ruler</h2>
+    <p class="mt-1 text-sm text-body">Print at 100% (“Actual size”), then check the 50 mm line with any ruler before you measure.</p>
+    <div data-ruler-print class="mt-4 overflow-x-auto rounded-sm border border-hairline bg-white p-2">
+      <Fragment set:html={pdRulerSvg({ forScreen: true }).replace('<svg ', '<svg class="h-auto w-full min-w-[32rem] max-w-3xl" ')} />
+    </div>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button type="button" data-print-ruler class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Print ruler</button>
+      <a href="/pd-ruler.svg" download="fitmyframes-pd-ruler.svg" class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Download true-size SVG</a>
+    </div>
+    <p class="mt-2 text-xs text-mute">To save a PDF, choose “Save as PDF” in the print dialog – keep the scale at 100%.</p>
+  </section>
+
+  <section class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6 no-print" aria-labelledby="screen-ruler-title">
+    <h2 id="screen-ruler-title" class="text-heading-md">2. On-screen ruler (no printer needed)</h2>
+    <p class="mt-1 text-sm text-body">
+      Screens show sizes differently, so calibrate first: hold a bank-sized card against the screen and adjust the slider until the
+      grey box exactly matches the card’s width.
+    </p>
+    <div class="mt-4">
+      <div data-card-box class="h-[54mm] rounded-[3mm] border-2 border-ink bg-soft" style="width: 85.6mm"></div>
+      <label class="mt-3 block text-sm text-body"
+        >Card width on screen
+        <input type="range" data-card-slider min="150" max="700" step="1" class="mt-1 w-full max-w-md accent-current" aria-describedby="card-slider-help" />
+      </label>
+      <p id="card-slider-help" class="text-xs text-mute">Use arrow keys for fine steps. Your calibration is saved on this device.</p>
+    </div>
+    <div class="mt-6 overflow-x-auto">
+      <svg data-screen-ruler class="block" height="70" aria-label="On-screen millimetre ruler"></svg>
+    </div>
+    <p data-ruler-status role="status" aria-live="polite" class="mt-2 text-xs text-mute"></p>
+  </section>
+</div>
+
+<script>
+  import { track } from '../../lib/analytics';
+  const KEY = 'fmf.screenPxPerMm';
+  const box = document.querySelector<HTMLElement>('[data-card-box]');
+  const slider = document.querySelector<HTMLInputElement>('[data-card-slider]');
+  const svg = document.querySelector<SVGSVGElement>('[data-screen-ruler]');
+  const status = document.querySelector<HTMLElement>('[data-ruler-status]');
+
+  function draw(pxPerMm: number) {
+    if (!svg) return;
+    const mm = 100;
+    const w = Math.ceil(mm * pxPerMm + 20);
+    svg.setAttribute('width', String(w));
+    svg.setAttribute('viewBox', `0 0 ${w} 70`);
+    let s = `<rect x="0" y="0" width="${w}" height="70" fill="white" stroke="#ccc"/>`;
+    for (let i = 0; i <= mm; i++) {
+      const x = 10 + i * pxPerMm;
+      const h = i % 10 === 0 ? 26 : i % 5 === 0 ? 18 : 10;
+      s += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#111" stroke-width="${i % 10 === 0 ? 1.2 : 0.8}"/>`;
+      if (i % 10 === 0) s += `<text x="${x}" y="42" font-size="12" text-anchor="middle" fill="#111" font-family="Arial">${i}</text>`;
+    }
+    s += `<text x="10" y="62" font-size="11" fill="#555" font-family="Arial">mm</text>`;
+    svg.innerHTML = s;
+  }
+
+  if (box && slider) {
+    const saved = Number(localStorage.getItem(KEY) || 0);
+    const initialPx = saved ? saved * 85.6 : box.getBoundingClientRect().width;
+    slider.value = String(Math.round(initialPx));
+    const apply = (persist: boolean) => {
+      const px = slider.valueAsNumber;
+      box.style.width = `${px}px`;
+      const pxPerMm = px / 85.6;
+      draw(pxPerMm);
+      if (persist) {
+        try {
+          localStorage.setItem(KEY, String(pxPerMm));
+        } catch {
+          /* ignore */
+        }
+        if (status) status.textContent = 'Calibration saved on this device.';
+      }
+    };
+    slider.addEventListener('input', () => apply(false));
+    slider.addEventListener('change', () => {
+      apply(true);
+      track('tool_used', { tool: 'pd_ruler_screen' });
+    });
+    apply(false);
+  }
+
+  document.querySelector('[data-print-ruler]')?.addEventListener('click', () => {
+    document.body.dataset.printRuler = '1';
+    track('tool_used', { tool: 'pd_ruler_print' });
+    print();
+    setTimeout(() => delete document.body.dataset.printRuler, 500);
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+import { FRAME_STYLE_LABELS, type FrameStyle } from '../../data/shapeAdvice';
+import { frameSvg } from '../../lib/art/frameArt';
+interface Props {
+  style: FrameStyle;
+  class?: string;
+  title?: string;
+}
+const { style, class: cls = 'w-full h-auto text-ink', title } = Astro.props;
+---
+
+<Fragment set:html={frameSvg(style, { title: title ?? `${FRAME_STYLE_LABELS[style]} frames illustration`, className: cls })} />

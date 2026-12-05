@@ -1,0 +1,35 @@
+---
+/**
+ * Outbound redirect: /go/<store>/<frame-id>/ → affiliate or plain store URL.
+ * One place to change links. noindex + disallowed in robots.txt.
+ */
+import { getCollection } from 'astro:content';
+import { buildOutboundLink, OUTBOUND_REL } from '../../../lib/affiliate/links';
+import { storeById } from '../../../config/affiliates';
+
+export async function getStaticPaths() {
+  const frames = await getCollection('frames');
+  return frames.map((f) => ({ params: { store: f.data.store, id: f.data.id }, props: { frame: f.data } }));
+}
+const { frame } = Astro.props;
+const store = storeById(frame.store);
+const target = buildOutboundLink(frame.store, frame.affiliate_url || frame.url, frame.id);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <title>Going to {store?.name ?? frame.store}…</title>
+    <link rel="canonical" href={target} />
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem; color: #171717">
+    <p>Taking you to {store?.name ?? frame.store}…</p>
+    <p><a href={target} rel={OUTBOUND_REL}>Continue to the store</a></p>
+    <p style="color: #6b6b6b; font-size: 14px">FitMyFrames may earn a commission from this link. <a href="/affiliate-disclosure/">Affiliate disclosure</a></p>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+/** Related-links block with descriptive anchor text – on every page. */
+export interface RelatedLink {
+  href: string;
+  title: string;
+  text: string;
+}
+const ALL: RelatedLink[] = [
+  { href: '/', title: 'Free fit scan', text: 'Face shape, PD and frame size in one camera scan.' },
+  { href: '/face-shape-detector/', title: 'Face shape detector', text: 'Find your face shape with the measurements behind it.' },
+  { href: '/pd-meter/', title: 'Measure your PD online', text: 'Single, dual and near PD from your webcam or phone.' },
+  { href: '/pd-ruler/', title: 'Printable PD ruler', text: 'A true-size ruler with a print-scale check.' },
+  { href: '/glasses-size-calculator/', title: 'Glasses size calculator', text: 'Decode 52-18-140 and find your frame size.' },
+  { href: '/frames/', title: 'Frames in your size', text: 'Compare frames from several stores by exact size.' },
+  { href: '/face-shape-chart/', title: 'Face shape chart', text: 'All 7 face shapes side by side, printable.' },
+  { href: '/average-pupillary-distance/', title: 'Average pupillary distance', text: 'Sourced PD data for adults and children.' },
+];
+interface Props {
+  exclude?: string;
+  links?: RelatedLink[];
+  title?: string;
+}
+const { exclude, links, title = 'Related tools and guides' } = Astro.props;
+const list = (links ?? ALL).filter((l) => l.href !== exclude).slice(0, 6);
+---
+
+<section aria-labelledby="related-title" class="mt-16 no-print">
+  <h2 id="related-title" class="text-heading-md">{title}</h2>
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      list.map((l) => (
+        <li>
+          <a href={l.href} class="block h-full rounded-md border border-hairline bg-elevated p-4 transition-colors hover:border-hairline-strong">
+            <span class="font-medium text-ink">{l.title}</span>
+            <span class="mt-1 block text-sm text-body">{l.text}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,76 @@
+---
+/**
+ * Tool pages: H1 + direct answer → tool (slot) → disclaimer → editable Markdown copy → FAQ →
+ * sources → related links. Emits WebApplication, FAQPage and (optional) HowTo JSON-LD.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import AuthorBox from '../components/content/AuthorBox.astro';
+import Disclaimer from '../components/content/Disclaimer.astro';
+import FaqBlock from '../components/content/FaqBlock.astro';
+import SourcesList from '../components/content/SourcesList.astro';
+import RelatedLinks from '../components/content/RelatedLinks.astro';
+import PrivacyBadge from '../components/ui/PrivacyBadge.astro';
+import { faqPage, howTo, webApplication, type Crumb } from '../lib/seo/schema';
+
+interface Props {
+  entry: CollectionEntry<'pages'>;
+  path: string;
+  crumbs: Crumb[];
+  toolName: string;
+  camera?: boolean;
+  hero?: boolean;
+  disclaimerRange?: string;
+  showDisclaimer?: boolean;
+}
+const { entry, path, crumbs, toolName, camera = false, hero = false, disclaimerRange, showDisclaimer = true } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const jsonLd = [
+  webApplication({ name: toolName, path, description: d.description }),
+  d.faq.length ? faqPage(d.faq) : null,
+  d.howto ? howTo(d.howto) : null,
+];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={path}
+  crumbs={crumbs}
+  jsonLd={jsonLd}
+  noindex={d.noindex}
+  modifiedTime={d.updated.toISOString()}
+>
+  <div class:list={['container-page', hero && 'mesh-hero']}>
+    <header class:list={['mx-auto max-w-3xl text-center', hero ? 'pt-14 sm:pt-20' : 'pt-8 sm:pt-12']}>
+      {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
+      <h1 class:list={['mt-3', hero ? 'text-display-sm sm:text-display' : 'text-display-sm']}>{d.h1}</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-body" data-answer>{d.answer}</p>
+      {camera && <div class="mt-4 flex justify-center"><PrivacyBadge /></div>}
+    </header>
+
+    <div class="mx-auto mt-10 max-w-4xl">
+      <slot />
+    </div>
+
+    {
+      showDisclaimer && (
+        <div class="mx-auto mt-8 max-w-4xl">
+          <Disclaimer range={disclaimerRange} />
+        </div>
+      )
+    }
+
+    <article class="mx-auto mt-16 max-w-3xl">
+      <AuthorBox updated={d.updated} published={d.published} />
+      <div class="prose prose-fmf mt-6 max-w-none prose-headings:font-semibold prose-h2:text-heading-lg prose-h3:text-heading-md">
+        <Content />
+      </div>
+      <FaqBlock faq={d.faq} />
+      <SourcesList sources={d.sources} />
+      <RelatedLinks exclude={path} />
+    </article>
+  </div>
+</BaseLayout>

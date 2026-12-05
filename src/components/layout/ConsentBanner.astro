@@ -1,0 +1,68 @@
+---
+/** Lightweight, accessible cookie consent. "Reject" is exactly as easy as "Accept". */
+---
+
+<div
+  data-consent
+  hidden
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="consent-title"
+  aria-describedby="consent-desc"
+  class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-lg border border-hairline bg-elevated p-5 shadow-float sm:inset-x-6 sm:bottom-6 no-print"
+>
+  <h2 id="consent-title" class="text-base font-semibold text-ink">Cookies & analytics</h2>
+  <p id="consent-desc" class="mt-2 text-sm text-body">
+    We’d like to use Google Analytics cookies to see which pages help people. We never send photos, camera frames or exact
+    measurements. Our tools work the same whatever you choose. <a href="/privacy/#cookies" class="text-link underline underline-offset-4"
+      >Privacy policy</a
+    >
+  </p>
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <button
+      type="button"
+      data-consent-choice="denied"
+      class="h-10 rounded-pill border border-hairline-strong bg-elevated px-4 text-sm font-medium text-ink hover:bg-soft">Reject</button
+    >
+    <button type="button" data-consent-choice="granted" class="h-10 rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
+      >Accept</button
+    >
+  </div>
+</div>
+
+<script>
+  import { track } from '../../lib/analytics';
+
+  const KEY = 'fmf.consent';
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+  const read = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  const show = () => {
+    if (!box) return;
+    box.hidden = false;
+    box.querySelector<HTMLButtonElement>('[data-consent-choice="denied"]')?.focus({ preventScroll: true });
+  };
+  if (!read()) show();
+  box?.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = b.dataset.consentChoice === 'granted' ? 'granted' : 'denied';
+      try {
+        localStorage.setItem(KEY, v);
+      } catch {
+        /* ignore */
+      }
+      window.gtag?.('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      track('consent_choice', { choice: v });
+      box.hidden = true;
+    }),
+  );
+  document.querySelectorAll('[data-cookie-settings]').forEach((el) => el.addEventListener('click', show));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && box && !box.hidden && read()) box.hidden = true;
+  });
+</script>

@@ -239,3 +239,29 @@
     text-underline-offset: 3px;
   }
 }
+
+/* Printing only the PD ruler at true size. */
+@media print {
+  body[data-print-ruler] main * {
+    visibility: hidden;
+  }
+  body[data-print-ruler] [data-ruler-print],
+  body[data-print-ruler] [data-ruler-print] * {
+    visibility: visible;
+  }
+  body[data-print-ruler] [data-ruler-print] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    border: 0;
+    padding: 0;
+  }
+  body[data-print-ruler] [data-ruler-print] svg {
+    width: 180mm !important;
+    height: 120mm !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  @page {
+    margin: 12mm;
+  }
+}

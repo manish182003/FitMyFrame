@@ -1,0 +1,90 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ShapeDiagram from '../components/content/ShapeDiagram.astro';
+import { SHAPES, PROTOTYPES } from '../lib/measure/faceShape';
+import { SHAPE_ADVICE, FRAME_STYLE_LABELS } from '../data/shapeAdvice';
+import { pageEntry } from '../lib/content';
+import { site } from '../config/site';
+
+const entry = await pageEntry('face-shape-chart');
+const d = entry.data;
+const { Content } = await render(entry);
+const path = '/face-shape-chart/';
+const embed = `<a href="${site.url}${path}"><img src="${site.url}/face-shape-chart.svg" alt="Face shape chart showing the 7 face shapes: oval, round, square, oblong, heart, diamond and triangle" width="800" height="470" loading="lazy"></a>\n<p>Face shape chart by <a href="${site.url}${path}">FitMyFrames</a></p>`;
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow}
+  path={path}
+  crumbs={[{ name: 'Face shape chart', path }]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+  wide
+>
+  <div slot="top" class="not-prose">
+    <figure class="rounded-lg border border-hairline bg-elevated p-4 sm:p-6" id="chart">
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          SHAPES.map((s) => (
+            <li class="rounded-md border border-hairline p-3">
+              <a href={`/face-shapes/${s}/`} class="block text-center">
+                <ShapeDiagram shape={s} guides class="mx-auto h-40 w-auto text-ink" />
+                <span class="mt-2 block font-medium text-ink">{SHAPE_ADVICE[s].label}</span>
+              </a>
+              <p class="mt-1 text-xs text-body">{SHAPE_ADVICE[s].summary}</p>
+              <p class="mt-2 font-mono text-[11px] text-mute">L/C {PROTOTYPES[s].lengthRatio.toFixed(2)} · F {PROTOTYPES[s].foreheadRatio.toFixed(2)} · J {PROTOTYPES[s].jawRatio.toFixed(2)}</p>
+              <p class="mt-1 text-xs text-body"><span class="text-mute">Frames:</span> {SHAPE_ADVICE[s].best.slice(0, 3).map((f) => FRAME_STYLE_LABELS[f]).join(', ')}</p>
+            </li>
+          ))
+        }
+        <li class="grid place-items-center rounded-md border border-dashed border-hairline-strong p-4 text-center">
+          <div>
+            <p class="font-medium text-ink">Not sure which you are?</p>
+            <a href="/face-shape-detector/" class="mt-3 inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90">Use the detector</a>
+          </div>
+        </li>
+      </ul>
+      <figcaption class="mt-4 text-xs text-mute">F = forehead width, C = cheekbone width, J = jaw width, L = face length. Ratios are relative to cheekbone width.</figcaption>
+    </figure>
+    <div class="mt-4 flex flex-wrap gap-3 no-print">
+      <button type="button" data-print class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Print chart</button>
+      <a href="/face-shape-chart.svg" download="face-shape-chart.svg" class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Download SVG</a>
+    </div>
+    <section class="mt-8 rounded-lg border border-hairline bg-elevated p-5 no-print" aria-labelledby="embed-title">
+      <h2 id="embed-title" class="text-heading-md">Embed this chart</h2>
+      <p class="mt-1 text-sm text-body">Free to use on your site or blog with the credit link included.</p>
+      <label for="embed-code" class="sr-only">Embed code</label>
+      <textarea id="embed-code" readonly rows="4" class="mt-3 w-full rounded-sm border border-hairline-strong bg-soft p-3 font-mono text-xs text-ink">{embed}</textarea>
+      <div class="mt-2 flex items-center gap-3">
+        <button type="button" data-copy-embed class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Copy embed code</button>
+        <span data-embed-status role="status" aria-live="polite" class="text-sm text-mute"></span>
+      </div>
+    </section>
+    <div class="mt-12"></div>
+  </div>
+  <Content />
+</ArticleLayout>
+
+<script>
+  import { track } from '../lib/analytics';
+  document.querySelector('[data-print]')?.addEventListener('click', () => print());
+  document.querySelector('[data-copy-embed]')?.addEventListener('click', async () => {
+    const ta = document.querySelector<HTMLTextAreaElement>('#embed-code')!;
+    const status = document.querySelector<HTMLElement>('[data-embed-status]')!;
+    try {
+      await navigator.clipboard.writeText(ta.value);
+      status.textContent = 'Copied.';
+    } catch {
+      ta.select();
+      status.textContent = 'Press Ctrl+C / ⌘C to copy.';
+    }
+    track('embed_code_copied', { asset: 'face_shape_chart' });
+  });
+</script>

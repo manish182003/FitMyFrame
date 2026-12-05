@@ -1,0 +1,75 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import PdChart from '../components/content/PdChart.astro';
+import { ADULT_PD, CHILD_PD } from '../data/pdData';
+import { pageEntry } from '../lib/content';
+
+const entry = await pageEntry('average-pupillary-distance');
+const d = entry.data;
+const { Content } = await render(entry);
+const path = '/average-pupillary-distance/';
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow}
+  path={path}
+  crumbs={[{ name: 'Average pupillary distance', path }]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+>
+  <div slot="top" class="not-prose">
+    <div class="grid gap-3 sm:grid-cols-3">
+      <div class="rounded-md border border-hairline bg-elevated p-4"><p class="text-sm text-mute">Adults overall</p><p class="mt-1 text-heading-lg text-ink">≈ 63 mm</p><p class="text-xs text-mute">Typical range 50–70 mm (Cleveland Clinic)</p></div>
+      <div class="rounded-md border border-hairline bg-elevated p-4"><p class="text-sm text-mute">Adult women</p><p class="mt-1 text-heading-lg text-ink">61.7 mm</p><p class="text-xs text-mute">Mean, SD 3.6 (ANSUR II)</p></div>
+      <div class="rounded-md border border-hairline bg-elevated p-4"><p class="text-sm text-mute">Adult men</p><p class="mt-1 text-heading-lg text-ink">64.0 mm</p><p class="text-xs text-mute">Mean, SD 3.4 (ANSUR II)</p></div>
+    </div>
+
+    <h2 class="mt-12 text-heading-lg" id="adults">Average PD for adults (table)</h2>
+    <div class="mt-4 overflow-x-auto rounded-md border border-hairline bg-elevated">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Adult interpupillary distance in millimetres, US Army ANSUR II survey 2012</caption>
+        <thead class="border-b border-hairline text-mute">
+          <tr><th scope="col" class="p-3 font-medium">Group</th><th scope="col" class="p-3 font-medium">People</th><th scope="col" class="p-3 font-medium">Mean</th><th scope="col" class="p-3 font-medium">SD</th><th scope="col" class="p-3 font-medium">5th %</th><th scope="col" class="p-3 font-medium">Median</th><th scope="col" class="p-3 font-medium">95th %</th><th scope="col" class="p-3 font-medium">Min–max</th></tr>
+        </thead>
+        <tbody class="divide-y divide-hairline font-mono text-ink">
+          {
+            ADULT_PD.map((r) => (
+              <tr>
+                <th scope="row" class="p-3 font-sans font-medium">{r.group}</th>
+                <td class="p-3">{r.n.toLocaleString('en-US')}</td>
+                <td class="p-3">{r.mean}</td>
+                <td class="p-3">{r.sd}</td>
+                <td class="p-3">{r.p5}</td>
+                <td class="p-3">{r.p50}</td>
+                <td class="p-3">{r.p95}</td>
+                <td class="p-3">{r.min}–{r.max}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-mute">All values in mm. Source: 2012 Anthropometric Survey of US Army Personnel (ANSUR II), as tabulated on Wikipedia.</p>
+
+    <h2 class="mt-12 text-heading-lg" id="children">Average PD for children by age</h2>
+    <PdChart />
+    <div class="overflow-x-auto rounded-md border border-hairline bg-elevated">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Average children's interpupillary distance by age in millimetres (Bhalla et al. 2022)</caption>
+        <thead class="border-b border-hairline text-mute"><tr><th scope="col" class="p-3 font-medium">Age</th><th scope="col" class="p-3 font-medium">Boys (mm)</th><th scope="col" class="p-3 font-medium">Girls (mm)</th></tr></thead>
+        <tbody class="divide-y divide-hairline font-mono text-ink">
+          {CHILD_PD.map((r) => <tr><th scope="row" class="p-3 font-sans font-normal">{r.label}</th><td class="p-3">{r.boys.toFixed(1)}</td><td class="p-3">{r.girls.toFixed(1)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 mb-12 text-xs text-mute">Means converted from cm. Source: Bhalla, Kaur & Kaur 2022, Table I (Indian children; PD derived from canthal distances).</p>
+  </div>
+  <Content />
+</ArticleLayout>

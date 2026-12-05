@@ -1,0 +1,42 @@
+---
+/**
+ * Google Consent Mode v2 defaults + deferred GA4. Renders nothing when PUBLIC_GA_ID is unset
+ * except the consent defaults (so the banner still records a choice for later ad setups).
+ * EEA/UK/CH: everything denied until the visitor accepts. Elsewhere: analytics allowed by
+ * default, ads denied; "Reject" denies everything everywhere.
+ */
+const gaId = import.meta.env.PUBLIC_GA_ID ?? '';
+---
+
+<script is:inline define:vars={{ gaId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  var eea = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: eea, wait_for_update: 500 });
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  try {
+    var c = localStorage.getItem('fmf.consent');
+    if (c) {
+      var g = c === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+    }
+  } catch (e) {}
+  if (gaId) {
+    var load = function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var debug = /[?&]debug_mode=1/.test(location.search);
+      gtag('config', gaId, debug ? { debug_mode: true } : {});
+    };
+    var idle = function () {
+      'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500);
+    };
+    document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
+  }
+</script>

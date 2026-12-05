@@ -1,0 +1,16 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import SizeCalculator from '../components/tools/SizeCalculator.astro';
+import { pageEntry } from '../lib/content';
+const entry = await pageEntry('glasses-size-calculator');
+---
+
+<ToolLayout
+  entry={entry}
+  path="/glasses-size-calculator/"
+  crumbs={[{ name: 'Glasses size calculator', path: '/glasses-size-calculator/' }]}
+  toolName="Glasses Size Calculator"
+  disclaimerRange="±4 mm for frame width estimates; sizes vary by brand"
+>
+  <SizeCalculator />
+</ToolLayout>

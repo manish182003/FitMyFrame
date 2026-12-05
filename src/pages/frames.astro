@@ -1,0 +1,16 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import FramesGrid from '../components/content/FramesGrid.astro';
+import { pageEntry } from '../lib/content';
+const entry = await pageEntry('frames');
+---
+
+<ToolLayout
+  entry={entry}
+  path="/frames/"
+  crumbs={[{ name: 'Frames in your size', path: '/frames/' }]}
+  toolName="Frames in Your Size Finder"
+  disclaimerRange="sizes come from store listings and may differ by a millimetre or two"
+>
+  <FramesGrid />
+</ToolLayout>

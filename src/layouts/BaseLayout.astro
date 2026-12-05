@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import SEO from '../components/layout/SEO.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import Analytics from '../components/layout/Analytics.astro';
+import ConsentBanner from '../components/layout/ConsentBanner.astro';
+import { site } from '../config/site';
+import { breadcrumbList, organization, website, type Crumb, type JsonLd } from '../lib/seo/schema';
+import type { PageMeta } from '../lib/seo/meta';
+
+interface Props extends PageMeta {
+  crumbs?: Crumb[];
+  jsonLd?: (JsonLd | null)[];
+}
+const { crumbs = [], jsonLd = [], ...meta } = Astro.props;
+const allCrumbs: Crumb[] = crumbs.length ? [{ name: 'Home', path: '/' }, ...crumbs] : [];
+const ld = [organization(), website(), allCrumbs.length ? breadcrumbList(allCrumbs) : null, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('fmf.theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <SEO {...meta} jsonLd={ld} />
+    <Analytics />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col antialiased">
+    <Header />
+    <Breadcrumbs items={allCrumbs} />
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+  </body>
+</html>

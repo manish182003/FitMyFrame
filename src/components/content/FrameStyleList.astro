@@ -1,0 +1,45 @@
+---
+/** "Best frames / frames to avoid" block with drawings, plus an affiliate CTA to the finder. */
+import FrameArt from './FrameArt.astro';
+import AffiliateDisclosure from './AffiliateDisclosure.astro';
+import { FRAME_STYLE_LABELS, SHAPE_ADVICE } from '../../data/shapeAdvice';
+import type { FaceShape } from '../../lib/measure/faceShape';
+interface Props {
+  shape: FaceShape;
+}
+const { shape } = Astro.props;
+const a = SHAPE_ADVICE[shape];
+---
+
+<div class="not-prose my-8 rounded-lg border border-hairline bg-elevated p-5 sm:p-6">
+  <p class="eyebrow">Frames for a {a.label.toLowerCase()} face</p>
+  <p class="mt-2 text-body">{a.why}</p>
+  <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    {
+      a.best.map((s) => (
+        <li class="rounded-md border border-hairline p-3 text-center">
+          <FrameArt style={s} class="mx-auto h-12 w-full text-ink" />
+          <span class="mt-2 block text-sm font-medium text-ink">{FRAME_STYLE_LABELS[s]}</span>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    a.avoid.length > 0 && (
+      <p class="mt-4 text-sm text-body">
+        <span class="font-medium text-ink">Usually less flattering:</span> {a.avoid.map((s) => FRAME_STYLE_LABELS[s]).join(', ')}.
+      </p>
+    )
+  }
+  <div class="mt-5 flex flex-wrap gap-3">
+    <a
+      href={`/frames/?shape=${shape}`}
+      class="inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90"
+      >See {a.label.toLowerCase()}-friendly frames in your size</a
+    >
+    <a href="/" class="inline-flex h-10 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >Measure my frame size</a
+    >
+  </div>
+  <div class="mt-4"><AffiliateDisclosure compact /></div>
+</div>

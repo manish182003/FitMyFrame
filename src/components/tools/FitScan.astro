@@ -1,0 +1,73 @@
+---
+/** Home page: one camera session → face shape + PD + face width → Fit Profile. */
+import CameraView from './CameraView.astro';
+import FitProfileCard from './FitProfileCard.astro';
+---
+
+<div data-fit-scan>
+  <CameraView id="fit-scan" title="Fit scan: face shape, PD and frame size" allowUpload uploadNote="A photo gives face shape and frame size; PD needs the live camera.">
+    <div slot="results">
+      <div data-fs-results></div>
+      <div class="mt-8"><FitProfileCard heading="Saved to your Fit Profile" /></div>
+    </div>
+    <a slot="results-actions" href="/pd-meter/" class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+      >Refine PD with a card</a
+    >
+  </CameraView>
+</div>
+
+<script>
+  import { ScanController } from '../../scripts/scanController';
+  import { computeFit } from '../../scripts/compute';
+  import { faceShapeResultHtml, frameRecHtml, landmarkOutlineSvg, pdResultHtml } from '../../scripts/render';
+  import { saveFitProfile } from '../../lib/storage/fitProfile';
+  import { pdBucket } from '../../lib/measure/pd';
+  import { track } from '../../lib/analytics';
+
+  const root = document.querySelector<HTMLElement>('#fit-scan');
+  const out = document.querySelector<HTMLElement>('[data-fs-results]');
+  if (root && out) {
+    new ScanController(root, {
+      tool: 'fit_scan',
+      targetFrames: 24,
+      onReset: () => (out.innerHTML = ''),
+      onComplete: (o) => {
+        const r = computeFit(o);
+        if (!r.face || !r.scores.length) throw new Error('We could not measure your face. Please try again in better light.');
+        const parts: string[] = [];
+        parts.push(faceShapeResultHtml(r.scores, r.face, landmarkOutlineSvg(o.lastPx, r.face), { photo: o.source === 'photo' }));
+        if (r.pd) parts.push(`<div class="mt-10 border-t border-hairline pt-8">${pdResultHtml(r.pd)}</div>`);
+        else if (o.source === 'photo')
+          parts.push(
+            `<p class="mt-8 rounded-md border border-hairline bg-soft p-4 text-sm text-body">PD needs the live camera (it averages many frames and corrects for camera distance). <a class="text-link underline underline-offset-4" href="/pd-meter/">Measure your PD</a>.</p>`,
+          );
+        if (r.rec)
+          parts.push(
+            `<div class="mt-10 border-t border-hairline pt-8"><p class="eyebrow">Your frame size</p><p class="mt-2 text-sm text-body">From a face width of about ${Math.round(r.faceWidthMm!)} mm${r.pd ? ` and a PD of ${r.pd.pd} mm` : ''}. Compare these with the numbers printed inside a frame’s arm.</p><div class="mt-4">${frameRecHtml(r.rec)}</div></div>`,
+          );
+        out.innerHTML = parts.join('');
+        const top = r.scores[0]!;
+        const second = r.scores[1]!;
+        saveFitProfile({
+          faceShape: { top: top.shape, runnerUp: second.shape, topScore: Math.round(top.score), runnerUpScore: Math.round(second.score), ratios: r.face },
+          ...(r.pd
+            ? {
+                pd: {
+                  pd: r.pd.pd,
+                  rightPd: r.pd.rightPd,
+                  leftPd: r.pd.leftPd,
+                  nearPd: r.pd.nearPd,
+                  rangeMm: r.pd.rangeMm,
+                  source: r.pd.source,
+                  confidence: r.pd.confidence,
+                },
+              }
+            : {}),
+          ...(r.faceWidthMm ? { faceWidthMm: Math.round(r.faceWidthMm) } : {}),
+          ...(r.rec ? { frame: r.rec } : {}),
+        });
+        track('scan_completed', { tool: 'fit_scan', source: o.source, face_shape: top.shape, pd_bucket: r.pd ? pdBucket(r.pd.pd) : undefined, frame_size: r.rec?.size });
+      },
+    });
+  }
+</script>

@@ -1,0 +1,25 @@
+---
+import ShapeDiagram from './ShapeDiagram.astro';
+import { SHAPES } from '../../lib/measure/faceShape';
+import { SHAPE_ADVICE } from '../../data/shapeAdvice';
+interface Props {
+  heading?: string;
+}
+const { heading } = Astro.props;
+---
+
+<section class="not-prose my-10" aria-label={heading ?? 'The 7 face shapes'}>
+  {heading && <h2 class="text-heading-lg">{heading}</h2>}
+  <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+    {
+      SHAPES.map((s) => (
+        <li>
+          <a href={`/face-shapes/${s}/`} class="block h-full rounded-md border border-hairline bg-elevated p-3 text-center transition-colors hover:border-hairline-strong">
+            <ShapeDiagram shape={s} class="mx-auto h-24 w-auto text-ink" />
+            <span class="mt-2 block text-sm font-medium text-ink">{SHAPE_ADVICE[s].label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

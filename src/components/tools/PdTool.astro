@@ -1,0 +1,303 @@
+---
+/**
+ * PD meter: iris scale by default, optional bank/ID card calibration, adult/child mode,
+ * single/dual/near PD with ± range, and "measure 3 times" history (this tab only).
+ */
+import CameraView from './CameraView.astro';
+---
+
+<CameraView id="pd-tool" title="Pupillary distance meter">
+  <fieldset slot="options" class="mt-6 grid gap-4 sm:grid-cols-2">
+    <legend class="sr-only">Measurement options</legend>
+    <div class="rounded-md border border-hairline p-4">
+      <p class="text-sm font-medium text-ink" id="pd-who">Who is being measured?</p>
+      <div class="mt-2 flex gap-4 text-sm" role="radiogroup" aria-labelledby="pd-who">
+        <label class="flex items-center gap-2"><input type="radio" name="pd-mode" value="adult" checked class="accent-current" /> Adult</label>
+        <label class="flex items-center gap-2"><input type="radio" name="pd-mode" value="child" class="accent-current" /> Child (under 16)</label>
+      </div>
+    </div>
+    <div class="rounded-md border border-hairline p-4">
+      <p class="text-sm font-medium text-ink" id="pd-scale">Scale</p>
+      <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm" role="radiogroup" aria-labelledby="pd-scale">
+        <label class="flex items-center gap-2"><input type="radio" name="pd-scale" value="iris" checked class="accent-current" /> Iris (no card, ±2.5 mm)</label>
+        <label class="flex items-center gap-2"><input type="radio" name="pd-scale" value="card" class="accent-current" /> Bank/ID card (±1 mm)</label>
+      </div>
+      <p class="mt-2 text-xs text-mute" data-child-note hidden>For children we recommend card mode – iris size varies more at young ages.</p>
+    </div>
+  </fieldset>
+
+  <div slot="scan-extra" data-card-ui hidden class="rounded-md border border-hairline bg-soft p-4">
+    <div data-card-step="hold">
+      <p class="font-medium text-ink">Card calibration</p>
+      <p class="mt-1 text-sm text-body">
+        Hold any card the size of a bank card (85.6 × 54 mm – a library, gift or ID card works; hide the numbers) flat against your
+        forehead just above your eyebrows, long side horizontal. Look at the camera, then press Capture.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" data-card-capture class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Capture</button>
+        <button type="button" data-card-skip class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Skip – use iris scale</button>
+      </div>
+    </div>
+    <div data-card-step="mark" hidden>
+      <p class="font-medium text-ink">Mark the card’s left and right edges</p>
+      <p class="mt-1 text-sm text-body">Drag the two blue lines (or use the sliders) so they sit exactly on the card’s short edges.</p>
+      <div class="relative mt-3 touch-none select-none overflow-hidden rounded-sm bg-black">
+        <canvas data-card-canvas class="block h-auto w-full" aria-label="Still photo of you holding the card"></canvas>
+      </div>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <label class="text-sm text-body">Left edge <input type="range" data-card-left class="w-full accent-current" min="0" max="1000" step="1" /></label>
+        <label class="text-sm text-body">Right edge <input type="range" data-card-right class="w-full accent-current" min="0" max="1000" step="1" /></label>
+      </div>
+      <p data-card-msg role="status" aria-live="polite" class="mt-2 text-sm text-error"></p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" data-card-confirm class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Use these edges</button>
+        <button type="button" data-card-retake class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Retake</button>
+      </div>
+    </div>
+  </div>
+
+  <div slot="results">
+    <div data-pd-results></div>
+    <div data-pd-history class="mt-8 rounded-md border border-hairline p-4" hidden>
+      <h3 class="text-heading-md">Measure 3 times</h3>
+      <p class="mt-1 text-sm text-body">
+        Take three scans and use the middle value. If they differ by more than 2 mm, check your lighting and distance, or use card mode.
+      </p>
+      <ol data-pd-history-list class="mt-3 space-y-1 font-mono text-sm text-ink"></ol>
+      <p data-pd-history-summary class="mt-2 text-sm text-body"></p>
+    </div>
+  </div>
+  <a slot="results-actions" href="/glasses-size-calculator/" class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+    >Find my frame size</a
+  >
+</CameraView>
+
+<script>
+  import { ScanController, type SamplingApi } from '../../scripts/scanController';
+  import { computeFit } from '../../scripts/compute';
+  import { pdResultHtml } from '../../scripts/render';
+  import { saveFitProfile } from '../../lib/storage/fitProfile';
+  import { pdBucket, irisDiameterPx, type PdMode } from '../../lib/measure/pd';
+  import { CARD_WIDTH_MM, calibrateWithCard, isPlausibleIris } from '../../lib/measure/cardCalibration';
+  import { estimateDistanceMm } from '../../lib/measure/convergence';
+  import { LM, median } from '../../lib/measure/geometry';
+  import { track } from '../../lib/analytics';
+
+  const root = document.querySelector<HTMLElement>('#pd-tool');
+  const out = document.querySelector<HTMLElement>('[data-pd-results]');
+  const HISTORY_KEY = 'fmf.pdHistory';
+
+  const mode = () => (document.querySelector<HTMLInputElement>('input[name="pd-mode"]:checked')?.value ?? 'adult') as PdMode;
+  const scaleChoice = () => (document.querySelector<HTMLInputElement>('input[name="pd-scale"]:checked')?.value ?? 'iris') as 'iris' | 'card';
+  document.querySelectorAll('input[name="pd-mode"]').forEach((r) =>
+    r.addEventListener('change', () => {
+      const note = document.querySelector<HTMLElement>('[data-child-note]');
+      if (note) note.hidden = mode() !== 'child';
+    }),
+  );
+
+  let personalIrisMm: number | null = null;
+  let cancelCard: (() => void) | null = null;
+
+  function cardCalibration(api: SamplingApi): Promise<void> {
+    const ui = document.querySelector<HTMLElement>('[data-card-ui]')!;
+    const hold = ui.querySelector<HTMLElement>('[data-card-step="hold"]')!;
+    const mark = ui.querySelector<HTMLElement>('[data-card-step="mark"]')!;
+    const canvas = ui.querySelector<HTMLCanvasElement>('[data-card-canvas]')!;
+    const left = ui.querySelector<HTMLInputElement>('[data-card-left]')!;
+    const right = ui.querySelector<HTMLInputElement>('[data-card-right]')!;
+    const msg = ui.querySelector<HTMLElement>('[data-card-msg]')!;
+    const ctx = canvas.getContext('2d')!;
+    let still: ImageData | null = null;
+    let irisPx = 0;
+    ui.hidden = false;
+    hold.hidden = false;
+    mark.hidden = true;
+    msg.textContent = '';
+
+    const draw = () => {
+      if (!still) return;
+      ctx.putImageData(still, 0, 0);
+      ctx.strokeStyle = '#3291ff';
+      ctx.lineWidth = Math.max(2, canvas.width / 400);
+      for (const v of [left.valueAsNumber, right.valueAsNumber]) {
+        ctx.beginPath();
+        ctx.moveTo(v, 0);
+        ctx.lineTo(v, canvas.height);
+        ctx.stroke();
+      }
+    };
+
+    return new Promise<void>((resolve, reject) => {
+      const cleanup = () => {
+        ui.hidden = true;
+        cancelCard = null;
+        ac.abort();
+      };
+      const ac = new AbortController();
+      const sig = { signal: ac.signal };
+      cancelCard = () => {
+        cleanup();
+        reject(new Error('cancelled'));
+      };
+      ui.querySelector('[data-card-skip]')!.addEventListener(
+        'click',
+        () => {
+          personalIrisMm = null;
+          cleanup();
+          resolve();
+        },
+        sig,
+      );
+      ui.querySelector('[data-card-capture]')!.addEventListener(
+        'click',
+        () => {
+          const f = api.latest();
+          if (!f) {
+            msg.textContent = '';
+            api.setGuidance('We need to see your face to capture – center your face in the oval.');
+            return;
+          }
+          const v = api.video;
+          canvas.width = v.videoWidth;
+          canvas.height = v.videoHeight;
+          ctx.drawImage(v, 0, 0);
+          still = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          irisPx = (irisDiameterPx(f.px, LM.rightIris) + irisDiameterPx(f.px, LM.leftIris)) / 2;
+          // Initial guess: a card is ~7.3 iris diameters wide, centred on the nose bridge.
+          const cx = f.px[LM.noseBridge]!.x;
+          const half = (CARD_WIDTH_MM / 11.7) * irisPx * 0.5;
+          for (const r of [left, right]) {
+            r.max = String(canvas.width);
+          }
+          left.value = String(Math.round(cx - half));
+          right.value = String(Math.round(cx + half));
+          hold.hidden = true;
+          mark.hidden = false;
+          draw();
+          left.focus();
+        },
+        sig,
+      );
+      left.addEventListener('input', draw, sig);
+      right.addEventListener('input', draw, sig);
+      // Pointer dragging: move whichever line is closer.
+      let dragging: HTMLInputElement | null = null;
+      const toX = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        return ((e.clientX - rect.left) / rect.width) * canvas.width;
+      };
+      canvas.addEventListener(
+        'pointerdown',
+        (e) => {
+          const x = toX(e);
+          dragging = Math.abs(x - left.valueAsNumber) < Math.abs(x - right.valueAsNumber) ? left : right;
+          dragging.value = String(Math.round(x));
+          canvas.setPointerCapture(e.pointerId);
+          draw();
+        },
+        sig,
+      );
+      canvas.addEventListener(
+        'pointermove',
+        (e) => {
+          if (!dragging) return;
+          dragging.value = String(Math.round(toX(e)));
+          draw();
+        },
+        sig,
+      );
+      canvas.addEventListener('pointerup', () => (dragging = null), sig);
+      ui.querySelector('[data-card-retake]')!.addEventListener(
+        'click',
+        () => {
+          hold.hidden = false;
+          mark.hidden = true;
+          msg.textContent = '';
+        },
+        sig,
+      );
+      ui.querySelector('[data-card-confirm]')!.addEventListener(
+        'click',
+        () => {
+          const cardPx = Math.abs(right.valueAsNumber - left.valueAsNumber);
+          if (cardPx < 40 || irisPx <= 0) {
+            msg.textContent = 'Move the lines onto the card’s left and right edges.';
+            return;
+          }
+          const d = estimateDistanceMm(CARD_WIDTH_MM, cardPx, canvas.width);
+          const cal = calibrateWithCard(cardPx, irisPx, d);
+          if (!isPlausibleIris(cal.irisMm)) {
+            msg.textContent = 'That doesn’t look right – check the lines sit exactly on the card edges, or retake the photo.';
+            return;
+          }
+          personalIrisMm = cal.irisMm;
+          still = null;
+          cleanup();
+          resolve();
+        },
+        sig,
+      );
+    });
+  }
+
+  function renderHistory(pd: number) {
+    let list: number[] = [];
+    try {
+      list = JSON.parse(sessionStorage.getItem(HISTORY_KEY) ?? '[]');
+    } catch {
+      list = [];
+    }
+    list = [...list, pd].slice(-3);
+    try {
+      sessionStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+    } catch {
+      /* ignore */
+    }
+    const box = document.querySelector<HTMLElement>('[data-pd-history]')!;
+    box.hidden = false;
+    box.querySelector('[data-pd-history-list]')!.innerHTML = list.map((v, i) => `<li>Scan ${i + 1}: ${v} mm</li>`).join('');
+    const sum = box.querySelector<HTMLElement>('[data-pd-history-summary]')!;
+    if (list.length < 3) sum.textContent = `${3 - list.length} more scan${list.length === 2 ? '' : 's'} recommended.`;
+    else {
+      const spread = Math.max(...list) - Math.min(...list);
+      sum.textContent = `Middle value: ${median(list)} mm. Spread: ${spread.toFixed(1)} mm${spread > 2 ? ' – larger than 2 mm, so measure again or use card mode.' : ' – consistent.'}`;
+    }
+  }
+
+  if (root && out) {
+    new ScanController(root, {
+      tool: 'pd_meter',
+      targetFrames: 30,
+      beforeSampling: (api) => {
+        personalIrisMm = null;
+        return scaleChoice() === 'card' ? cardCalibration(api) : Promise.resolve();
+      },
+      onReset: () => {
+        out.innerHTML = '';
+        cancelCard?.();
+      },
+      onComplete: (o) => {
+        const source = personalIrisMm ? 'card' : 'iris';
+        const r = computeFit(o, { source, irisMm: personalIrisMm ?? undefined, mode: mode() });
+        if (!r.pd) throw new Error('We could not collect enough steady frames to measure your PD. Please try again.');
+        out.innerHTML = pdResultHtml(r.pd);
+        renderHistory(r.pd.pd);
+        saveFitProfile({
+          pd: {
+            pd: r.pd.pd,
+            rightPd: r.pd.rightPd,
+            leftPd: r.pd.leftPd,
+            nearPd: r.pd.nearPd,
+            rangeMm: r.pd.rangeMm,
+            source: r.pd.source,
+            confidence: r.pd.confidence,
+          },
+          ...(r.faceWidthMm ? { faceWidthMm: Math.round(r.faceWidthMm) } : {}),
+          ...(r.rec ? { frame: r.rec } : {}),
+        });
+        track('scan_completed', { tool: 'pd_meter', source: r.pd.source, pd_bucket: pdBucket(r.pd.pd), mode: r.pd.mode, confidence: r.pd.confidence });
+      },
+    });
+  }
+</script>

@@ -1,0 +1,17 @@
+---
+import { PROTOTYPES, SHAPE_LABELS, type FaceShape } from '../../lib/measure/faceShape';
+import { faceOutlineSvg } from '../../lib/art/faceOutline';
+interface Props {
+  shape: FaceShape;
+  guides?: boolean;
+  class?: string;
+}
+const { shape, guides = false, class: cls = 'w-full h-auto text-ink' } = Astro.props;
+const svg = faceOutlineSvg(PROTOTYPES[shape], {
+  title: `${SHAPE_LABELS[shape]} face shape outline${guides ? ' with forehead (F), cheekbone (C), jaw (J) and length (L) guides' : ''}`,
+  guides,
+  className: cls,
+});
+---
+
+<Fragment set:html={svg} />
