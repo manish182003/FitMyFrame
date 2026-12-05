@@ -32,16 +32,17 @@ Browsers only allow camera access on `localhost` or HTTPS. To test on a phone, r
 
 ## Scripts
 
-| Command                           | What it does                                                                                                                         |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev`                     | Dev server with hot reload                                                                                                           |
-| `npm run build`                   | `astro check` (types and content schemas), then the static build into `dist/`                                                        |
-| `npm run preview`                 | Serves `dist/` at http://localhost:4321                                                                                              |
-| `npm test`                        | Vitest unit tests (`tests/unit`): PD, face shape and frame size maths                                                                |
-| `npm run test:e2e`                | Playwright tests (`tests/e2e`) against `npm run preview`. Build first. On a new machine, run `npx playwright install chromium` once. |
-| `npm run lint` / `npm run format` | ESLint / Prettier                                                                                                                    |
-| `npm run lighthouse`              | Serves the existing `dist/` (build first) and saves Lighthouse reports to `docs/lighthouse/`                                         |
-| `npm run deploy`                  | Builds, then runs `wrangler pages deploy`. **Do not run until launch sign-off.**                                                     |
+| Command                           | What it does                                                                                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                     | Dev server with hot reload                                                                                                                                                                                         |
+| `npm run build`                   | `astro check` (types and content schemas), then the static build into `dist/`                                                                                                                                      |
+| `npm run preview`                 | Serves `dist/` at http://localhost:4321                                                                                                                                                                            |
+| `npm test`                        | Vitest unit tests (`tests/unit`): PD, face shape and frame size maths                                                                                                                                              |
+| `npm run test:e2e`                | Playwright tests (`tests/e2e`) against `npm run preview` on port 4324. Build first, and stop any other `astro preview` (Astro runs one per project). On a new machine, run `npx playwright install chromium` once. |
+| `npm run lint` / `npm run format` | ESLint / Prettier                                                                                                                                                                                                  |
+| `npm run lighthouse`              | Serves the existing `dist/` (build first) and saves Lighthouse reports to `docs/lighthouse/`                                                                                                                       |
+| `node scripts/audit-site.mjs`     | Full-site audit: sideways scroll, alt text, tap targets, console errors, broken links. Needs `npx astro preview --port 4323` running.                                                                              |
+| `npm run deploy`                  | Builds, then runs `wrangler pages deploy`. **Do not run until launch sign-off.**                                                                                                                                   |
 
 ## Deploy (when approved)
 
