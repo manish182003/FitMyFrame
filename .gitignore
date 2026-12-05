@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# generated MediaPipe runtime (copied from node_modules by scripts/copy-mediapipe.mjs)
+public/wasm/
+# test output
+playwright-report/
+test-results/
+.wrangler/
+.dev.vars

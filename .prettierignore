@@ -1,0 +1,6 @@
+dist
+node_modules
+public/wasm
+public/models
+package-lock.json
+src/content/**/*.md

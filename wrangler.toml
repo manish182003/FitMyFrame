@@ -1,0 +1,4 @@
+# Cloudflare Pages project config. Do NOT deploy before Phase 3 sign-off.
+name = "fitmyframes"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
