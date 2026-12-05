@@ -9,7 +9,7 @@ export const site = {
   lang: 'en',
   /** Contact address (set up Cloudflare Email Routing before launch, see docs/launch-checklist.md). */
   email: 'hello@fitmyframes.com',
-  /** Logo placeholder: replace /public/logo.svg with the logofa.st export (same file name). */
+  /** Logo mark (made with logofa.st). After changing it, run node scripts/generate-icons.mjs. */
   logo: '/logo.svg',
   ogDefault: '/og-default.png',
   /** Social profiles for Organization schema "sameAs". Add when they exist. */

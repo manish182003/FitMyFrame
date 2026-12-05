@@ -6,8 +6,8 @@ decisions are yours.
 
 ## 0. Before deploying
 
-- [ ] Replace the placeholder logo and favicon: export from logofa.st into `public/logo.svg` and
-      `public/favicon.svg`, then run `node scripts/generate-icons.mjs` to regenerate the PNG icons.
+- [x] Logo and favicon: made with logofa.st (Lucide glasses, black rounded square) – `public/logo.svg`,
+      `public/favicon.svg`; PNGs via `node scripts/generate-icons.mjs`. Optional: a wordmark or custom mark later.
 - [ ] Fill in the operator's legal name, postal address and governing law in
       `src/content/pages/privacy.md` and `terms.md`, then remove the placeholder notices. Have
       both reviewed by a qualified professional.

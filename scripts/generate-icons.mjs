@@ -1,19 +1,20 @@
-// Regenerates PNG icons from public/favicon.svg. Run after replacing the logo: node scripts/generate-icons.mjs
+// Regenerates PNG icons from the logo. Run after changing public/logo.svg:
+//   node scripts/generate-icons.mjs
+// public/favicon.svg and public/logo.svg are the logofa.st mark (rounded black square).
+// scripts/logo-square.svg is the same mark without rounded corners, for platforms that apply
+// their own mask (iOS home screen, Android maskable icons).
 import sharp from 'sharp';
-const src = 'public/favicon.svg';
+
+const rounded = 'public/logo.svg';
+const square = 'scripts/logo-square.svg';
 const out = [
-  ['public/favicon-32.png', 32],
-  ['public/apple-touch-icon.png', 180],
-  ['public/icon-192.png', 192],
-  ['public/icon-512.png', 512],
+  [rounded, 'public/favicon-32.png', 32],
+  [rounded, 'public/icon-192.png', 192],
+  [rounded, 'public/icon-512.png', 512],
+  [square, 'public/apple-touch-icon.png', 180],
+  [square, 'public/icon-maskable-512.png', 512],
 ];
-for (const [file, size] of out) {
-  const pad = Math.round(size * 0.12);
-  await sharp(src, { density: 600 })
-    .resize(size - pad * 2, size - pad * 2)
-    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: '#ffffff' })
-    .flatten({ background: '#ffffff' })
-    .png()
-    .toFile(file);
+for (const [src, file, size] of out) {
+  await sharp(src, { density: 300 }).resize(size, size).png().toFile(file);
   console.log('wrote', file);
 }

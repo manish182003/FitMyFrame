@@ -13,7 +13,7 @@ export function organization(): JsonLd {
     '@id': ORG_ID,
     name: site.name,
     url: `${site.url}/`,
-    logo: { '@type': 'ImageObject', url: absoluteUrl(site.logo) },
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-512.png'), width: 512, height: 512 },
     email: site.email,
     ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   };
