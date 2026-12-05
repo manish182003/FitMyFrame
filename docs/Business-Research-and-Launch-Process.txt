@@ -1,0 +1,164 @@
+=====================================================================
+ BUSINESS IDEA -> RESEARCH -> WEBSITE -> SEO / GEO -> MONEY
+ Master process (keep this file; reuse it for every new website idea)
+ Created: 2026-12-04
+=====================================================================
+
+GOAL
+----
+Build a content/tool WEBSITE (not a micro-SaaS) that ranks on Google
+and AI answer engines (ChatGPT, Perplexity, Gemini, Google AI Overviews)
+and earns money (ads, affiliate, premium features, lead-gen).
+Model to follow: simple, useful free web tools that target high-volume,
+low-difficulty keywords (e.g. online ruler, font finder by image).
+
+
+=====================================================================
+ PHASE 1 - FIND THE PROBLEM  (Google first)
+=====================================================================
+1. Brainstorm problems people search for every day:
+   - "how to ..."  "... online free"  "... calculator"  "... converter"
+   - "... checker" "... generator"  "... from image"  "... near me"
+2. Google each idea and check:
+   - Google autocomplete (type the idea, note suggestions)
+   - "People also ask" boxes
+   - "Related searches" at the bottom
+   - Reddit / Quora threads ("is there a tool that ...", complaints)
+3. A good problem is:
+   - Searched by many people repeatedly (evergreen, not a fad)
+   - Solvable by a web page / tool in one visit
+   - Global or multi-language (more keyword variants to rank)
+   - Not YMYL-heavy (medical/legal/finance = hard to rank as new site)
+
+=====================================================================
+ PHASE 2 - MARKET / KEYWORD RESEARCH  (Ahrefs)
+=====================================================================
+Tools: Ahrefs Keyword Generator (free): https://ahrefs.com/keyword-generator
+       Ahrefs Keywords Explorer (paid) / Ahrefs MCP
+       Google Trends (trend over 5 yrs), Google Keyword Planner
+Check for each main keyword:
+   - Search volume (global + by country)       -> want 10k+ for main kw
+   - Keyword Difficulty (KD)                    -> want KD < 20 (new site)
+   - CPC (higher CPC = better AdSense / commercial value)
+   - Traffic potential (total traffic of the #1 page)
+   - Volume history (growing / stable, not dying)
+   - Volume by country (which countries / languages to target)
+   - 20-50 supporting keywords (matching terms, questions, related)
+   - Non-English versions of the keyword (for multi-language pages)
+
+=====================================================================
+ PHASE 3 - COMPETITOR RESEARCH  (Ahrefs traffic checker + manual)
+=====================================================================
+Tools: Ahrefs Website Traffic Checker (free): https://ahrefs.com/traffic-checker
+       Ahrefs Site Explorer / MCP, SERP overview
+For the top 10 results of the main keyword note:
+   - Domain Rating (DR)  -> if weak sites (DR < 30) rank top 5 = opportunity
+   - Organic traffic per month, traffic value
+   - Referring domains to the ranking page (few = easy)
+   - Site age, number of pages, content length
+   - Their top pages and top keywords
+Then MANUALLY open each competitor and write down:
+   - Features they offer / missing features
+   - UX problems: too many ads, slow, not mobile friendly, signup walls,
+     watermarks, paywalls, outdated design, no languages
+   - Content quality (thin? no FAQ? no how-to?)
+   - Reviews/complaints (Reddit, Trustpilot, Product Hunt, app stores)
+
+=====================================================================
+ PHASE 4 - CONFIRM THE GAP  (check in MULTIPLE places)
+=====================================================================
+A gap is REAL only if at least 3 of these are true:
+   [ ] Weak / low-DR sites rank on page 1 for the main keyword
+   [ ] Top results have thin content or bad UX (ads, paywall, slow)
+   [ ] Many keyword variants have no dedicated page
+   [ ] Other languages have weak or no results (multi-language gap)
+   [ ] People complain on Reddit/Quora about existing tools
+   [ ] Search volume is stable or growing (Google Trends)
+   [ ] Keyword has commercial value (CPC > $0.20 or affiliate products)
+Verify with 2+ sources (Ahrefs + Google SERP + Reddit/Trends).
+
+=====================================================================
+ PHASE 5 - CAN IT BE A BUSINESS?  (money check)
+=====================================================================
+Rough monthly revenue estimate:
+   AdSense: monthly visits x pages/visit x RPM / 1000
+            (RPM: India ~$0.5-2, US/UK/CA/AU ~$5-20)
+   Affiliate: visits x click rate x conversion x commission
+   Premium: visits x 0.5-2% x price
+Pick ideas where 1st page ranking => at least $300-1000/month.
+Prefer: tier-1 country traffic, high CPC, repeat users, multi-language.
+
+=====================================================================
+ PHASE 6 - BUILD THE WEBSITE  (CompileFuture checklist)
+=====================================================================
+Stack: Astro + Tailwind v4, deploy on Cloudflare Pages/Workers.
+   [ ] Create website with prompt (give competitor URL, "do not copy UI")
+   [ ] Logo & favicon: https://logofa.st/ + real favicon generator
+   [ ] Mobile responsive, fast (Core Web Vitals green)
+   [ ] On-page SEO prompt: main keyword + 10-15 supporting keywords,
+       title, meta description, H1/H2, OG meta tags, 800-1200 words
+   [ ] FAQ section from "People also ask" + JSON-LD FAQPage schema
+   [ ] Pages: Privacy Policy, About Us, Terms & Conditions, Contact Us
+   [ ] Error pages 404, 500
+   [ ] robots.txt, sitemap.xml
+   [ ] Google Analytics
+   [ ] Cloudflare: _headers file with X-Robots-Tag noindex on pages.dev,
+       or disable workers.dev after connecting .com domain
+   [ ] Cloudflare email routing -> Gmail
+   [ ] Multi-language (Astro i18n) with hreflang for every language
+       (es, ja, fr, de, pt, ko, it ...) OR a single-language site per
+       country keyword (e.g. Portuguese site on its own domain)
+Domain: exact or partial match of main keyword (.com),
+        check on https://instantdomainsearch.com/
+
+=====================================================================
+ PHASE 7 - SEO (Google ranking) - things that were missing, added
+=====================================================================
+   [ ] Submit sitemap in Google Search Console + Bing Webmaster Tools
+   [ ] Request indexing for home page and every key page
+   [ ] One page per keyword variant (e.g. /ruler-in-cm, /ruler-in-inches)
+   [ ] Internal links between all tool pages + breadcrumbs
+   [ ] Schema: WebApplication / SoftwareApplication, FAQPage,
+       HowTo, BreadcrumbList, Organization
+   [ ] Image alt text, compressed images (WebP/AVIF)
+   [ ] Canonical tags, clean URLs, HTTPS only
+   [ ] Blog / guides answering long-tail questions (1-2 per week)
+   [ ] Backlinks: tool directories, Product Hunt, Reddit (helpful posts),
+       Quora answers, free tool lists, HARO-style quotes, guest posts
+   [ ] Track rankings weekly (GSC + Ahrefs Rank Tracker / Webmaster tools)
+   [ ] Update content every 3-6 months (freshness)
+
+=====================================================================
+ PHASE 8 - GEO (Generative Engine Optimization: ChatGPT, Perplexity,
+           Gemini, Google AI Overviews)
+=====================================================================
+   [ ] Clear direct answer in the first 2-3 lines of each page
+   [ ] Q&A format headings that match how people ask AI
+   [ ] Facts, numbers, tables, step lists (easy for AI to quote)
+   [ ] Brand name mentioned consistently; About page with who/why
+   [ ] llms.txt file at root describing the site and key pages
+   [ ] Allow AI crawlers in robots.txt (GPTBot, PerplexityBot,
+       ClaudeBot, Google-Extended) unless you choose to block
+   [ ] Get mentioned on Reddit, Quora, YouTube, listicles
+       (AI engines cite these heavily)
+   [ ] Structured data (schema) on every page
+   [ ] Check with Ahrefs Brand Radar / ask ChatGPT & Perplexity the
+       main question and see who they cite
+
+=====================================================================
+ PHASE 9 - MONETIZE
+=====================================================================
+   [ ] Google AdSense once you have ~20+ quality pages + traffic
+       (later: Ezoic / Mediavine / Raptive for higher RPM)
+   [ ] Affiliate links relevant to the tool
+   [ ] Optional premium (no ads, bulk, export, API)
+   [ ] Track revenue per page, double down on what earns
+
+=====================================================================
+ PHASE 10 - SCALE
+=====================================================================
+   [ ] Add more languages for the same tool
+   [ ] Build sister tools in the same niche (topical authority)
+   [ ] Repeat Phase 1-9 for the next idea, reuse the template
+
+Research results for each idea are saved in this same folder.

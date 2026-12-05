@@ -1,0 +1,155 @@
+=====================================================================
+ PLAN #01 - FitMyFrames (fitmyframes.com)  -  VERSION 2 (2026-12-05)
+ Based on: Research-01-Idea-Validation-2026-12-04.txt (incl. round 2)
+ Follows:  Business-Research-and-Launch-Process.txt (Phases 6-10)
+ Coding prompt: Prompt-01-FitMyFrames-Coding-Agent.txt
+=====================================================================
+
+WHAT CHANGED IN V2 (after round-2 validation)
+  - Lead with FACE SHAPE (biggest, proven US traffic, winnable SERPs)
+  - PD meter second ("measure pd online" winnable; "pupillary distance" hard)
+  - NEW unique feature: "Frames in your size" finder across stores
+  - Virtual try-on = engagement feature, not an SEO target
+  - Affiliate product images in v1 where programs allow; drawn frame
+    styles as fallback for try-on until real front-view images exist
+
+1. ONE-LINE PITCH
+-----------------
+"Find glasses that fit your face - face shape, PD and frame size in one
+free, private camera scan, then see frames in your exact size from
+several stores and try them on."
+
+Problem (confirmed by Reddit thread titles): people buy wrong PD, can't
+get PD from optometrist, don't know frame size, can't compare frame
+width across online stores, don't know what suits their face.
+
+Positioning: competitors each do ONE thing (pdmeasure = PD, lookslab /
+faceshapedetector.app = face shape, stores = their own catalog). We do
+the whole fit flow + neutral cross-store frames filtered by size.
+
+2. BRAND & DOMAIN
+-----------------
+FitMyFrames - fitmyframes.com (available on Spaceship 2026-12-05:
+$9.48 first year, renews $10.68 + $0.20 ICANN fee). Buy BEFORE coding.
+Point DNS to Cloudflare (free) after purchase.
+
+3. SITE MAP, PRIORITY ORDER, TARGET KEYWORDS (Ahrefs US, Dec 2026)
+-----------------------------------------------------------------
+PHASE 1 - MVP launch (weeks 1-4)
+  /                               "Fit scan" hub: face shape + PD + frame
+                                  size in one flow -> Fit Profile
+  /face-shape-detector            face shape detector (>10K Hard),
+                                  what is my face shape (>10K Med),
+                                  whats my face shape, face shape analyzer,
+                                  how to determine face shape from photo
+  /face-shapes/oval               oval face shape (>10K Easy)
+  /face-shapes/diamond            diamond face shape (>10K Easy)
+  /face-shapes/oblong             oblong face shape (>10K Easy)
+  /face-shapes/square             square face shape (>10K Easy)
+  /face-shapes/round              round face shape (>1K)
+  /face-shapes/heart              heart face shape (>1K Easy)
+  /face-shapes/triangle           triangle face shape (>1K Easy)
+  /face-shape-chart               face shape chart (>1K)
+  /pd-meter                       measure pupillary distance online (>1K
+                                  Easy), measure pd online, how to measure
+                                  pupillary distance, pd measurement,
+                                  what is my pupillary distance
+  /pd-ruler                       pupillary distance ruler (>1K Easy)
+  /average-pupillary-distance     average pupillary distance (>1K Easy)
+  /glasses-size-calculator        glasses size, glasses size chart, how to
+                                  measure glasses size, glasses size
+                                  numbers, how to read glasses size (>100
+                                  Easy each)
+  /frames                         "Frames in your size" finder (filters:
+                                  lens width, bridge, temple, total width,
+                                  shape, store, price) - affiliate
+  + about, contact, privacy, terms, affiliate disclosure, medical
+    disclaimer, 404, 500
+PHASE 2 - month 2-3
+  /best-glasses-for-{shape}-face  x7 (glasses for face shape >1K Med)
+  /try-on                         virtual try-on (engagement)
+  /how-to-read-glasses-prescription, /glasses-to-contacts-calculator,
+  /dual-pd-vs-single-pd, /near-pd-for-reading-glasses
+  /hairstyles-for-{shape}-face, /beard-for-{shape}-face (traffic)
+PHASE 3 - month 4+
+  es, pt, de, fr, ja (Astro i18n + hreflang), blog 1-2 posts/week
+
+4. TOOLS (all in browser, photo never uploaded)
+-----------------------------------------------
+4.1 Fit scan (homepage) - one camera session -> face shape + PD +
+    face width -> Fit Profile card (saved in localStorage, copy/print)
+4.2 Face shape detector - MediaPipe Face Landmarker; face length,
+    forehead/cheekbone/jaw widths, jaw angle -> 7 shapes, top-2 result
+    with scores; ALSO show "glasses that suit you" + frames-in-size CTA
+    (competitors don't connect face shape to size + shopping)
+4.3 PD meter - iris ~11.7 mm scale, optional card (85.60 x 53.98 mm),
+    median of many frames, convergence correction, single/dual/near PD,
+    +/- range, kid mode
+4.4 Glasses size calculator - from numbers on arm (52-18-140) and/or
+    face width -> recommended ranges + S/M/L
+4.5 Frames finder - JSON/CSV catalog of frames with measurements,
+    image, price, store, affiliate URL; filter by Fit Profile
+4.6 Try-on (phase 2) - overlay front-view frame PNG/SVG on face using
+    landmarks, scaled by PD/face width; drawn styles first, real product
+    images when an affiliate feed gives clean front-view images
+
+5. AFFILIATES & PRODUCT IMAGES
+------------------------------
+  Apply right after launch (programs need a live site): EyeBuyDirect
+  (up to 15%, avg order $65), Zenni (Impact), GlassesUSA, SmartBuyGlasses,
+  Warby Parker if available. Use ONLY images/feeds the program allows
+  (product feed / creative assets). Until approved: frame cards use our
+  own illustrations + text links. Always rel="sponsored nofollow" and
+  an affiliate disclosure.
+
+6. TECH
+-------
+  Astro (static) + Tailwind v4 + TypeScript, MediaPipe Tasks Vision
+  (lazy-loaded), Cloudflare Pages, GA4, GSC, Bing Webmaster, schema
+  (WebApplication, FAQPage, HowTo, BreadcrumbList, Organization,
+  Article), sitemap, robots, llms.txt, _headers.
+
+7. TIMELINE
+-----------
+  Week 0  Buy domain, Cloudflare DNS, logo (logofa.st), GA4, GSC
+  Week 1  Project setup, layout, legal pages, design system
+  Week 2  Face shape detector + 7 shape pages + chart
+  Week 3  PD meter, PD ruler, average PD, glasses size calculator
+  Week 4  Fit scan homepage, frames finder (seed catalog), SEO, schema,
+          sitemap, launch, submit to GSC/Bing, request indexing
+  Month 2 Affiliate applications, best-glasses pages, try-on
+  Month 3 Rx reader, contacts converter, backlinks push
+  Month 4+ Languages, ads (AdSense -> Ezoic -> Mediavine)
+
+8. MONEY (estimates only)
+-------------------------
+  Affiliate ~$6-10 per sale (EyeBuyDirect avg $65 x up to 15%)
+  Ads on content pages (no ads over camera tools)
+  Month 6: 5-15K visits; Month 12: 30-60K visits, ~$500-2,000/mo
+  Proof points: faceshapedetector.app ~108K/mo, lookslab.app 0->27K in
+  ~2 months, ovalfaceshape.com 0->5.9K in ~1 month (Ahrefs, Nov 2026)
+
+9. SEO / BACKLINKS / GEO  - see process file Phases 7-8, plus:
+  - Original data page (anonymous opt-in stats: average PD, face shape
+    distribution) for links
+  - Embeddable face-shape chart / widget with credit link
+  - Tool directories, Product Hunt, Reddit help answers, Shorts/TikTok
+  - Pinterest pins for each face-shape page (Pinterest ranks on page 1)
+
+10. RISKS
+---------
+  - Strong similar tools exist -> win on combined flow + frames finder +
+    better pages; ship fast
+  - Health-adjacent -> real reviewer only (never fake), sources,
+    disclaimers
+  - Affiliate images not allowed / not front-view -> drawn styles
+  - No guarantee of ranking in 1-2 months; competitors' growth shows it
+    is possible, not certain
+
+11. KPIs
+--------
+  Launch: all phase-1 pages indexed within 4 weeks
+  M2: first 1K visits/mo, affiliate approvals
+  M3: 50+ keywords top 20, first sale
+  M6: 5K+ visits/mo, 10+ referring domains
+  M12: 30K+ visits/mo, 40+ referring domains, 3+ languages
