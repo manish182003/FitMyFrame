@@ -29,6 +29,7 @@ const PAGE_PATHS: Record<string, { path: string; kind: RouteInfo['kind'] }> = {
   'face-shape-chart': { path: '/face-shape-chart/', kind: 'guide' },
   'average-pupillary-distance': { path: '/average-pupillary-distance/', kind: 'data' },
   embed: { path: '/embed/', kind: 'hub' },
+  'how-it-works': { path: '/how-it-works/', kind: 'legal' },
   about: { path: '/about/', kind: 'legal' },
   contact: { path: '/contact/', kind: 'legal' },
   privacy: { path: '/privacy/', kind: 'legal' },

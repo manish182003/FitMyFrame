@@ -11,6 +11,7 @@ const nav = [
   { href: '/face-shape-detector/', label: t('nav.faceShape') },
   { href: '/pd-meter/', label: t('nav.pd') },
   { href: '/glasses-size-calculator/', label: t('nav.size') },
+  { href: '/try-on/', label: t('nav.tryOn') },
   { href: '/frames/', label: t('nav.frames') },
 ];
 const shapes = ['oval', 'round', 'square', 'oblong', 'heart', 'diamond', 'triangle'].map((s) => ({
@@ -18,17 +19,28 @@ const shapes = ['oval', 'round', 'square', 'oblong', 'heart', 'diamond', 'triang
   label: s[0]!.toUpperCase() + s.slice(1),
 }));
 const guides = [
+  { href: '/guides/', label: 'All guides', text: 'Fit, PD and prescription articles' },
   { href: '/face-shape-chart/', label: 'Face shape chart', text: 'All 7 shapes side by side' },
   { href: '/average-pupillary-distance/', label: 'Average PD', text: 'Tables for adults and children' },
+  {
+    href: '/how-to-read-glasses-prescription/',
+    label: 'Prescription reader',
+    text: 'What OD, SPH, CYL and AXIS mean',
+  },
+  {
+    href: '/glasses-to-contacts-calculator/',
+    label: 'Glasses to contacts',
+    text: 'Vertex distance calculator',
+  },
   { href: '/pd-ruler/', label: 'Printable PD ruler', text: 'Measure without a camera' },
-  { href: '/about/', label: 'About & methods', text: 'How our tools measure' },
+  { href: '/how-it-works/', label: 'How it works', text: 'Our methods and testing' },
 ];
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 const guidesActive = [...shapes, ...guides].some((g) => isCurrent(g.href));
 const isHome = current === '/';
 const linkBase =
-  'rounded-full px-3 py-2 text-body transition-colors hover:bg-soft hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:font-medium aria-[current=page]:text-ink';
+  'whitespace-nowrap rounded-full px-2.5 py-2 text-body xl:px-3 transition-colors hover:bg-soft hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:font-medium aria-[current=page]:text-ink';
 ---
 
 <a
@@ -64,7 +76,7 @@ const linkBase =
             aria-expanded="false"
             aria-controls="guides-menu"
             class:list={[
-              'inline-flex items-center gap-1 rounded-full px-3 py-2 text-body transition-colors hover:bg-soft hover:text-ink aria-expanded:bg-soft aria-expanded:text-ink',
+              'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-body xl:px-3 transition-colors hover:bg-soft hover:text-ink aria-expanded:bg-soft aria-expanded:text-ink',
               guidesActive && 'bg-soft font-medium text-ink',
             ]}
           >
@@ -85,7 +97,7 @@ const linkBase =
             id="guides-menu"
             data-guides-menu
             hidden
-            class="absolute top-full left-0 mt-2 w-[34rem] rounded-lg border border-hairline bg-elevated p-4 shadow-float"
+            class="absolute top-full right-0 mt-2 w-[34rem] rounded-lg border border-hairline bg-elevated p-4 shadow-float"
           >
             <div class="grid grid-cols-[1fr_1.3fr] gap-4">
               <div>
@@ -159,7 +171,7 @@ const linkBase =
       {!isHome && (
         <a
           href="/"
-          class="hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90 sm:inline-flex"
+          class="hidden h-9 items-center whitespace-nowrap rounded-full bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
         >
           Start free scan
         </a>

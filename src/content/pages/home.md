@@ -18,6 +18,10 @@ faq:
     a: "For single-vision lenses with a mild to moderate prescription, many people do. If you have a strong prescription, need progressives, bifocals or prism, or are ordering for a child, have an optician or optometrist take your measurements."
   - q: "What is a Fit Profile?"
     a: "It is a short summary of your measurements – face shape, PD (single, dual and near), face width and a recommended frame size range – saved in your browser. You can copy it as text to paste into a store’s order form or share with an optician."
+  - q: "Can I try glasses on virtually?"
+    a: "Yes. Our virtual try-on draws frames at real size on your live camera image, using your saved PD for scale when you have one. If you take a snapshot, it is made in your browser and offered as a download – it is never uploaded or kept by us."
+  - q: "How do you know the tools work?"
+    a: "Our how it works page explains every method and lists exactly what has been tested. The math is covered by automated tests on synthetic faces; a comparison with optician measurements on real people is still in progress, so we do not publish a measured accuracy figure yet."
   - q: "Does it work on a phone?"
     a: "Yes. It works in current versions of Chrome, Safari, Edge and Firefox on phones, tablets and computers with a front camera. If camera access is blocked, you can still use the printable PD ruler and the size calculator."
 sources:

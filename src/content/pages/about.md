@@ -55,13 +55,21 @@ We measure face length and the widths of the forehead, cheekbones and jaw, plus 
 
 We recommend a frame width close to your face width and use your PD to check lens centering. The formulas are simple and documented on the [glasses size calculator](/glasses-size-calculator/) page.
 
+### Virtual try-on
+
+The [try-on](/try-on/) draws frames at real size on your live camera image, using the same face landmarks and your saved PD when you have one. Snapshots are made in your browser and never uploaded.
+
+### Prescription tools
+
+The [prescription reader](/how-to-read-glasses-prescription/) explains each value and checks the format, and the [glasses to contacts calculator](/glasses-to-contacts-calculator/) applies the standard vertex distance formula. Neither replaces a contact lens fitting or an eye exam.
+
 ### Testing
 
-The measurement code is covered by automated tests using synthetic faces with known dimensions. These tests check that the maths is right; they do not prove real-world accuracy, which depends on cameras, lighting and faces. We will publish validation results against professional measurements when we have them.
+The measurement code is covered by automated tests using synthetic faces with known dimensions. These tests check that the maths is right; they do not prove real-world accuracy, which depends on cameras, lighting and faces. A comparison with professional measurements is in progress, and we will publish the results when we have them. Our [how it works](/how-it-works/) page explains every method and exactly what has been tested.
 
 ## Editorial standards
 
-Our content is written by the **FitMyFrames Editorial Team**. Every health figure is checked against its source before publishing, and each page shows when it was last updated. Styling advice (such as which frames suit a face shape) reflects common eyewear styling guidance and is labeled as such, not presented as science.
+Our content is written by the **FitMyFrames Editorial Team**. (A named guide author with credentials is a placeholder until one is confirmed; we will not invent one.) Every health figure is checked against its source before publishing, and each page shows when it was last updated. Styling advice (such as which frames suit a face shape) reflects common eyewear styling guidance and is labeled as such, not presented as science.
 
 ### Medical review
 

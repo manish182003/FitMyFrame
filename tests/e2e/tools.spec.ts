@@ -84,7 +84,7 @@ test.describe('header navigation', () => {
     await btn.click();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     const menu = page.locator('#guides-menu');
-    await expect(menu.getByRole('link')).toHaveCount(11);
+    await expect(menu.getByRole('link')).toHaveCount(14);
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
     await expect(btn).toBeFocused();

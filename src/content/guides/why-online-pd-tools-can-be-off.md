@@ -76,7 +76,7 @@ Software has to locate the exact center of each pupil, and that is harder than i
 - **Glasses** distort the size and position of your eyes and add reflections.
 - **Half-closed eyes** hide part of the iris.
 
-Each of these adds a fraction of a millimeter to a millimeter. Averaging many frames reduces random errors – we take the median of at least 20 video frames – but it cannot fix a consistent shadow on one side.
+Each of these adds a fraction of a millimeter to a millimeter. Averaging many frames reduces random errors – we take the median of 24–30 good video frames – but it cannot fix a consistent shadow on one side.
 
 ## Camera and lens effects
 

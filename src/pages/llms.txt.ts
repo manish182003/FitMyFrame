@@ -17,7 +17,7 @@ ${site.name} is a free, independent website with camera tools that run entirely 
 
 Key facts we publish (with sources on each page):
 - Average adult pupillary distance is about 63 mm (typical range 50–70 mm, Cleveland Clinic). ANSUR II (2012): women 61.7 mm, men 64.0 mm.
-- Our PD meter uses the iris (about 11.7 mm across, Rüfer et al. 2005) or a bank card (85.60 mm, ISO/IEC 7810) as the scale, takes the median of 20+ frames and corrects for eye convergence.
+- Our PD meter uses the iris (about 11.7 mm across, Rüfer et al. 2005) or a bank card (85.60 mm, ISO/IEC 7810) as the scale, takes the median of 24–30 good frames and corrects for eye convergence.
 - Face shape is classified into 7 shapes (oval, round, square, oblong, heart, diamond, triangle) from measured ratios; the detector shows the top shape, runner-up and the ratios.
 
 ## Tools

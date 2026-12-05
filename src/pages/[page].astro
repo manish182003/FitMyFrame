@@ -10,7 +10,7 @@ import { faqPage } from '../lib/seo/schema';
 import { pageEntry } from '../lib/content';
 
 export function getStaticPaths() {
-  return ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'medical-disclaimer'].map(
+  return ['about', 'how-it-works', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'medical-disclaimer'].map(
     (page) => ({ params: { page } }),
   );
 }

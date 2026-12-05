@@ -4,6 +4,7 @@ export const en = {
   'nav.pd': 'PD meter',
   'nav.size': 'Size calculator',
   'nav.frames': 'Frames',
+  'nav.tryOn': 'Try-on',
   'nav.menu': 'Menu',
   'nav.skip': 'Skip to content',
   'theme.toggle': 'Toggle dark mode',

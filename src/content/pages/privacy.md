@@ -42,6 +42,24 @@ The camera stops when the scan finishes or when you leave the page. You can also
 
 We do not use your face for identification, recognition or any purpose other than giving you measurements.
 
+## Virtual try-on and snapshots
+
+The [virtual try-on](/try-on/) works the same way: video frames are analyzed in your browser to find your eyes and head position, frames are drawn on top, and each frame is discarded. Nothing is recorded or uploaded.
+
+If you press **Take a snapshot**, one picture is made **in your browser’s memory** and offered to you as a download. It is not uploaded, not saved by us and not added to any gallery. It disappears when you delete it, take another one or leave the page. If you download it, the file is saved to your device, and what you do with it is up to you.
+
+## Prescription tools
+
+The [prescription reader](/how-to-read-glasses-prescription/) and the [glasses to contacts calculator](/glasses-to-contacts-calculator/) work entirely in your browser. The values you type are not saved, not stored in your Fit Profile and not sent to us or to Google Analytics. Analytics may record only that a tool was used (for example, “prescription explained for both eyes”).
+
+## Sharing your result
+
+The **Share my result** button uses your device’s own share menu, or copies a short text to your clipboard. The text contains only your face shape and recommended frame size – never your PD or any image – and you decide where it goes. We record only that a share happened and whether it used the share menu or the clipboard.
+
+## Embedded PD meter
+
+Other websites may embed our PD meter in a frame. The embedded version works exactly like the tool on our site: everything runs in your browser and no image is uploaded. It loads **no analytics and no cookie banner**, so we do not track visitors on other websites. The website that embeds it may have its own privacy policy and analytics.
+
 ## Measurements and local storage
 
 Your results – face shape and its percentages, face ratios, PD, face width and recommended frame size – are saved in your browser’s local storage as your “Fit Profile”, so you can use them across our tools. We also store:
