@@ -11,6 +11,10 @@ decisions are yours.
 - [ ] Fill in the operator's legal name, postal address and governing law in
       `src/content/pages/privacy.md` and `terms.md`, then remove the placeholder notices. Have
       both reviewed by a qualified professional.
+- [ ] Guide author: optional. Fill `site.guideAuthor` in `src/config/site.ts` only with a real person who
+      agrees to be named; until then guides credit the FitMyFrames Editorial Team.
+- [ ] Accuracy study: compare PD and face width with optician pupillometer measurements on real people,
+      then update "What we have tested" on `/how-it-works/` with the actual method and results.
 - [ ] Medical reviewer: find a licensed optometrist or optician who agrees to review the PD and
       disclaimer pages. Add them to `src/config/site.ts` → `reviewer` **only after** the review
       is done. Leave it empty otherwise.

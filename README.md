@@ -1,7 +1,9 @@
 # FitMyFrames
 
-Source for **fitmyframes.com**, a website that helps people find glasses that fit. It has three
-free tools: a face shape detector, a PD meter and a glasses size calculator. All camera work
+Source for **fitmyframes.com**, a website that helps people find glasses that fit. Its free tools
+are a fit scan, a face shape detector, a PD meter, a glasses size calculator, a real-size virtual
+try-on, a prescription reader and a glasses-to-contacts calculator, plus guides, best-glasses,
+hairstyle and beard pages for each face shape. All camera work
 happens in the browser, and photos and camera frames are never uploaded or stored. The site
 earns money through affiliate links to glasses stores, shown in a "frames in your size" finder.
 
@@ -79,8 +81,15 @@ src/
   content/pages/*.md      copy, FAQ, sources and HowTo for every tool, data and legal page
   content/face-shapes/    the 7 face shape guides (MDX)
   content/frames/         frames.json catalog (SAMPLE entries for now)
+  content/best-glasses/   best-glasses pages for the 7 shapes
+  content/style-guides/   hairstyle and beard pages (14)
+  content/guides/         guide articles (category, related, optional permalink)
   lib/measure/            pure measurement maths (unit-tested)
   lib/vision/             MediaPipe loader, camera, scan session
+  lib/tryon/              try-on geometry and frame styles (unit-tested)
+  lib/rx/                 prescription parser and vertex maths (unit-tested)
+  lib/art/                face/frame and hair/beard line art (SVG strings)
+  scripts/tryon/          try-on controller
   lib/seo/                meta, JSON-LD builders, OG image renderer, route list
   components/ layouts/ pages/
 public/
@@ -162,6 +171,8 @@ parameter.
 Each item is listed in `docs/launch-checklist.md`. (The logo is done: `public/logo.svg`; after changing it, run `node scripts/generate-icons.mjs`.)
 
 - the medical reviewer
+- the guide author (`site.guideAuthor`; guides fall back to the Editorial Team)
+- the real-face accuracy study for `/how-it-works/` (currently "testing in progress")
 - the legal name and address in the privacy policy and terms
 - affiliate IDs and tracking templates
 - `PUBLIC_GA_ID`
