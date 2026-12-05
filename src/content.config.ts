@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { TRYON_STYLES } from './lib/tryon/styles';
 
 const faq = z.object({ q: z.string(), a: z.string() });
 const source = z.object({
@@ -116,4 +117,71 @@ const frames = defineCollection({
   }),
 });
 
-export const collections = { pages, faceShapes, frames };
+/** /best-glasses-for-{shape}-face/ – one entry per face shape. */
+const bestGlasses = defineCollection({
+  loader: glob({ base: './src/content/best-glasses', pattern: '*.{md,mdx}' }),
+  schema: z.object({
+    ...seo,
+    shape: z.enum(SHAPE_IDS),
+    /** 5–7 recommended drawn styles, each with its own reason and size tip. */
+    styles: z
+      .array(z.object({ style: z.enum(TRYON_STYLES), why: z.string(), size: z.string() }))
+      .min(5)
+      .max(7),
+    /** Style shown in the "less flattering" comparison figure. */
+    avoid: z.object({ style: z.enum(TRYON_STYLES), why: z.string(), widthFactor: z.number().default(1) }),
+  }),
+});
+
+/** /hairstyles-for-{shape}-face/ and /beard-styles-for-{shape}-face/. */
+const styleGuides = defineCollection({
+  loader: glob({ base: './src/content/style-guides', pattern: '*.{md,mdx}' }),
+  schema: z.object({
+    ...seo,
+    shape: z.enum(SHAPE_IDS),
+    kind: z.enum(['hair', 'beard']),
+    /** Styles drawn as original SVG illustrations (ids from src/lib/art/hairArt.ts). */
+    looks: z
+      .array(z.object({ id: z.string(), name: z.string(), text: z.string() }))
+      .min(3)
+      .max(6),
+  }),
+});
+
+export const GUIDE_CATEGORIES = {
+  'face-shape': 'Face shape',
+  'pd-prescription': 'PD & prescription',
+  'frame-fit': 'Frame fit',
+  'buying-online': 'Buying glasses online',
+} as const;
+
+/**
+ * Guides and articles. Entries with `permalink` live at a top-level URL (for example the PD
+ * articles); the rest are served at /guides/<id>/.
+ */
+const guides = defineCollection({
+  loader: glob({ base: './src/content/guides', pattern: '*.{md,mdx}' }),
+  schema: z.object({
+    ...seo,
+    category: z.enum(Object.keys(GUIDE_CATEGORIES) as [keyof typeof GUIDE_CATEGORIES]),
+    permalink: z
+      .string()
+      .regex(/^\/[a-z0-9-]+\/$/)
+      .optional(),
+    /** Short teaser for cards and RSS (defaults to the description). */
+    summary: z.string().optional(),
+    /** Paths of related pages shown in the related-articles block. */
+    related: z.array(z.string()).default([]),
+    howto: z
+      .object({
+        name: z.string(),
+        description: z.string(),
+        totalTime: z.string().optional(),
+        tools: z.array(z.string()).default([]),
+        steps: z.array(z.object({ name: z.string(), text: z.string() })),
+      })
+      .optional(),
+  }),
+});
+
+export const collections = { pages, faceShapes, frames, bestGlasses, styleGuides, guides };

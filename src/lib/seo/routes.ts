@@ -1,11 +1,15 @@
 /** Every indexable page with its OG title – used by OG image generation and llms.txt. */
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { SHAPE_IDS } from '../../content.config';
+
+/** URL of a guide/article entry. */
+export const guidePath = (e: CollectionEntry<'guides'>): string => e.data.permalink ?? `/guides/${e.id}/`;
 
 export interface RouteInfo {
   path: string;
   title: string;
   description: string;
-  kind: 'tool' | 'guide' | 'data' | 'legal';
+  kind: 'tool' | 'guide' | 'style' | 'article' | 'data' | 'legal';
 }
 
 const PAGE_PATHS: Record<string, { path: string; kind: RouteInfo['kind'] }> = {
@@ -41,5 +45,26 @@ export async function allRoutes(): Promise<RouteInfo[]> {
       description: s.data.description,
       kind: 'guide',
     });
+  const order = (shape: string) => SHAPE_IDS.indexOf(shape as (typeof SHAPE_IDS)[number]);
+  for (const b of (await getCollection('bestGlasses')).sort(
+    (a, b) => order(a.data.shape) - order(b.data.shape),
+  ))
+    out.push({
+      path: `/best-glasses-for-${b.data.shape}-face/`,
+      title: b.data.h1,
+      description: b.data.description,
+      kind: 'guide',
+    });
+  for (const g of (await getCollection('styleGuides')).sort(
+    (a, b) => a.data.kind.localeCompare(b.data.kind) || order(a.data.shape) - order(b.data.shape),
+  ))
+    out.push({
+      path: `/${g.data.kind === 'hair' ? 'hairstyles' : 'beard-styles'}-for-${g.data.shape}-face/`,
+      title: g.data.h1,
+      description: g.data.description,
+      kind: 'style',
+    });
+  for (const a of await getCollection('guides'))
+    out.push({ path: guidePath(a), title: a.data.h1, description: a.data.description, kind: 'article' });
   return out;
 }

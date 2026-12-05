@@ -40,7 +40,7 @@ sources:
     publisher: "Casiez, Roussel & Vogel, CHI 2012"
     note: "The smoothing filter that keeps the frames steady on your face."
   - title: "How do I measure my glasses?"
-    url: "https://www.allaboutvision.com/eyewear/eyeglasses/how-to-measure-glasses/"
+    url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
     publisher: "All About Vision"
     note: "Typical lens, bridge and temple sizes."
 published: 2026-12-05

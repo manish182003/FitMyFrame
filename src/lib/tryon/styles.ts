@@ -480,13 +480,8 @@ export function buildFrame(style: TryOnStyleId, size?: Partial<FrameSize>): Fram
 
 let svgCount = 0;
 
-/** Static SVG for thumbnails, cards and illustrations (server or client). */
-export function frameGeometrySvg(
-  g: FrameGeometry,
-  color: TryOnColor,
-  opts: { title?: string; className?: string } = {},
-): string {
-  const { x, y, w, h } = g.bounds;
+/** Inner SVG markup (defs + paths, in frame mm) – embed in any SVG with a transform. */
+export function frameGeometryMarkup(g: FrameGeometry, color: TryOnColor): string {
   const id = `tf-${g.style}-${color.id}-${++svgCount}`;
   const rimPaint = color.id === 'tortoise' ? `url(#${id}-tt)` : color.rim;
   const defs =
@@ -517,7 +512,18 @@ export function frameGeometrySvg(
         : line;
     })
     .join('');
+  return defs + body;
+}
+
+/** Static SVG for thumbnails, cards and illustrations (server or client). */
+export function frameGeometrySvg(
+  g: FrameGeometry,
+  color: TryOnColor,
+  opts: { title?: string; className?: string } = {},
+): string {
+  const { x, y, w, h } = g.bounds;
+  const inner = frameGeometryMarkup(g, color);
   const title = opts.title ? `<title>${opts.title}</title>` : '';
   const role = opts.title ? 'role="img"' : 'aria-hidden="true"';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(x)} ${f(y)} ${f(w)} ${f(h)}" ${role} class="${opts.className ?? ''}">${title}${defs}${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(x)} ${f(y)} ${f(w)} ${f(h)}" ${role} class="${opts.className ?? ''}">${title}${inner}</svg>`;
 }

@@ -1,0 +1,216 @@
+---
+/**
+ * /best-glasses-for-{shape}-face/ – one template for all 7 face shapes. Copy lives in
+ * src/content/best-glasses/<shape>.mdx (styles, FAQ and sources in front-matter).
+ */
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import FaceFrameFigure from '../components/content/FaceFrameFigure.astro';
+import FrameCard from '../components/content/FrameCard.astro';
+import AffiliateDisclosure from '../components/content/AffiliateDisclosure.astro';
+import PinIt from '../components/content/PinIt.astro';
+import { SHAPE_ADVICE } from '../data/shapeAdvice';
+import { STYLE_DEFS, buildFrame, colorById, frameGeometrySvg } from '../lib/tryon/styles';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('bestGlasses');
+  return entries.map((entry) => ({ params: { shape: entry.data.shape }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/best-glasses-for-${d.shape}-face/`;
+const label = SHAPE_ADVICE[d.shape].label;
+const lower = label.toLowerCase();
+const frames = (await getCollection('frames')).map((e) => e.data);
+const styles = d.styles.map((s) => {
+  const def = STYLE_DEFS[s.style];
+  return {
+    ...s,
+    label: def.label,
+    svg: frameGeometrySvg(buildFrame(s.style), colorById(def.defaultColor), { className: 'h-14 w-full' }),
+    frames: frames.filter((f) => f.shape === def.catalogShape).slice(0, 2),
+  };
+});
+const best = styles[0]!;
+const related = [
+  {
+    href: `/face-shapes/${d.shape}/`,
+    title: `${label} face shape guide`,
+    text: SHAPE_ADVICE[d.shape].summary,
+  },
+  {
+    href: '/face-shape-detector/',
+    title: 'Face shape detector',
+    text: `Not sure you have a ${lower} face? Check in 10 seconds, privately.`,
+  },
+  { href: '/try-on/', title: 'Virtual try-on', text: 'See these styles on your face at real size.' },
+  {
+    href: '/glasses-size-calculator/',
+    title: 'Glasses size calculator',
+    text: 'Decode 52-18-140 and find your frame size.',
+  },
+  { href: '/pd-meter/', title: 'Measure your PD', text: 'You need your PD to order glasses online.' },
+  {
+    href: `/hairstyles-for-${d.shape}-face/`,
+    title: `Hairstyles for a ${lower} face`,
+    text: 'Cuts that work with your face shape and your glasses.',
+  },
+];
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow ?? 'Glasses by face shape'}
+  path={path}
+  crumbs={[
+    { name: `${label} face shape`, path: `/face-shapes/${d.shape}/` },
+    { name: `Best glasses for a ${lower} face`, path },
+  ]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+  related={related}
+>
+  <div slot="top" class="not-prose">
+    <section aria-labelledby="why-title">
+      <h2 id="why-title" class="text-heading-lg">
+        Why these frames work
+      </h2>
+      <p class="mt-3 text-body">{SHAPE_ADVICE[d.shape].why}</p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <figure class="rounded-lg border border-hairline bg-elevated p-5 text-center">
+          <FaceFrameFigure
+            shape={d.shape}
+            style={best.style}
+            title={`A ${lower} face outline wearing ${best.label.toLowerCase()} frames`}
+            class="mx-auto h-56 w-auto text-ink"
+          />
+          <figcaption class="mt-3 text-sm text-body">
+            <span class="font-medium text-ink">Works:</span>
+            {best.label} frames on a {lower} face.
+          </figcaption>
+        </figure>
+        <figure class="rounded-lg border border-hairline bg-elevated p-5 text-center">
+          <FaceFrameFigure
+            shape={d.shape}
+            style={d.avoid.style}
+            widthFactor={d.avoid.widthFactor}
+            title={`A ${lower} face outline wearing ${STYLE_DEFS[d.avoid.style].label.toLowerCase()} frames`}
+            class="mx-auto h-56 w-auto text-ink opacity-80"
+          />
+          <figcaption class="mt-3 text-sm text-body">
+            <span class="font-medium text-ink">Less flattering:</span>
+            {d.avoid.why}
+          </figcaption>
+        </figure>
+      </div>
+      <p class="mt-3 text-xs text-mute">
+        Original line drawings at real proportions (an average face about 138 mm wide). Our own simplified
+        styles, not any brand’s design.
+      </p>
+    </section>
+
+    <section aria-labelledby="styles-title" class="mt-12">
+      <h2 id="styles-title" class="text-heading-lg">
+        The {styles.length} best frame styles for a {lower} face
+      </h2>
+      <p class="mt-3 text-body" data-your-size-summary>
+        Shape is half the decision; size is the other half. Each style below has a size tip – or take the
+        <a href="/" class="text-link underline underline-offset-4">
+          free fit scan
+        </a>{' '}
+        to see your own numbers here.
+      </p>
+      <div class="mt-4">
+        <AffiliateDisclosure compact />
+      </div>
+      <ol class="mt-6 grid gap-6">
+        {styles.map((s, i) => (
+          <li id={`style-${s.style}`} class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6">
+            <div class="grid gap-5 sm:grid-cols-[10rem_1fr]">
+              <div
+                class="grid place-items-center rounded-md bg-soft p-3"
+                set:html={s.svg}
+                aria-hidden="true"
+              />
+              <div>
+                <h3 class="text-heading-md">
+                  <span class="mr-1 font-mono text-mute">{i + 1}.</span> {s.label} frames
+                </h3>
+                <p class="mt-2 text-body">{s.why}</p>
+                <p class="mt-3 text-sm text-body">
+                  <span class="font-medium text-ink">Ideal size:</span> {s.size}
+                  <span data-your-size class="block text-ink" />
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <a
+                    href={`/try-on/?style=${s.style}&shape=${d.shape}`}
+                    class="inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90"
+                  >
+                    Try {s.label.toLowerCase()} frames on
+                  </a>
+                  <a
+                    href={`/frames/?shape=${d.shape}`}
+                    class="inline-flex h-10 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+                  >
+                    Frames in my size
+                  </a>
+                </div>
+              </div>
+            </div>
+            {s.frames.length > 0 ? (
+              <ul class="mt-5 grid gap-4 sm:grid-cols-2" aria-label={`${s.label} frames from stores`}>
+                {s.frames.map((f) => (
+                  <FrameCard frame={f} />
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-4 text-sm text-mute">
+                No {s.label.toLowerCase()} frames in our store catalog yet – we add stores as their programs
+                approve us.
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <Content />
+
+  <div slot="bottom" class="not-prose mt-12 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+    <div class="rounded-lg border border-hairline bg-elevated p-6">
+      <p class="text-heading-md text-ink">See them on your own face</p>
+      <p class="mt-2 text-sm text-body">
+        The virtual try-on draws every style at real size, live or from a photo – privately, on your device.
+      </p>
+      <a
+        href={`/try-on/?shape=${d.shape}`}
+        class="mt-4 inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        Open the virtual try-on
+      </a>
+    </div>
+    <PinIt path={path} description={d.description} />
+  </div>
+</ArticleLayout>
+
+<script>
+  import { loadFitProfile } from '../lib/storage/fitProfile';
+  import '../scripts/affiliateClicks';
+  const p = loadFitProfile();
+  if (p?.frame) {
+    const f = p.frame;
+    document.querySelectorAll<HTMLElement>('[data-your-size]').forEach((el) => {
+      el.textContent = `Your Fit Profile size: ${f.total.min}–${f.total.max} mm total width (lens ${f.lens.min}–${f.lens.max}, bridge ${f.bridge.min}–${f.bridge.max}).`;
+    });
+    const sum = document.querySelector<HTMLElement>('[data-your-size-summary]');
+    if (sum)
+      sum.textContent = `Shape is half the decision; size is the other half. Your Fit Profile says ${f.size} – about ${f.total.min}–${f.total.max} mm across the front – so look for that width in any style below.`;
+  }
+</script>

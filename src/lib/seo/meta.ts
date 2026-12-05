@@ -35,3 +35,8 @@ export function ogImageFor(path: string): string {
       .replace(/\//g, '--') || 'home';
   return `/og/${slug}.png`;
 }
+
+/** Maps a page path to its 1000×1500 Pinterest image (/pins/<slug>.png). */
+export function pinImageFor(path: string): string {
+  return ogImageFor(path).replace(/^\/og\//, '/pins/');
+}
