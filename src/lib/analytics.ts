@@ -11,6 +11,12 @@ export type EventName =
   | 'frames_filter_used'
   | 'affiliate_click'
   | 'embed_code_copied'
+  | 'tryon_started'
+  | 'tryon_frame_changed'
+  | 'tryon_snapshot'
+  | 'result_shared'
+  | 'rx_explained'
+  | 'contacts_converted'
   | 'consent_choice';
 
 type Params = Record<string, string | number | boolean | undefined>;

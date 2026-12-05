@@ -147,6 +147,7 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
   import { SHAPE_ADVICE, type FrameStyle } from '../../data/shapeAdvice';
   import { SHAPE_LABELS, type FaceShape } from '../../lib/measure/faceShape';
   import { track } from '../../lib/analytics';
+  import '../../scripts/affiliateClicks';
 
   const root = document.querySelector<HTMLElement>('[data-finder]');
   const form = root?.querySelector<HTMLFormElement>('[data-finder-form]');
@@ -247,14 +248,4 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
     });
     apply();
   }
-
-  document.querySelectorAll<HTMLAnchorElement>('[data-affiliate-link]').forEach((a) =>
-    a.addEventListener('click', () =>
-      track('affiliate_click', {
-        store: a.dataset.store,
-        frame_id: a.dataset.frameId,
-        page: location.pathname,
-      }),
-    ),
-  );
 </script>

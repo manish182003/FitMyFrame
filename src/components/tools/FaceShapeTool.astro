@@ -5,6 +5,14 @@ import CameraView from './CameraView.astro';
 
 <CameraView id="face-shape-tool" title="Face shape detector" allowUpload>
   <div slot="results" data-fst-results></div>
+  <a
+    slot="results-actions"
+    href="/try-on/"
+    data-tryon-link
+    class="inline-flex h-9 items-center rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+  >
+    Try on frames for my face shape
+  </a>
 </CameraView>
 
 <script>
@@ -25,6 +33,9 @@ import CameraView from './CameraView.astro';
         const r = computeFit(o);
         if (!r.face || !r.scores.length)
           throw new Error('We could not measure your face. Please try again in better light.');
+        root
+          .querySelector<HTMLAnchorElement>('[data-tryon-link]')
+          ?.setAttribute('href', `/try-on/?shape=${r.scores[0]!.shape}`);
         out.innerHTML = faceShapeResultHtml(r.scores, r.face, landmarkOutlineSvg(o.lastPx, r.face), {
           photo: o.source === 'photo',
         });

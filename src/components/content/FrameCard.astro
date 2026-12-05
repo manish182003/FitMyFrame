@@ -77,19 +77,27 @@ const price = new Intl.NumberFormat('en-US', {
     {f.lens_width}-{f.bridge}-{f.temple} <span class="text-mute">· {total} mm wide</span>
   </p>
   <p data-why class="mt-2 min-h-10 text-sm text-body"></p>
-  <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+  <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
     <span class="font-medium text-ink">{f.sample ? <span class="text-mute">~{price}</span> : price}</span>
-    <a
-      href={goPath(f.store, f.id)}
-      rel={OUTBOUND_REL}
-      target="_blank"
-      data-affiliate-link
-      data-store={f.store}
-      data-frame-id={f.id}
-      class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
-    >
-      {f.sample ? `Visit ${store?.name ?? 'store'}` : 'View at store'}
-      <span class="sr-only"> (opens in a new tab)</span>
-    </a>
+    <span class="flex flex-wrap gap-2">
+      <a
+        href={`/try-on/?frame=${f.id}`}
+        class="inline-flex h-9 items-center rounded-pill border border-hairline-strong px-4 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Try on<span class="sr-only"> {f.name}</span>
+      </a>
+      <a
+        href={goPath(f.store, f.id)}
+        rel={OUTBOUND_REL}
+        target="_blank"
+        data-affiliate-link
+        data-store={f.store}
+        data-frame-id={f.id}
+        class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
+      >
+        {f.sample ? `Visit ${store?.name ?? 'store'}` : 'View at store'}
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </span>
   </div>
 </li>

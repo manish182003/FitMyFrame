@@ -84,16 +84,16 @@ const roundedRect =
 const catEye: LensPath = (w, h, p) =>
   [
     `M${p(w * 0.5, -h * 0.34)}`,
-    `C${p(w * 0.2, -h * 0.5)} ${p(-w * 0.28, -h * 0.5)} ${p(-w * 0.56, -h * 0.62)}`,
-    `C${p(-w * 0.58, -h * 0.12)} ${p(-w * 0.4, h * 0.5)} ${p(-w * 0.02, h * 0.5)}`,
+    `C${p(w * 0.2, -h * 0.5)} ${p(-w * 0.26, -h * 0.5)} ${p(-w * 0.5, -h * 0.62)}`,
+    `C${p(-w * 0.54, -h * 0.12)} ${p(-w * 0.4, h * 0.5)} ${p(-w * 0.02, h * 0.5)}`,
     `C${p(w * 0.34, h * 0.5)} ${p(w * 0.52, h * 0.18)} ${p(w * 0.5, -h * 0.34)}Z`,
   ].join('');
 
 const butterfly: LensPath = (w, h, p) =>
   [
     `M${p(w * 0.48, -h * 0.3)}`,
-    `C${p(w * 0.12, -h * 0.54)} ${p(-w * 0.36, -h * 0.64)} ${p(-w * 0.6, -h * 0.5)}`,
-    `C${p(-w * 0.64, -h * 0.02)} ${p(-w * 0.44, h * 0.5)} ${p(-w * 0.1, h * 0.5)}`,
+    `C${p(w * 0.12, -h * 0.54)} ${p(-w * 0.34, -h * 0.64)} ${p(-w * 0.52, -h * 0.52)}`,
+    `C${p(-w * 0.56, -h * 0.02)} ${p(-w * 0.44, h * 0.5)} ${p(-w * 0.1, h * 0.5)}`,
     `C${p(w * 0.26, h * 0.52)} ${p(w * 0.5, h * 0.24)} ${p(w * 0.48, -h * 0.3)}Z`,
   ].join('');
 
@@ -438,7 +438,7 @@ export function buildFrame(style: TryOnStyleId, size?: Partial<FrameSize>): Fram
   }
 
   // Endpieces (lens edge → hinge)
-  const yh = style === 'cat-eye' || style === 'butterfly' ? -H * 0.4 : -H * 0.3;
+  const yh = style === 'cat-eye' ? -H * 0.52 : style === 'butterfly' ? -H * 0.46 : -H * 0.3;
   const outer = B / 2 + L;
   const hinge = total / 2;
   const endW = def.kind === 'acetate' ? r * 1.1 : 1.6;
@@ -494,20 +494,22 @@ export function frameGeometrySvg(
       ? `<defs><pattern id="${id}-tt" patternUnits="userSpaceOnUse" width="9" height="7"><rect width="9" height="7" fill="#5b3517"/><circle cx="2" cy="2" r="1.6" fill="#a8692c"/><circle cx="6.5" cy="4.5" r="1.9" fill="#2a160a"/><circle cx="5" cy="1" r="0.8" fill="#c98a3d"/></pattern></defs>`
       : '';
   const browPaint = color.metal ? '#1d1d1d' : rimPaint;
-  const metalPaint = color.metal ? color.rim : g.kind === 'acetate' ? rimPaint : '#9ba2a9';
+  // Metal frames take the color (painted metal); "clear" is not a metal finish, so show silver.
+  const metalPaint = color.id === 'crystal' ? '#9ba2a9' : rimPaint;
+  const lowerRim = color.metal ? color.rim : '#9ba2a9';
   const body = g.parts
     .map((p) => {
       if (p.role === 'lens') return `<path d="${p.d}" fill="rgb(160 190 215 / 0.12)" stroke="none"/>`;
       const paint =
         p.role === 'brow'
           ? browPaint
-          : g.kind === 'acetate' || p.role === 'rim'
-            ? g.style === 'browline' && p.role === 'rim'
-              ? metalPaint
-              : g.kind === 'rimless' && p.role === 'rim'
-                ? 'rgb(120 130 140 / 0.7)'
-                : rimPaint
-            : metalPaint;
+          : g.style === 'browline' && p.role === 'rim'
+            ? lowerRim
+            : g.kind === 'rimless' && p.role === 'rim'
+              ? 'rgb(120 130 140 / 0.7)'
+              : g.kind === 'acetate'
+                ? rimPaint
+                : metalPaint;
       const line = `<path d="${p.d}" fill="none" stroke="${paint}" stroke-width="${f(p.width)}" stroke-linecap="round" stroke-linejoin="round"/>`;
       // Clear frames need a visible edge on light backgrounds.
       return color.id === 'crystal' && p.role === 'rim' && g.kind === 'acetate'

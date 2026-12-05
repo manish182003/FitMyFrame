@@ -15,6 +15,7 @@ const PAGE_PATHS: Record<string, { path: string; kind: RouteInfo['kind'] }> = {
   'pd-ruler': { path: '/pd-ruler/', kind: 'tool' },
   'glasses-size-calculator': { path: '/glasses-size-calculator/', kind: 'tool' },
   frames: { path: '/frames/', kind: 'tool' },
+  'try-on': { path: '/try-on/', kind: 'tool' },
   'face-shape-chart': { path: '/face-shape-chart/', kind: 'guide' },
   'average-pupillary-distance': { path: '/average-pupillary-distance/', kind: 'data' },
   about: { path: '/about/', kind: 'legal' },

@@ -1,0 +1,393 @@
+---
+/**
+ * Virtual try-on: live camera or photo, 12 drawn styles in 7 colors, catalog frames
+ * (product image when try-on ready, otherwise the closest drawn style at the same size),
+ * compare, snapshot (kept on this device). Behaviour: src/scripts/tryon/controller.ts.
+ * The stage has a fixed aspect ratio, so starting the camera causes no layout shift.
+ */
+import { getCollection } from 'astro:content';
+import { t } from '../../i18n';
+import {
+  TRYON_COLORS,
+  TRYON_STYLES,
+  STYLE_DEFS,
+  buildFrame,
+  frameGeometrySvg,
+  colorById,
+} from '../../lib/tryon/styles';
+import { storeById } from '../../config/affiliates';
+import { goPath } from '../../lib/affiliate/links';
+import { SHAPES, SHAPE_LABELS } from '../../lib/measure/faceShape';
+import AffiliateDisclosure from '../content/AffiliateDisclosure.astro';
+
+const frames = (await getCollection('frames')).map((e) => e.data);
+const catalog = frames.map((f) => ({
+  id: f.id,
+  name: f.name,
+  store: f.store,
+  storeName: storeById(f.store)?.name ?? f.store,
+  shape: f.shape,
+  lens_width: f.lens_width,
+  bridge: f.bridge,
+  lens_height: f.lens_height,
+  total_width: f.total_width,
+  try_on: f.try_on ?? null,
+  go: goPath(f.store, f.id),
+  sample: f.sample,
+}));
+const thumbs = TRYON_STYLES.map((s) => ({
+  id: s,
+  label: STYLE_DEFS[s].label,
+  svg: frameGeometrySvg(buildFrame(s), colorById(STYLE_DEFS[s].defaultColor), {
+    className: 'h-8 w-full',
+  }),
+}));
+const btn =
+  'inline-flex h-10 items-center justify-center gap-2 rounded-pill border border-hairline-strong bg-elevated px-4 text-sm font-medium text-ink hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50';
+---
+
+<section
+  data-tryon
+  class="overflow-hidden rounded-lg border border-hairline bg-elevated shadow-whisper"
+  aria-labelledby="tryon-title"
+>
+  <h2 id="tryon-title" class="sr-only">
+    Virtual glasses try-on
+  </h2>
+  <script
+    type="application/json"
+    data-tryon-catalog
+    set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')}
+  />
+  <!-- Catalog frame context (filled when ?frame= is set) -->
+  <div data-tryon-product hidden class="border-b border-hairline p-4 text-sm sm:px-6"></div>
+
+  <div class="relative">
+    <div
+      data-stage
+      tabindex="0"
+      role="group"
+      aria-roledescription="try-on preview"
+      aria-label="Try-on preview. Use the left and right arrow keys to change frames."
+      class="relative mx-auto aspect-[3/4] w-full touch-pan-y overflow-hidden bg-neutral-950 select-none sm:aspect-[4/3]"
+    >
+      <!-- Idle -->
+      <div
+        data-idle
+        class="absolute inset-0 grid place-items-center bg-neutral-950 p-6 text-center text-white"
+      >
+        <div class="max-w-sm">
+          <div class="mx-auto grid max-w-xs grid-cols-3 gap-3 opacity-90" aria-hidden="true">
+            {thumbs.slice(0, 6).map((th) => (
+              <div class="rounded-sm bg-white p-2" set:html={th.svg} />
+            ))}
+          </div>
+          <p class="mt-6 text-lg font-medium">See 12 frame styles on your face – live or from a photo.</p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              data-action="start"
+              class="inline-flex h-11 items-center gap-2 rounded-pill bg-white px-6 font-medium text-neutral-950 hover:opacity-90"
+            >
+              <svg
+                class="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M15 10l5-3v10l-5-3"></path>
+                <rect x="3" y="6" width="12" height="12" rx="2"></rect>
+              </svg>
+              {t('cam.start')}
+            </button>
+            <label class="inline-flex h-11 cursor-pointer items-center rounded-pill border border-white/40 px-6 font-medium text-white hover:bg-white/10 focus-within:outline-2 focus-within:outline-accent">
+              {t('cam.upload')}
+              <input type="file" accept="image/*" data-upload class="sr-only" />
+            </label>
+          </div>
+          <p class="mt-4 text-xs text-white/75">
+            The face model (about 4 MB) loads only when you start. Your camera image and photos stay in this
+            browser tab – never uploaded, recorded or stored.
+          </p>
+        </div>
+      </div>
+
+      <!-- Live / photo views -->
+      <canvas
+        data-view="main"
+        class="absolute inset-0 size-full object-cover"
+        hidden
+        aria-hidden="true"
+      ></canvas>
+      <div data-compare-wrap hidden class="absolute inset-0 grid grid-cols-2 gap-0.5 bg-neutral-950">
+        <div class="relative overflow-hidden">
+          <canvas data-view="a" class="size-full object-cover" aria-hidden="true"></canvas>
+          <span
+            data-compare-label="a"
+            class="absolute top-2 left-2 rounded-sm bg-black/70 px-2 py-1 text-xs font-medium text-white"
+          ></span>
+        </div>
+        <div class="relative overflow-hidden">
+          <canvas data-view="b" class="size-full object-cover" aria-hidden="true"></canvas>
+          <span
+            data-compare-label="b"
+            class="absolute top-2 left-2 rounded-sm bg-black/70 px-2 py-1 text-xs font-medium text-white"
+          ></span>
+        </div>
+      </div>
+      <video
+        data-video
+        playsinline
+        muted
+        class="pointer-events-none absolute size-px opacity-0"
+        aria-hidden="true"
+      ></video>
+
+      <div
+        data-loading
+        hidden
+        class="absolute inset-0 grid place-items-center bg-neutral-950/80 p-6 text-center text-sm text-white"
+      >
+        <div>
+          <div
+            class="mx-auto size-8 animate-spin rounded-full border-2 border-white/30 border-t-white motion-reduce:animate-none"
+            aria-hidden="true"
+          ></div>
+          <p class="mt-3" data-loading-text>
+            {t('cam.loading')}
+          </p>
+        </div>
+      </div>
+      <p
+        data-stage-msg
+        hidden
+        class="absolute inset-x-4 top-4 rounded-md bg-black/70 px-3 py-2 text-center text-sm font-medium text-white"
+      ></p>
+
+      <button
+        type="button"
+        data-action="prev"
+        hidden
+        class="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75"
+        aria-label="Previous frame"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-action="next"
+        hidden
+        class="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75"
+        aria-label="Next frame"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+      <p data-stage-label hidden class="absolute inset-x-0 bottom-3 text-center">
+        <span
+          class="rounded-pill bg-black/65 px-3 py-1.5 text-sm font-medium text-white"
+          data-stage-label-text
+        ></span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div data-controls class="grid grid-cols-1 gap-5 p-4 sm:p-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <p class="font-medium text-ink" data-current-name>
+          Rectangle
+        </p>
+        <p class="font-mono text-sm text-mute" data-current-size></p>
+      </div>
+      <p data-fit-hint role="status" aria-live="polite" class="min-h-5 max-w-md text-sm text-body"></p>
+    </div>
+
+    <fieldset class="min-w-0">
+      <legend class="text-sm font-medium text-ink">Frame style</legend>
+      <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <label class="inline-flex min-h-6 items-center gap-2 text-body">
+          <input type="checkbox" data-suits class="size-4 accent-current" />
+          Only styles that suit
+        </label>
+        <label class="sr-only" for="tryon-face">
+          Face shape
+        </label>
+        <select
+          id="tryon-face"
+          data-face
+          class="h-9 rounded-sm border border-hairline-strong bg-elevated px-2 text-sm text-ink"
+        >
+          {SHAPES.map((s) => (
+            <option value={s}>{SHAPE_LABELS[s]} face</option>
+          ))}
+        </select>
+        <a href="/face-shape-detector/" class="text-link underline underline-offset-4">
+          Not sure? Check your face shape
+        </a>
+      </div>
+      <div
+        data-strip
+        class="mt-3 flex snap-x gap-2 overflow-x-auto pb-2"
+        role="radiogroup"
+        aria-label="Frame style"
+      >
+        <label data-strip-item="product" hidden class="relative w-24 shrink-0 snap-start">
+          <input type="radio" name="tryon-frame" value="product" class="peer sr-only" />
+          <span class="block rounded-md border-2 border-hairline bg-soft p-2 text-center text-xs text-body peer-checked:border-ink peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+            <span class="block h-8 leading-8 font-mono">★</span>
+            <span class="mt-1 block truncate">This frame</span>
+          </span>
+        </label>
+        {thumbs.map((th, i) => (
+          <label data-strip-item={th.id} class="relative w-24 shrink-0 snap-start">
+            <input type="radio" name="tryon-frame" value={th.id} checked={i === 0} class="peer sr-only" />
+            <span class="block rounded-md border-2 border-hairline bg-soft p-2 text-center text-xs text-body peer-checked:border-ink peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+              <Fragment set:html={th.svg} />
+              <span class="mt-1 block truncate">{th.label}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <fieldset data-colors class="min-w-0">
+        <legend class="text-sm font-medium text-ink">Color</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {TRYON_COLORS.map((c) => (
+            <label class="relative" title={c.label}>
+              <input type="radio" name="tryon-color" value={c.id} class="peer sr-only" />
+              <span
+                class:list={[
+                  'block size-9 rounded-full border-2 border-hairline-strong ring-offset-2 ring-offset-elevated peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent',
+                  c.id === 'tortoise' &&
+                    'bg-[radial-gradient(circle_at_30%_30%,#b5772f_0_25%,#5b3517_26%_55%,#2a160a_56%)]',
+                  c.id === 'crystal' && 'bg-[linear-gradient(135deg,#f4f7fa,#d7dee5)]',
+                ]}
+                style={c.id === 'tortoise' || c.id === 'crystal' ? undefined : `background:${c.rim}`}
+              ></span>
+              <span class="sr-only">{c.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset data-sizes class="min-w-0">
+        <legend class="text-sm font-medium text-ink">Size</legend>
+        <div class="mt-2 inline-flex rounded-pill border border-hairline-strong p-0.5 text-sm">
+          {[
+            ['S', 'Small'],
+            ['M', 'Medium'],
+            ['L', 'Large'],
+            ['mine', 'My size'],
+          ].map(([v, l]) => (
+            <label class="relative">
+              <input
+                type="radio"
+                name="tryon-size"
+                value={v}
+                checked={v === 'M'}
+                class="peer sr-only"
+                disabled={v === 'mine'}
+              />
+              <span class="inline-flex h-8 cursor-pointer items-center rounded-pill px-3 text-body peer-checked:bg-primary peer-checked:text-on-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-50 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                {l}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p data-size-note class="mt-1 text-xs text-mute">
+          My size needs a Fit Profile –{' '}
+          <a href="/" class="text-link underline underline-offset-4">
+            take the free fit scan
+          </a>
+          .
+        </p>
+      </fieldset>
+    </div>
+
+    <div class="flex flex-wrap gap-2 border-t border-hairline pt-4">
+      <button type="button" data-action="compare" class={btn} aria-pressed="false" disabled>
+        Compare 2 frames
+      </button>
+      <button type="button" data-action="snapshot" class={btn} disabled>
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M4 8h3l2-3h6l2 3h3v11H4z"></path>
+          <circle cx="12" cy="13" r="3.5"></circle>
+        </svg>
+        Snapshot
+      </button>
+      <label class={`${btn} cursor-pointer focus-within:outline-2 focus-within:outline-accent`}>
+        {t('cam.upload')}
+        <input type="file" accept="image/*" data-upload class="sr-only" />
+      </label>
+      <button type="button" data-action="stop" class={btn} hidden>
+        Stop camera
+      </button>
+      <button type="button" data-action="start" data-restart class={btn} hidden>
+        Use live camera
+      </button>
+    </div>
+    <p data-status role="status" aria-live="polite" class="-mt-2 min-h-5 text-sm text-mute"></p>
+
+    <div data-snapshot hidden class="rounded-md border border-hairline bg-soft p-4">
+      <p class="text-sm font-medium text-ink">Your snapshot</p>
+      <img data-snapshot-img alt="Snapshot of your try-on" class="mt-3 max-h-72 w-auto rounded-sm" />
+      <p class="mt-2 text-xs text-mute">
+        Saved only on this device until you close the page. Nothing is uploaded.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <a
+          data-snapshot-download
+          download="fitmyframes-try-on.jpg"
+          class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
+        >
+          Download
+        </a>
+        <button
+          type="button"
+          data-action="discard"
+          class="h-9 rounded-pill border border-hairline-strong px-4 text-sm font-medium text-ink hover:bg-soft"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="mt-4" data-tryon-disclosure hidden>
+  <AffiliateDisclosure compact />
+</div>
+
+<script>
+  import { initTryOn } from '../../scripts/tryon/controller';
+  const root = document.querySelector<HTMLElement>('[data-tryon]');
+  if (root) initTryOn(root);
+</script>

@@ -68,6 +68,8 @@ const faceShapes = defineCollection({
   }),
 });
 
+const point = z.object({ x: z.number(), y: z.number() });
+
 /**
  * Frames catalog. Seeded with clearly marked SAMPLE entries; replace with an affiliate feed
  * (see docs/frames-feed.md). Measurements in mm, price in `currency`.
@@ -94,6 +96,23 @@ const frames = defineCollection({
     image_alt: z.string().default(''),
     image_license_note: z.string().default(''),
     sample: z.boolean().default(false),
+    /**
+     * Try-on metadata for a clean front-view product image (docs/try-on-assets.md). Leave null
+     * until the store's program allows the image and it has been prepared; the try-on then
+     * shows the closest drawn style at this frame's size.
+     */
+    try_on: z
+      .object({
+        image: z.string().regex(/^\/[^/]/, 'same-origin path, e.g. /tryon/frame-id.png'),
+        imageWidthPx: z.number().positive(),
+        imageHeightPx: z.number().positive(),
+        bridgeAnchor: point,
+        lensCenters: z.tuple([point, point]),
+        templeAnchors: z.tuple([point, point]),
+        tryOnReady: z.boolean(),
+      })
+      .nullable()
+      .default(null),
   }),
 });
 

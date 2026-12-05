@@ -24,6 +24,14 @@ import FitProfileCard from './FitProfileCard.astro';
     >
       Refine PD with a card
     </a>
+    <a
+      slot="results-actions"
+      href="/try-on/"
+      data-tryon-link
+      class="inline-flex h-9 items-center rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+    >
+      Try on frames
+    </a>
   </CameraView>
 </div>
 
@@ -88,6 +96,9 @@ import FitProfileCard from './FitProfileCard.astro';
           ...(r.faceWidthMm ? { faceWidthMm: Math.round(r.faceWidthMm) } : {}),
           ...(r.rec ? { frame: r.rec } : {}),
         });
+        root
+          .querySelector<HTMLAnchorElement>('[data-tryon-link]')
+          ?.setAttribute('href', `/try-on/?shape=${top.shape}`);
         track('scan_completed', {
           tool: 'fit_scan',
           source: o.source,

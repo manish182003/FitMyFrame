@@ -36,3 +36,6 @@ docs/lighthouse/*
 !docs/lighthouse/README.md
 !docs/lighthouse/home-mobile.html
 !docs/lighthouse/pd-meter-mobile.html
+
+# Local scratch scripts
+scripts/_*.mjs
