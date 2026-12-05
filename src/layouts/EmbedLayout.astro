@@ -1,0 +1,46 @@
+---
+/**
+ * Minimal layout for pages that other sites embed in an iframe: no header, footer, analytics or
+ * consent banner, noindex, canonical to the full tool, and every link opens in a new tab.
+ */
+import '../styles/global.css';
+import SEO from '../components/layout/SEO.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  canonicalTool: string;
+  toolName: string;
+}
+const { title, description, path, canonicalTool, toolName } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <SEO title={title} description={description} path={path} noindex />
+    <base target="_blank" />
+  </head>
+  <body class="antialiased">
+    <main id="main" class="mx-auto max-w-3xl p-3 sm:p-5">
+      <slot />
+      <footer class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 text-xs text-mute">
+        <span>
+          Your camera image is processed in your browser and never uploaded or stored.
+          <a href={`${site.url}/privacy/`} rel="noopener" class="underline underline-offset-2">
+            Privacy
+          </a>
+        </span>
+        <a
+          href={`${site.url}${canonicalTool}`}
+          rel="noopener"
+          class="font-medium text-ink underline underline-offset-2"
+        >
+          Powered by FitMyFrames – full {toolName}
+        </a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+/** Embeddable PD meter (iframe). Same tool as /pd-meter/, minimal chrome, no analytics. */
+import EmbedLayout from '../../layouts/EmbedLayout.astro';
+import PdTool from '../../components/tools/PdTool.astro';
+---
+
+<EmbedLayout
+  title="PD Meter (embed) | FitMyFrames"
+  description="Measure your pupillary distance with your camera. Private: runs in your browser."
+  path="/embed/pd-meter/"
+  canonicalTool="/pd-meter/"
+  toolName="PD meter"
+>
+  <h1 class="text-heading-md">Measure your PD</h1>
+  <p class="mt-1 text-sm text-body">
+    Single, dual and near PD from your camera, with a ± range. Results are estimates, not a medical exam – if
+    you have a strong prescription, progressives or prism, ask an optician to measure you.
+  </p>
+  <div class="mt-4">
+    <PdTool />
+  </div>
+</EmbedLayout>

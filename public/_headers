@@ -27,6 +27,13 @@
 /go/*
   X-Robots-Tag: noindex, nofollow
 
+# Embeddable PD meter: allow other sites to frame it (all other pages stay SAMEORIGIN).
+# The embedding page must add allow="camera" to its iframe.
+/embed/pd-meter/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
+  X-Robots-Tag: noindex
+
 # Never index preview / pages.dev hostnames (only the real domain is indexable)
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

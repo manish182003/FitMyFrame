@@ -110,7 +110,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(go|500|404)\//.test(page) && !page.includes('/og/'),
+      filter: (page) => !/\/(go|500|404|og|pins)\//.test(page) && !page.includes('/embed/pd-meter/'),
     }),
     mdx(),
   ],
