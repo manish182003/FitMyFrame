@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import ShapeDiagram from '../../components/content/ShapeDiagram.astro';
+import PinIt from '../../components/content/PinIt.astro';
 import { SHAPE_ADVICE } from '../../data/shapeAdvice';
 import { PROTOTYPES } from '../../lib/measure/faceShape';
 
@@ -84,17 +85,40 @@ const related = [
     </figcaption>
   </figure>
   <Content />
-  <div slot="bottom" class="not-prose mt-12 rounded-lg border border-hairline bg-elevated p-6 text-center">
-    <p class="text-heading-md text-ink">Find out if you have a {label.toLowerCase()} face</p>
-    <p class="mx-auto mt-2 max-w-md text-sm text-body">
-      Our free detector measures your face on your device and shows the ratios behind the answer – no upload,
-      no sign-up.
-    </p>
-    <a
-      href="/face-shape-detector/"
-      class="mt-4 inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
-    >
-      Check my face shape
-    </a>
+  <div slot="bottom" class="not-prose mt-12">
+    <div class="rounded-lg border border-hairline bg-elevated p-6 text-center">
+      <p class="text-heading-md text-ink">Find out if you have a {label.toLowerCase()} face</p>
+      <p class="mx-auto mt-2 max-w-md text-sm text-body">
+        Our free detector measures your face on your device and shows the ratios behind the answer – no
+        upload, no sign-up.
+      </p>
+      <a
+        href="/face-shape-detector/"
+        class="mt-4 inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        Check my face shape
+      </a>
+    </div>
+    <nav aria-label={`More for a ${label.toLowerCase()} face`} class="mt-6 flex flex-wrap items-center gap-2">
+      <a
+        href={`/best-glasses-for-${d.shape}-face/`}
+        class="inline-flex h-11 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Best glasses for a {label.toLowerCase()} face
+      </a>
+      <a
+        href={`/hairstyles-for-${d.shape}-face/`}
+        class="inline-flex h-11 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Hairstyles
+      </a>
+      <a
+        href={`/beard-styles-for-${d.shape}-face/`}
+        class="inline-flex h-11 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Beard styles
+      </a>
+      <PinIt path={path} description={d.description} />
+    </nav>
   </div>
 </ArticleLayout>

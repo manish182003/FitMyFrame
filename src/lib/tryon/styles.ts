@@ -494,21 +494,21 @@ export function frameGeometryMarkup(g: FrameGeometry, color: TryOnColor): string
   const lowerRim = color.metal ? color.rim : '#9ba2a9';
   const body = g.parts
     .map((p) => {
-      if (p.role === 'lens') return `<path d="${p.d}" fill="rgb(160 190 215 / 0.12)" stroke="none"/>`;
+      if (p.role === 'lens') return `<path d="${p.d}" fill="rgba(160,190,215,0.12)" stroke="none"/>`;
       const paint =
         p.role === 'brow'
           ? browPaint
           : g.style === 'browline' && p.role === 'rim'
             ? lowerRim
             : g.kind === 'rimless' && p.role === 'rim'
-              ? 'rgb(120 130 140 / 0.7)'
+              ? 'rgba(120,130,140,0.7)'
               : g.kind === 'acetate'
                 ? rimPaint
                 : metalPaint;
       const line = `<path d="${p.d}" fill="none" stroke="${paint}" stroke-width="${f(p.width)}" stroke-linecap="round" stroke-linejoin="round"/>`;
       // Clear frames need a visible edge on light backgrounds.
       return color.id === 'crystal' && p.role === 'rim' && g.kind === 'acetate'
-        ? `${line}<path d="${p.d}" fill="none" stroke="rgb(110 120 130 / 0.55)" stroke-width="0.35"/>`
+        ? `${line}<path d="${p.d}" fill="none" stroke="rgba(110,120,130,0.55)" stroke-width="0.35"/>`
         : line;
     })
     .join('');

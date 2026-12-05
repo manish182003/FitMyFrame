@@ -1,18 +1,8 @@
 ---
-/**
- * Original illustration: a face outline for one shape (from the detector's prototype ratios)
- * wearing one drawn frame style at real proportions. Build-time SVG, no images.
- */
-import { outlineFromRatios } from '../../lib/art/faceOutline';
-import { PROTOTYPES, type FaceShape } from '../../lib/measure/faceShape';
-import {
-  buildFrame,
-  colorById,
-  frameGeometryMarkup,
-  STYLE_DEFS,
-  type TryOnStyleId,
-} from '../../lib/tryon/styles';
-import { PUPIL_RAISE } from '../../lib/tryon/placement';
+/** A face outline for one shape wearing one drawn frame style at real proportions (build-time SVG). */
+import type { FaceShape } from '../../lib/measure/faceShape';
+import type { TryOnStyleId } from '../../lib/tryon/styles';
+import { faceFrameMarkup } from '../../lib/art/faceFrame';
 
 interface Props {
   shape: FaceShape;
@@ -24,30 +14,11 @@ interface Props {
   widthFactor?: number;
 }
 const { shape, style, color, title, class: cls = 'h-56 w-auto', widthFactor = 1 } = Astro.props;
-const g = outlineFromRatios(PROTOTYPES[shape]);
-const len = g.chin - g.top;
-const eyeY = g.top + len * 0.4;
-// Face (cheekbone) width ≈ 138 mm drawn as `g.cheek` units.
-const s = (g.cheek / 138) * widthFactor;
-const frame = buildFrame(style);
-const markup = frameGeometryMarkup(frame, colorById(color ?? STYLE_DEFS[style].defaultColor));
-const ty = eyeY + PUPIL_RAISE * frame.lensHeightMm * s;
-const pupil = (31.5 * g.cheek) / 138;
 const id = `ff-${shape}-${style}-${Math.random().toString(36).slice(2, 7)}`;
+const markup = faceFrameMarkup(shape, style, { color, widthFactor });
 ---
 
 <svg viewBox="0 0 200 260" role="img" aria-labelledby={id} class={cls} xmlns="http://www.w3.org/2000/svg">
   <title id={id}>{title}</title>
-  <path d={g.path} fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="2"></path>
-  <g fill="currentColor" opacity="0.75">
-    <circle cx={g.cx - pupil} cy={eyeY} r="3.2"></circle>
-    <circle cx={g.cx + pupil} cy={eyeY} r="3.2"></circle>
-  </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.55">
-    <path d={`M${g.cx - pupil - 13},${eyeY - 18} q13,-6 26,0`}></path>
-    <path d={`M${g.cx + pupil - 13},${eyeY - 18} q13,-6 26,0`}></path>
-    <path d={`M${g.cx},${eyeY + 10} l-5,${len * 0.17} h9`}></path>
-    <path d={`M${g.cx - 14},${eyeY + len * 0.3} q14,7 28,0`}></path>
-  </g>
-  <g transform={`translate(${g.cx} ${ty}) scale(${s})`} set:html={markup} />
+  <g set:html={markup} />
 </svg>
