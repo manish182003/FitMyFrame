@@ -246,6 +246,28 @@
   }
 }
 
+/* Printing only the Fit Profile card. */
+@media print {
+  body[data-print-profile] main * {
+    visibility: hidden;
+  }
+  body[data-print-profile] [data-print-target],
+  body[data-print-profile] [data-print-target] * {
+    visibility: visible;
+  }
+  body[data-print-profile] [data-print-target] {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: 1px solid #999;
+    box-shadow: none;
+  }
+  body[data-print-profile] header,
+  body[data-print-profile] footer,
+  body[data-print-profile] nav {
+    display: none !important;
+  }
+}
+
 /* Printing only the PD ruler at true size. */
 @media print {
   body[data-print-ruler] main * {

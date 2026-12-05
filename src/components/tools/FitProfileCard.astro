@@ -21,6 +21,15 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
     </h2>
     <p class="text-xs text-mute">Saved only in this browser</p>
   </div>
+  <div class="hidden print:mt-2 print:block print:text-sm">
+    <p>
+      FitMyFrames · fitmyframes.com · printed <span data-fp-date></span>
+    </p>
+    <p>
+      Estimates from a camera measurement, not a prescription or medical exam. If you have a strong
+      prescription, progressives or prism, ask an optician to measure you.
+    </p>
+  </div>
   <div data-fp-body class="mt-4">
     <p class="text-sm text-body" data-fp-empty>
       No Fit Profile yet.{' '}
@@ -45,6 +54,13 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
       class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
     >
       Copy
+    </button>
+    <button
+      type="button"
+      data-fp-share
+      class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+    >
+      Share my result
     </button>
     <button
       type="button"
@@ -76,6 +92,7 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
   import {
     FIT_PROFILE_EVENT,
     clearFitProfile,
+    fitProfileShareText,
     fitProfileToText,
     loadFitProfile,
   } from '../../lib/storage/fitProfile';
@@ -114,7 +131,43 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
         status.textContent = 'Copy failed – select the values and copy them manually.';
       }
     });
-    card.querySelector('[data-fp-print]')?.addEventListener('click', () => print());
+    card.querySelector('[data-fp-share]')?.addEventListener('click', async () => {
+      const p = loadFitProfile();
+      if (!p) return;
+      // Text only – face shape and frame size; never PD, images or other measurements.
+      const text = fitProfileShareText(p);
+      const url = 'https://fitmyframes.com/';
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'My glasses fit', text, url });
+          track('result_shared', { method: 'share' });
+        } catch {
+          /* cancelled */
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        status.textContent = 'Copied – paste it anywhere to share.';
+        track('result_shared', { method: 'copy' });
+      } catch {
+        status.textContent = 'Sharing is not available in this browser.';
+      }
+    });
+    card.querySelector('[data-fp-print]')?.addEventListener('click', () => {
+      card
+        .querySelectorAll<HTMLElement>('[data-fp-date]')
+        .forEach((el) => (el.textContent = new Date().toLocaleDateString()));
+      card.dataset.printTarget = '';
+      document.body.dataset.printProfile = '';
+      const done = () => {
+        delete document.body.dataset.printProfile;
+        delete card.dataset.printTarget;
+        removeEventListener('afterprint', done);
+      };
+      addEventListener('afterprint', done);
+      print();
+    });
     card.querySelector('[data-fp-clear]')?.addEventListener('click', () => {
       clearFitProfile();
       status.textContent = 'Deleted from this device.';

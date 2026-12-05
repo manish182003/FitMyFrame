@@ -80,6 +80,20 @@ export function clearFitProfile(): void {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Plain-text version for "Copy" – the format people paste into store checkouts. */
+const SIZE_NAME = { S: 'small', M: 'medium', L: 'large' } as const;
+
+/** Short, shareable text: face shape and frame size only (no PD or other measurements). */
+export function fitProfileShareText(p: FitProfile): string {
+  const parts: string[] = [];
+  if (p.faceShape) parts.push(`My face shape is ${p.faceShape.top}`);
+  if (p.frame)
+    parts.push(
+      `${parts.length ? 'my' : 'My'} glasses size is ${SIZE_NAME[p.frame.size]} (${p.frame.total.min}–${p.frame.total.max} mm wide)`,
+    );
+  const head = parts.length ? `${parts.join(' and ')}.` : 'I checked my glasses fit.';
+  return `${head} Measured privately in my browser with FitMyFrames – free, no upload.`;
+}
+
 export function fitProfileToText(p: FitProfile): string {
   const lines = ['My FitMyFrames Fit Profile (estimates – confirm with an optician if unsure)'];
   if (p.faceShape)
