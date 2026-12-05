@@ -6,4 +6,6 @@ interface Props {
 const { class: cls, as: Tag = 'div' } = Astro.props;
 ---
 
-<Tag class:list={['rounded-md border border-hairline bg-elevated p-5 sm:p-6', cls]}><slot /></Tag>
+<Tag class:list={['rounded-md border border-hairline bg-elevated p-5 sm:p-6', cls]}>
+  <slot />
+</Tag>

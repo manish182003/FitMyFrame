@@ -88,7 +88,10 @@ export function outlineFromRatios(r: FaceRatios): OutlineGeometry {
 }
 
 /** Full SVG with optional measurement guides. `title` is used for the accessible name. */
-export function faceOutlineSvg(r: FaceRatios, opts: { title: string; guides?: boolean; className?: string } ): string {
+export function faceOutlineSvg(
+  r: FaceRatios,
+  opts: { title: string; guides?: boolean; className?: string },
+): string {
   const g = outlineFromRatios(r);
   const line = (x1: number, y1: number, x2: number, y2: number, label: string, cls: string) =>
     `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${cls}" stroke-width="1.5" stroke-dasharray="4 3"/>` +

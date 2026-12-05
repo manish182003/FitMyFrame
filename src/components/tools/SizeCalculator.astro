@@ -2,12 +2,22 @@
 /** Glasses size calculator: decode arm numbers (52-18-140) and/or use face width + PD. */
 ---
 
-<section id="size-calculator" class="rounded-lg border border-hairline bg-elevated p-5 shadow-whisper sm:p-8" aria-labelledby="sc-title">
-  <h2 id="sc-title" class="text-heading-md">Calculate your glasses size</h2>
-  <p class="mt-1 text-sm text-body">Fill in what you know. Values from your Fit Profile are filled in automatically.</p>
+<section
+  id="size-calculator"
+  class="rounded-lg border border-hairline bg-elevated p-5 shadow-whisper sm:p-8"
+  aria-labelledby="sc-title"
+>
+  <h2 id="sc-title" class="text-heading-md">
+    Calculate your glasses size
+  </h2>
+  <p class="mt-1 text-sm text-body">
+    Fill in what you know. Values from your Fit Profile are filled in automatically.
+  </p>
   <form data-sc-form class="mt-6 grid gap-5 sm:grid-cols-3" novalidate>
     <div class="sm:col-span-3">
-      <label for="sc-numbers" class="text-sm font-medium text-ink">Numbers inside the arm of glasses that fit you</label>
+      <label for="sc-numbers" class="text-sm font-medium text-ink">
+        Numbers inside the arm of glasses that fit you
+      </label>
       <input
         id="sc-numbers"
         name="numbers"
@@ -17,19 +27,55 @@
         aria-describedby="sc-numbers-help"
         class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink placeholder:text-faint"
       />
-      <p id="sc-numbers-help" class="mt-1 text-xs text-mute">Lens width – bridge – temple length, in mm. Any separator works (52□18 140).</p>
+      <p id="sc-numbers-help" class="mt-1 text-xs text-mute">
+        Lens width – bridge – temple length, in mm. Any separator works (52□18 140).
+      </p>
     </div>
     <div>
-      <label for="sc-pd" class="text-sm font-medium text-ink">Your PD (mm, optional)</label>
-      <input id="sc-pd" name="pd" type="number" inputmode="decimal" min="40" max="80" step="0.5" class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink" />
+      <label for="sc-pd" class="text-sm font-medium text-ink">
+        Your PD (mm, optional)
+      </label>
+      <input
+        id="sc-pd"
+        name="pd"
+        type="number"
+        inputmode="decimal"
+        min="40"
+        max="80"
+        step="0.5"
+        class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink"
+      />
     </div>
     <div>
-      <label for="sc-face" class="text-sm font-medium text-ink">Face width (mm, optional)</label>
-      <input id="sc-face" name="face" type="number" inputmode="numeric" min="100" max="175" step="1" aria-describedby="sc-face-help" class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink" />
-      <p id="sc-face-help" class="mt-1 text-xs text-mute">From the <a href="/" class="text-link underline underline-offset-4">fit scan</a>, temple to temple.</p>
+      <label for="sc-face" class="text-sm font-medium text-ink">
+        Face width (mm, optional)
+      </label>
+      <input
+        id="sc-face"
+        name="face"
+        type="number"
+        inputmode="numeric"
+        min="100"
+        max="175"
+        step="1"
+        aria-describedby="sc-face-help"
+        class="mt-1 h-11 w-full rounded-sm border border-hairline-strong bg-elevated px-3 font-mono text-ink"
+      />
+      <p id="sc-face-help" class="mt-1 text-xs text-mute">
+        From the{' '}
+        <a href="/" class="text-link underline underline-offset-4">
+          fit scan
+        </a>
+        , temple to temple.
+      </p>
     </div>
     <div class="flex items-end">
-      <button type="submit" class="h-11 w-full rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90">Calculate</button>
+      <button
+        type="submit"
+        class="h-11 w-full rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        Calculate
+      </button>
     </div>
   </form>
   <p data-sc-error role="alert" class="mt-3 text-sm text-error"></p>
@@ -37,7 +83,12 @@
 </section>
 
 <script>
-  import { analyzeFrameNumbers, parseFrameNumbers, recommendFrameSize, type FrameNumbers } from '../../lib/measure/frameSize';
+  import {
+    analyzeFrameNumbers,
+    parseFrameNumbers,
+    recommendFrameSize,
+    type FrameNumbers,
+  } from '../../lib/measure/frameSize';
   import { loadFitProfile, saveFitProfile } from '../../lib/storage/fitProfile';
   import { frameRecHtml } from '../../scripts/render';
   import { track } from '../../lib/analytics';
@@ -52,7 +103,8 @@
     if (p.pd) (form.elements.namedItem('pd') as HTMLInputElement).value = String(p.pd.pd);
     if (p.faceWidthMm) (form.elements.namedItem('face') as HTMLInputElement).value = String(p.faceWidthMm);
     if (p.currentFrame)
-      (form.elements.namedItem('numbers') as HTMLInputElement).value = `${p.currentFrame.lens}-${p.currentFrame.bridge}${p.currentFrame.temple ? `-${p.currentFrame.temple}` : ''}`;
+      (form.elements.namedItem('numbers') as HTMLInputElement).value =
+        `${p.currentFrame.lens}-${p.currentFrame.bridge}${p.currentFrame.temple ? `-${p.currentFrame.temple}` : ''}`;
   }
 
   form?.addEventListener('submit', (e) => {
@@ -67,7 +119,8 @@
     if (numbersText) {
       nums = parseFrameNumbers(numbersText);
       if (!nums) {
-        err.textContent = 'Those numbers don’t look like a frame size. Expect something like 52-18-140 (lens 38–62, bridge 12–24, temple 120–155).';
+        err.textContent =
+          'Those numbers don’t look like a frame size. Expect something like 52-18-140 (lens 38–62, bridge 12–24, temple 120–155).';
         return;
       }
     }
@@ -98,16 +151,22 @@
     if (face) {
       const rec = recommendFrameSize({ faceWidthMm: face, pdMm: pd });
       parts.push(`<div class="rounded-md border border-hairline p-5"><h3 class="text-heading-md">Recommended for a ${face} mm face</h3><div class="mt-4">${frameRecHtml(rec)}</div>
-      ${nums ? (() => {
-        const tot = analyzeFrameNumbers(nums).totalEstimate.target;
-        const diff = tot - rec.total.target;
-        return `<p class="mt-3 text-sm text-body">Your current frame is about <span class="font-mono">${Math.abs(diff)} mm</span> ${diff >= 0 ? 'wider' : 'narrower'} than our target${Math.abs(diff) <= 4 ? ' – a good match.' : '.'}</p>`;
-      })() : ''}</div>`);
+      ${
+        nums
+          ? (() => {
+              const tot = analyzeFrameNumbers(nums).totalEstimate.target;
+              const diff = tot - rec.total.target;
+              return `<p class="mt-3 text-sm text-body">Your current frame is about <span class="font-mono">${Math.abs(diff)} mm</span> ${diff >= 0 ? 'wider' : 'narrower'} than our target${Math.abs(diff) <= 4 ? ' – a good match.' : '.'}</p>`;
+            })()
+          : ''
+      }</div>`);
       saveFitProfile({ faceWidthMm: face, frame: rec, ...(nums ? { currentFrame: nums } : {}) });
     } else if (nums) {
       saveFitProfile({ currentFrame: nums });
     }
-    parts.push(`<a href="/frames/" class="inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90">See frames in this size</a>`);
+    parts.push(
+      `<a href="/frames/" class="inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90">See frames in this size</a>`,
+    );
     out.innerHTML = `<div class="space-y-5">${parts.join('')}</div>`;
     track('tool_used', { tool: 'size_calculator', has_numbers: !!nums, has_face: !!face, has_pd: !!pd });
   });

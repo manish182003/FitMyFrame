@@ -4,3 +4,13 @@ public/wasm
 public/models
 package-lock.json
 src/content/**/*.md
+src/content/**/*.mdx
+.agents
+.claude
+DESIGN.md
+AGENTS.md
+CLAUDE.md
+docs/*.txt
+docs/lighthouse
+playwright-report
+test-results

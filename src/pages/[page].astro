@@ -10,7 +10,9 @@ import { faqPage } from '../lib/seo/schema';
 import { pageEntry } from '../lib/content';
 
 export function getStaticPaths() {
-  return ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'medical-disclaimer'].map((page) => ({ params: { page } }));
+  return ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'medical-disclaimer'].map(
+    (page) => ({ params: { page } }),
+  );
 }
 const { page } = Astro.params as { page: string };
 const entry = await pageEntry(page);
@@ -32,8 +34,12 @@ const path = `/${page}/`;
     <header class="mx-auto max-w-3xl pt-8 sm:pt-12">
       {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
       <h1 class="mt-3 text-display-sm">{d.h1}</h1>
-      <p class="mt-5 text-lg text-ink" data-answer>{d.answer}</p>
-      <div class="mt-5"><AuthorBox updated={d.updated} /></div>
+      <p class="mt-5 text-lg text-ink" data-answer>
+        {d.answer}
+      </p>
+      <div class="mt-5">
+        <AuthorBox updated={d.updated} />
+      </div>
     </header>
     <div class="mx-auto mt-8 max-w-3xl">
       <div class="prose prose-fmf max-w-none prose-headings:font-semibold prose-h2:text-heading-lg prose-h3:text-heading-md">

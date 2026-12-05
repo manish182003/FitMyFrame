@@ -20,7 +20,11 @@ export interface CardCalibration {
  * @param irisPx       iris diameter in pixels on the same still frame
  * @param cameraDistanceMm estimated distance from camera to the card plane
  */
-export function calibrateWithCard(cardWidthPx: number, irisPx: number, cameraDistanceMm: number): CardCalibration {
+export function calibrateWithCard(
+  cardWidthPx: number,
+  irisPx: number,
+  cameraDistanceMm: number,
+): CardCalibration {
   if (cardWidthPx <= 0) throw new Error('Card width must be positive');
   const mmPerPxCard = CARD_WIDTH_MM / cardWidthPx;
   const d = Number.isFinite(cameraDistanceMm) && cameraDistanceMm > 0 ? cameraDistanceMm : 400;

@@ -12,7 +12,10 @@ test.describe('camera tools', () => {
     // Make getUserMedia fail the way a blocked permission does in every browser.
     await page.addInitScript(() => {
       const deny = () => Promise.reject(new DOMException('Permission denied', 'NotAllowedError'));
-      Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: deny, enumerateDevices: async () => [] }, configurable: true });
+      Object.defineProperty(navigator, 'mediaDevices', {
+        value: { getUserMedia: deny, enumerateDevices: async () => [] },
+        configurable: true,
+      });
     });
     await page.goto('/face-shape-detector/');
     await page.locator('[data-action="start"]').first().click();

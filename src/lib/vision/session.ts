@@ -118,9 +118,13 @@ export class ScanSession {
     else if (offX > 0.17 || offY > 0.22) guidance = 'guide.center';
     else {
       const pc = checkPose(pose);
-      if (!pc.ok) guidance = pc.issue === 'turn' ? 'guide.turn' : pc.issue === 'tilt' ? 'guide.tilt' : 'guide.nod';
+      if (!pc.ok)
+        guidance = pc.issue === 'turn' ? 'guide.turn' : pc.issue === 'tilt' ? 'guide.tilt' : 'guide.nod';
       else if (blinking || irisAsymmetry > 0.12) guidance = 'guide.blink';
     }
-    onFrame({ px, width: W, height: H, pose, guidance, good: guidance === 'guide.good', distanceMm, irisAsymmetry }, guidance);
+    onFrame(
+      { px, width: W, height: H, pose, guidance, good: guidance === 'guide.good', distanceMm, irisAsymmetry },
+      guidance,
+    );
   }
 }

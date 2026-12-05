@@ -14,7 +14,8 @@ const y0 = 44;
 const y1 = 70;
 const X = (a: number) => m.l + ((a - x0) / (x1 - x0)) * (W - m.l - m.r);
 const Y = (v: number) => H - m.b - ((v - y0) / (y1 - y0)) * (H - m.t - m.b);
-const line = (k: 'boys' | 'girls') => CHILD_PD.map((d, i) => `${i ? 'L' : 'M'}${X(d.age).toFixed(1)},${Y(d[k]).toFixed(1)}`).join(' ');
+const line = (k: 'boys' | 'girls') =>
+  CHILD_PD.map((d, i) => `${i ? 'L' : 'M'}${X(d.age).toFixed(1)},${Y(d[k]).toFixed(1)}`).join(' ');
 const yTicks = [45, 50, 55, 60, 65, 70];
 const xTicks = [0, 2, 4, 6, 8, 10, 12, 14];
 const last = CHILD_PD[CHILD_PD.length - 1]!;
@@ -22,68 +23,157 @@ const women = ADULT_PD[0];
 const men = ADULT_PD[1];
 ---
 
-<figure class="viz-root not-prose my-8 rounded-lg border border-hairline bg-elevated p-4 sm:p-6" data-pd-chart>
+<figure
+  class="viz-root not-prose my-8 rounded-lg border border-hairline bg-elevated p-4 sm:p-6"
+  data-pd-chart
+>
   <figcaption>
     <p class="font-medium text-ink">Average pupillary distance in children by age (mm)</p>
     <ul class="mt-2 flex flex-wrap gap-4 text-sm text-body" aria-label="Legend">
-      <li class="flex items-center gap-2"><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" class="stroke-(--series-1)" stroke-width="2"></line></svg>Boys</li>
-      <li class="flex items-center gap-2"><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" class="stroke-(--series-2)" stroke-width="2" stroke-dasharray="5 3"></line></svg>Girls</li>
-      <li class="flex items-center gap-2"><span class="inline-block h-3 w-5 rounded-sm bg-soft ring-1 ring-hairline" aria-hidden="true"></span>Adult middle 90% (5th–95th percentile)</li>
+      <li class="flex items-center gap-2">
+        <svg width="22" height="8" aria-hidden="true">
+          <line x1="0" y1="4" x2="22" y2="4" class="stroke-(--series-1)" stroke-width="2"></line>
+        </svg>
+        Boys
+      </li>
+      <li class="flex items-center gap-2">
+        <svg width="22" height="8" aria-hidden="true">
+          <line
+            x1="0"
+            y1="4"
+            x2="22"
+            y2="4"
+            class="stroke-(--series-2)"
+            stroke-width="2"
+            stroke-dasharray="5 3"
+          ></line>
+        </svg>
+        Girls
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="inline-block h-3 w-5 rounded-sm bg-soft ring-1 ring-hairline" aria-hidden="true"></span>
+        Adult middle 90% (5th–95th percentile)
+      </li>
     </ul>
   </figcaption>
   <div class="relative mt-3">
-    <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full" role="img" aria-label="Line chart: average PD rises from about 46 mm at one month to about 62 mm (boys) and 61 mm (girls) at 14 years. Adult women average 61.7 mm, men 64.0 mm. Full values in the table below.">
-      <rect x={m.l} y={Y(men.p95)} width={W - m.l - m.r} height={Y(women.p5) - Y(men.p95)} class="fill-soft" />
-      {
-        yTicks.map((v) => (
-          <g>
-            <line x1={m.l} x2={W - m.r} y1={Y(v)} y2={Y(v)} class="stroke-hairline" stroke-width="1" />
-            <text x={m.l - 8} y={Y(v) + 4} text-anchor="end" class="fill-mute text-[11px]">{v}</text>
-          </g>
-        ))
-      }
-      {xTicks.map((a) => <text x={X(a)} y={H - m.b + 18} text-anchor="middle" class="fill-mute text-[11px]">{a}</text>)}
-      <text x={(m.l + W - m.r) / 2} y={H - 6} text-anchor="middle" class="fill-mute text-[11px]">Age (years)</text>
-      <text x={W - m.r + 6} y={Y(men.p95) + 12} class="fill-mute text-[10px]">Adults</text>
-      <text x={W - m.r + 6} y={Y(men.p95) + 25} class="fill-mute text-[10px]">5th–95th</text>
-      <path d={line('boys')} fill="none" class="stroke-(--series-1)" stroke-width="2" stroke-linejoin="round" />
-      <path d={line('girls')} fill="none" class="stroke-(--series-2)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" />
-      {CHILD_PD.map((d) => <circle cx={X(d.age)} cy={Y(d.boys)} r="4" class="fill-(--series-1) stroke-elevated" stroke-width="2" />)}
-      {CHILD_PD.map((d) => <circle cx={X(d.age)} cy={Y(d.girls)} r="4" class="fill-(--series-2) stroke-elevated" stroke-width="2" />)}
-      <text x={X(last.age) + 8} y={Y(last.boys) - 2} class="fill-ink text-[11px]">Boys {last.boys}</text>
-      <text x={X(last.age) + 8} y={Y(last.girls) + 12} class="fill-ink text-[11px]">Girls {last.girls}</text>
-      {
-        CHILD_PD.map((d, i) => {
-          const prev = CHILD_PD[i - 1];
-          const next = CHILD_PD[i + 1];
-          const left = prev ? (X(prev.age) + X(d.age)) / 2 : m.l;
-          const right = next ? (X(next.age) + X(d.age)) / 2 : W - m.r;
-          return (
-            <rect
-              x={left}
-              y={m.t}
-              width={right - left}
-              height={H - m.t - m.b}
-              fill="transparent"
-              tabindex="0"
-              data-hit
-              data-label={d.label}
-              data-boys={d.boys}
-              data-girls={d.girls}
-              data-x={X(d.age)}
-              aria-label={`${d.label}: boys ${d.boys} mm, girls ${d.girls} mm`}
-              class="cursor-crosshair outline-none"
-            />
-          );
-        })
-      }
-      <line data-crosshair x1="0" x2="0" y1={m.t} y2={H - m.b} class="stroke-hairline-strong" stroke-width="1" visibility="hidden" />
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      class="h-auto w-full"
+      role="img"
+      aria-label="Line chart: average PD rises from about 46 mm at one month to about 62 mm (boys) and 61 mm (girls) at 14 years. Adult women average 61.7 mm, men 64.0 mm. Full values in the table below."
+    >
+      <rect
+        x={m.l}
+        y={Y(men.p95)}
+        width={W - m.l - m.r}
+        height={Y(women.p5) - Y(men.p95)}
+        class="fill-soft"
+      />
+      {yTicks.map((v) => (
+        <g>
+          <line x1={m.l} x2={W - m.r} y1={Y(v)} y2={Y(v)} class="stroke-hairline" stroke-width="1" />
+          <text x={m.l - 8} y={Y(v) + 4} text-anchor="end" class="fill-mute text-[11px]">
+            {v}
+          </text>
+        </g>
+      ))}
+      {xTicks.map((a) => (
+        <text x={X(a)} y={H - m.b + 18} text-anchor="middle" class="fill-mute text-[11px]">
+          {a}
+        </text>
+      ))}
+      <text x={(m.l + W - m.r) / 2} y={H - 6} text-anchor="middle" class="fill-mute text-[11px]">
+        Age (years)
+      </text>
+      <text x={W - m.r + 6} y={Y(men.p95) + 12} class="fill-mute text-[10px]">
+        Adults
+      </text>
+      <text x={W - m.r + 6} y={Y(men.p95) + 25} class="fill-mute text-[10px]">
+        5th–95th
+      </text>
+      <path
+        d={line('boys')}
+        fill="none"
+        class="stroke-(--series-1)"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <path
+        d={line('girls')}
+        fill="none"
+        class="stroke-(--series-2)"
+        stroke-width="2"
+        stroke-dasharray="6 4"
+        stroke-linejoin="round"
+      />
+      {CHILD_PD.map((d) => (
+        <circle
+          cx={X(d.age)}
+          cy={Y(d.boys)}
+          r="4"
+          class="fill-(--series-1) stroke-elevated"
+          stroke-width="2"
+        />
+      ))}
+      {CHILD_PD.map((d) => (
+        <circle
+          cx={X(d.age)}
+          cy={Y(d.girls)}
+          r="4"
+          class="fill-(--series-2) stroke-elevated"
+          stroke-width="2"
+        />
+      ))}
+      <text x={X(last.age) + 8} y={Y(last.boys) - 2} class="fill-ink text-[11px]">
+        Boys {last.boys}
+      </text>
+      <text x={X(last.age) + 8} y={Y(last.girls) + 12} class="fill-ink text-[11px]">
+        Girls {last.girls}
+      </text>
+      {CHILD_PD.map((d, i) => {
+        const prev = CHILD_PD[i - 1];
+        const next = CHILD_PD[i + 1];
+        const left = prev ? (X(prev.age) + X(d.age)) / 2 : m.l;
+        const right = next ? (X(next.age) + X(d.age)) / 2 : W - m.r;
+        return (
+          <rect
+            x={left}
+            y={m.t}
+            width={right - left}
+            height={H - m.t - m.b}
+            fill="transparent"
+            tabindex="0"
+            data-hit
+            data-label={d.label}
+            data-boys={d.boys}
+            data-girls={d.girls}
+            data-x={X(d.age)}
+            aria-label={`${d.label}: boys ${d.boys} mm, girls ${d.girls} mm`}
+            class="cursor-crosshair outline-none"
+          />
+        );
+      })}
+      <line
+        data-crosshair
+        x1="0"
+        x2="0"
+        y1={m.t}
+        y2={H - m.b}
+        class="stroke-hairline-strong"
+        stroke-width="1"
+        visibility="hidden"
+      />
     </svg>
-    <div data-tip hidden class="pointer-events-none absolute top-2 rounded-sm border border-hairline bg-elevated px-3 py-2 text-xs text-ink shadow-float"></div>
+    <div
+      data-tip
+      hidden
+      class="pointer-events-none absolute top-2 rounded-sm border border-hairline bg-elevated px-3 py-2 text-xs text-ink shadow-float"
+    ></div>
   </div>
   <p class="mt-2 text-xs text-mute">
-    Children: Bhalla et al. 2022 (Indian children, PD derived from eye-corner distances). Adults: US Army ANSUR II 2012 survey. Not a growth
-    standard for any individual child.
+    Children: Bhalla et al. 2022 (Indian children, PD derived from eye-corner distances). Adults: US Army
+    ANSUR II 2012 survey. Not a growth standard for any individual child.
   </p>
 </figure>
 

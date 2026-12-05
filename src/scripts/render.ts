@@ -1,6 +1,11 @@
 /** HTML builders for tool results. Values are numbers or fixed labels – no user text. */
 import { FACE_OVAL, LM, derotate, mid, type Point } from '../lib/measure/geometry';
-import { SHAPE_LABELS, explainRatios, type FaceMeasurements, type ShapeScore } from '../lib/measure/faceShape';
+import {
+  SHAPE_LABELS,
+  explainRatios,
+  type FaceMeasurements,
+  type ShapeScore,
+} from '../lib/measure/faceShape';
 import type { PdResult } from '../lib/measure/pd';
 import type { FrameSizeRecommendation } from '../lib/measure/frameSize';
 import { FRAME_STYLE_LABELS, SHAPE_ADVICE } from '../data/shapeAdvice';
@@ -14,7 +19,10 @@ export function landmarkOutlineSvg(pxRaw: Point[], m: FaceMeasurements): string 
   if (pxRaw.length < 468) return '';
   const eR = pxRaw[LM.outerEyeR]!;
   const eL = pxRaw[LM.outerEyeL]!;
-  const px = derotate(pxRaw, mid(eR, eL), Math.atan2(eL.y - eR.y, eL.x - eR.x)).map((p) => ({ x: -p.x, y: p.y })); // mirror = what you see
+  const px = derotate(pxRaw, mid(eR, eL), Math.atan2(eL.y - eR.y, eL.x - eR.x)).map((p) => ({
+    x: -p.x,
+    y: p.y,
+  })); // mirror = what you see
   const oval = FACE_OVAL.map((i) => px[i]!);
   const xs = oval.map((p) => p.x);
   const ys = oval.map((p) => p.y);
@@ -27,7 +35,8 @@ export function landmarkOutlineSvg(pxRaw: Point[], m: FaceMeasurements): string 
   const T = (p: Point) => ({ x: (p.x - minX + pad) * s, y: (p.y - minY + pad) * s });
   const W = 220;
   const H = (h + 2 * pad) * s;
-  const path = oval.map((p, k) => `${k ? 'L' : 'M'}${T(p).x.toFixed(1)},${T(p).y.toFixed(1)}`).join(' ') + ' Z';
+  const path =
+    oval.map((p, k) => `${k ? 'L' : 'M'}${T(p).x.toFixed(1)},${T(p).y.toFixed(1)}`).join(' ') + ' Z';
   const seg = (a: number, b: number, label: string, value: string) => {
     const A = T(px[a]!);
     const B = T(px[b]!);
@@ -36,7 +45,12 @@ export function landmarkOutlineSvg(pxRaw: Point[], m: FaceMeasurements): string 
   return `<svg viewBox="0 0 ${W + 60} ${H.toFixed(0)}" class="h-auto w-full max-w-xs text-ink" role="img" aria-label="Your face outline with forehead, cheekbone and jaw width lines and face length"><path d="${path}" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.6"/><g class="text-mute">${seg(LM.foreheadR, LM.foreheadL, 'F', fmt(m.foreheadRatio))}${seg(LM.cheekR, LM.cheekL, 'C', '1.00')}${seg(LM.jawR, LM.jawL, 'J', fmt(m.jawRatio))}${seg(LM.top, LM.chin, 'L', fmt(m.lengthRatio))}</g></svg>`;
 }
 
-export function faceShapeResultHtml(scores: ShapeScore[], m: FaceMeasurements, outlineSvg: string, opts: { photo: boolean }): string {
+export function faceShapeResultHtml(
+  scores: ShapeScore[],
+  m: FaceMeasurements,
+  outlineSvg: string,
+  opts: { photo: boolean },
+): string {
   const top = scores[0]!;
   const second = scores[1]!;
   const advice = SHAPE_ADVICE[top.shape];
@@ -48,7 +62,9 @@ export function faceShapeResultHtml(scores: ShapeScore[], m: FaceMeasurements, o
         <span class="text-right font-mono text-xs text-mute">${s.score.toFixed(0)}%</span></li>`,
     )
     .join('');
-  const why = explainRatios(m).map((x) => `<li>${x}</li>`).join('');
+  const why = explainRatios(m)
+    .map((x) => `<li>${x}</li>`)
+    .join('');
   const frames = advice.best
     .slice(0, 4)
     .map(
@@ -102,11 +118,18 @@ const CONF_LABEL = { high: 'High confidence', medium: 'Medium confidence', low: 
 export function pdResultHtml(r: PdResult): string {
   const warn: string[] = [];
   if (r.warnings.includes('implausible'))
-    warn.push(`This PD is outside the usual ${r.mode === 'child' ? 'child' : 'adult'} range. Please measure again or use card mode.`);
-  if (r.warnings.includes('unsteady')) warn.push('Your readings varied quite a bit – hold still and measure again.');
+    warn.push(
+      `This PD is outside the usual ${r.mode === 'child' ? 'child' : 'adult'} range. Please measure again or use card mode.`,
+    );
+  if (r.warnings.includes('unsteady'))
+    warn.push('Your readings varied quite a bit – hold still and measure again.');
   if (r.warnings.includes('too-far')) warn.push('You were quite far from the camera; move closer next time.');
-  if (r.warnings.includes('too-close')) warn.push('You were very close to the camera; move back a little next time.');
-  if (r.warnings.includes('child')) warn.push('Children’s PD changes as they grow. For a child’s glasses, an optician’s measurement is best.');
+  if (r.warnings.includes('too-close'))
+    warn.push('You were very close to the camera; move back a little next time.');
+  if (r.warnings.includes('child'))
+    warn.push(
+      'Children’s PD changes as they grow. For a child’s glasses, an optician’s measurement is best.',
+    );
   return `
   <div class="grid gap-6 sm:grid-cols-3">
     <div class="sm:col-span-3">
@@ -143,7 +166,10 @@ export function fitProfileHtml(p: FitProfile): string {
       `<div><dt class="text-xs text-mute">Dual PD (R/L)</dt><dd class="mt-1 font-mono text-ink">${p.pd.rightPd} / ${p.pd.leftPd}</dd></div>`,
       `<div><dt class="text-xs text-mute">Near PD</dt><dd class="mt-1 font-mono text-ink">${p.pd.nearPd} mm</dd></div>`,
     );
-  if (p.faceWidthMm) items.push(`<div><dt class="text-xs text-mute">Face width</dt><dd class="mt-1 font-mono text-ink">~${Math.round(p.faceWidthMm)} mm</dd></div>`);
+  if (p.faceWidthMm)
+    items.push(
+      `<div><dt class="text-xs text-mute">Face width</dt><dd class="mt-1 font-mono text-ink">~${Math.round(p.faceWidthMm)} mm</dd></div>`,
+    );
   if (p.frame)
     items.push(
       `<div><dt class="text-xs text-mute">Frame size</dt><dd class="mt-1 font-mono text-ink">${p.frame.size} · ${p.frame.total.min}–${p.frame.total.max} mm</dd></div>`,

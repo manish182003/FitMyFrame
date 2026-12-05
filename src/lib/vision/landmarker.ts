@@ -40,7 +40,10 @@ export function loadLandmarker(): Promise<FaceLandmarker> {
 }
 
 /** Runs detection on a still image (photo upload). Restores VIDEO mode afterwards. */
-export async function detectStill(lm: FaceLandmarker, img: HTMLImageElement | HTMLCanvasElement | ImageBitmap): Promise<FaceLandmarkerResult> {
+export async function detectStill(
+  lm: FaceLandmarker,
+  img: HTMLImageElement | HTMLCanvasElement | ImageBitmap,
+): Promise<FaceLandmarkerResult> {
   if (mode !== 'IMAGE') {
     await lm.setOptions({ runningMode: 'IMAGE' });
     mode = 'IMAGE';

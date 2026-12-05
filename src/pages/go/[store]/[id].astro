@@ -29,7 +29,14 @@ const target = buildOutboundLink(frame.store, frame.affiliate_url || frame.url, 
   </head>
   <body style="font-family: system-ui, sans-serif; padding: 2rem; color: #171717">
     <p>Taking you to {store?.name ?? frame.store}…</p>
-    <p><a href={target} rel={OUTBOUND_REL}>Continue to the store</a></p>
-    <p style="color: #6b6b6b; font-size: 14px">FitMyFrames may earn a commission from this link. <a href="/affiliate-disclosure/">Affiliate disclosure</a></p>
+    <p>
+      <a href={target} rel={OUTBOUND_REL}>
+        Continue to the store
+      </a>
+    </p>
+    <p style="color: #6b6b6b; font-size: 14px">
+      FitMyFrames may earn a commission from this link.{' '}
+      <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+    </p>
   </body>
 </html>

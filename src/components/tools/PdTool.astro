@@ -10,19 +10,34 @@ import CameraView from './CameraView.astro';
   <fieldset slot="options" class="mt-6 grid gap-4 sm:grid-cols-2">
     <legend class="sr-only">Measurement options</legend>
     <div class="rounded-md border border-hairline p-4">
-      <p class="text-sm font-medium text-ink" id="pd-who">Who is being measured?</p>
+      <p class="text-sm font-medium text-ink" id="pd-who">
+        Who is being measured?
+      </p>
       <div class="mt-2 flex gap-4 text-sm" role="radiogroup" aria-labelledby="pd-who">
-        <label class="flex items-center gap-2"><input type="radio" name="pd-mode" value="adult" checked class="accent-current" /> Adult</label>
-        <label class="flex items-center gap-2"><input type="radio" name="pd-mode" value="child" class="accent-current" /> Child (under 16)</label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="pd-mode" value="adult" checked class="accent-current" /> Adult
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="pd-mode" value="child" class="accent-current" /> Child (under 16)
+        </label>
       </div>
     </div>
     <div class="rounded-md border border-hairline p-4">
-      <p class="text-sm font-medium text-ink" id="pd-scale">Scale</p>
+      <p class="text-sm font-medium text-ink" id="pd-scale">
+        Scale
+      </p>
       <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm" role="radiogroup" aria-labelledby="pd-scale">
-        <label class="flex items-center gap-2"><input type="radio" name="pd-scale" value="iris" checked class="accent-current" /> Iris (no card, ±2.5 mm)</label>
-        <label class="flex items-center gap-2"><input type="radio" name="pd-scale" value="card" class="accent-current" /> Bank/ID card (±1 mm)</label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="pd-scale" value="iris" checked class="accent-current" /> Iris (no card,
+          ±2.5 mm)
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="pd-scale" value="card" class="accent-current" /> Bank/ID card (±1 mm)
+        </label>
       </div>
-      <p class="mt-2 text-xs text-mute" data-child-note hidden>For children we recommend card mode – iris size varies more at young ages.</p>
+      <p class="mt-2 text-xs text-mute" data-child-note hidden>
+        For children we recommend card mode – iris size varies more at young ages.
+      </p>
     </div>
   </fieldset>
 
@@ -30,28 +45,65 @@ import CameraView from './CameraView.astro';
     <div data-card-step="hold">
       <p class="font-medium text-ink">Card calibration</p>
       <p class="mt-1 text-sm text-body">
-        Hold any card the size of a bank card (85.6 × 54 mm – a library, gift or ID card works; hide the numbers) flat against your
-        forehead just above your eyebrows, long side horizontal. Look at the camera, then press Capture.
+        Hold any card the size of a bank card (85.6 × 54 mm – a library, gift or ID card works; hide the
+        numbers) flat against your forehead just above your eyebrows, long side horizontal. Look at the
+        camera, then press Capture.
       </p>
       <div class="mt-3 flex flex-wrap gap-2">
-        <button type="button" data-card-capture class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Capture</button>
-        <button type="button" data-card-skip class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Skip – use iris scale</button>
+        <button
+          type="button"
+          data-card-capture
+          class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+        >
+          Capture
+        </button>
+        <button
+          type="button"
+          data-card-skip
+          class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+        >
+          Skip – use iris scale
+        </button>
       </div>
     </div>
     <div data-card-step="mark" hidden>
       <p class="font-medium text-ink">Mark the card’s left and right edges</p>
-      <p class="mt-1 text-sm text-body">Drag the two blue lines (or use the sliders) so they sit exactly on the card’s short edges.</p>
+      <p class="mt-1 text-sm text-body">
+        Drag the two blue lines (or use the sliders) so they sit exactly on the card’s short edges.
+      </p>
       <div class="relative mt-3 touch-none select-none overflow-hidden rounded-sm bg-black">
-        <canvas data-card-canvas class="block h-auto w-full" aria-label="Still photo of you holding the card"></canvas>
+        <canvas
+          data-card-canvas
+          class="block h-auto w-full"
+          aria-label="Still photo of you holding the card"
+        ></canvas>
       </div>
       <div class="mt-3 grid gap-3 sm:grid-cols-2">
-        <label class="text-sm text-body">Left edge <input type="range" data-card-left class="w-full accent-current" min="0" max="1000" step="1" /></label>
-        <label class="text-sm text-body">Right edge <input type="range" data-card-right class="w-full accent-current" min="0" max="1000" step="1" /></label>
+        <label class="text-sm text-body">
+          Left edge{' '}
+          <input type="range" data-card-left class="w-full accent-current" min="0" max="1000" step="1" />
+        </label>
+        <label class="text-sm text-body">
+          Right edge{' '}
+          <input type="range" data-card-right class="w-full accent-current" min="0" max="1000" step="1" />
+        </label>
       </div>
       <p data-card-msg role="status" aria-live="polite" class="mt-2 text-sm text-error"></p>
       <div class="mt-3 flex flex-wrap gap-2">
-        <button type="button" data-card-confirm class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Use these edges</button>
-        <button type="button" data-card-retake class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Retake</button>
+        <button
+          type="button"
+          data-card-confirm
+          class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+        >
+          Use these edges
+        </button>
+        <button
+          type="button"
+          data-card-retake
+          class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+        >
+          Retake
+        </button>
       </div>
     </div>
   </div>
@@ -61,15 +113,20 @@ import CameraView from './CameraView.astro';
     <div data-pd-history class="mt-8 rounded-md border border-hairline p-4" hidden>
       <h3 class="text-heading-md">Measure 3 times</h3>
       <p class="mt-1 text-sm text-body">
-        Take three scans and use the middle value. If they differ by more than 2 mm, check your lighting and distance, or use card mode.
+        Take three scans and use the middle value. If they differ by more than 2 mm, check your lighting and
+        distance, or use card mode.
       </p>
       <ol data-pd-history-list class="mt-3 space-y-1 font-mono text-sm text-ink"></ol>
       <p data-pd-history-summary class="mt-2 text-sm text-body"></p>
     </div>
   </div>
-  <a slot="results-actions" href="/glasses-size-calculator/" class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
-    >Find my frame size</a
+  <a
+    slot="results-actions"
+    href="/glasses-size-calculator/"
+    class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
   >
+    Find my frame size
+  </a>
 </CameraView>
 
 <script>
@@ -87,8 +144,11 @@ import CameraView from './CameraView.astro';
   const out = document.querySelector<HTMLElement>('[data-pd-results]');
   const HISTORY_KEY = 'fmf.pdHistory';
 
-  const mode = () => (document.querySelector<HTMLInputElement>('input[name="pd-mode"]:checked')?.value ?? 'adult') as PdMode;
-  const scaleChoice = () => (document.querySelector<HTMLInputElement>('input[name="pd-scale"]:checked')?.value ?? 'iris') as 'iris' | 'card';
+  const mode = () =>
+    (document.querySelector<HTMLInputElement>('input[name="pd-mode"]:checked')?.value ?? 'adult') as PdMode;
+  const scaleChoice = () =>
+    (document.querySelector<HTMLInputElement>('input[name="pd-scale"]:checked')?.value ?? 'iris') as
+      'iris' | 'card';
   document.querySelectorAll('input[name="pd-mode"]').forEach((r) =>
     r.addEventListener('change', () => {
       const note = document.querySelector<HTMLElement>('[data-child-note]');
@@ -228,7 +288,8 @@ import CameraView from './CameraView.astro';
           const d = estimateDistanceMm(CARD_WIDTH_MM, cardPx, canvas.width);
           const cal = calibrateWithCard(cardPx, irisPx, d);
           if (!isPlausibleIris(cal.irisMm)) {
-            msg.textContent = 'That doesn’t look right – check the lines sit exactly on the card edges, or retake the photo.';
+            msg.textContent =
+              'That doesn’t look right – check the lines sit exactly on the card edges, or retake the photo.';
             return;
           }
           personalIrisMm = cal.irisMm;
@@ -242,7 +303,7 @@ import CameraView from './CameraView.astro';
   }
 
   function renderHistory(pd: number) {
-    let list: number[] = [];
+    let list: number[];
     try {
       list = JSON.parse(sessionStorage.getItem(HISTORY_KEY) ?? '[]');
     } catch {
@@ -256,9 +317,12 @@ import CameraView from './CameraView.astro';
     }
     const box = document.querySelector<HTMLElement>('[data-pd-history]')!;
     box.hidden = false;
-    box.querySelector('[data-pd-history-list]')!.innerHTML = list.map((v, i) => `<li>Scan ${i + 1}: ${v} mm</li>`).join('');
+    box.querySelector('[data-pd-history-list]')!.innerHTML = list
+      .map((v, i) => `<li>Scan ${i + 1}: ${v} mm</li>`)
+      .join('');
     const sum = box.querySelector<HTMLElement>('[data-pd-history-summary]')!;
-    if (list.length < 3) sum.textContent = `${3 - list.length} more scan${list.length === 2 ? '' : 's'} recommended.`;
+    if (list.length < 3)
+      sum.textContent = `${3 - list.length} more scan${list.length === 2 ? '' : 's'} recommended.`;
     else {
       const spread = Math.max(...list) - Math.min(...list);
       sum.textContent = `Middle value: ${median(list)} mm. Spread: ${spread.toFixed(1)} mm${spread > 2 ? ' – larger than 2 mm, so measure again or use card mode.' : ' – consistent.'}`;
@@ -280,7 +344,8 @@ import CameraView from './CameraView.astro';
       onComplete: (o) => {
         const source = personalIrisMm ? 'card' : 'iris';
         const r = computeFit(o, { source, irisMm: personalIrisMm ?? undefined, mode: mode() });
-        if (!r.pd) throw new Error('We could not collect enough steady frames to measure your PD. Please try again.');
+        if (!r.pd)
+          throw new Error('We could not collect enough steady frames to measure your PD. Please try again.');
         out.innerHTML = pdResultHtml(r.pd);
         renderHistory(r.pd.pd);
         saveFitProfile({
@@ -296,7 +361,13 @@ import CameraView from './CameraView.astro';
           ...(r.faceWidthMm ? { faceWidthMm: Math.round(r.faceWidthMm) } : {}),
           ...(r.rec ? { frame: r.rec } : {}),
         });
-        track('scan_completed', { tool: 'pd_meter', source: r.pd.source, pd_bucket: pdBucket(r.pd.pd), mode: r.pd.mode, confidence: r.pd.confidence });
+        track('scan_completed', {
+          tool: 'pd_meter',
+          source: r.pd.source,
+          pd_bucket: pdBucket(r.pd.pd),
+          mode: r.pd.mode,
+          confidence: r.pd.confidence,
+        });
       },
     });
   }

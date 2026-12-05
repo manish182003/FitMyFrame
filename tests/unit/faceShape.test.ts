@@ -46,19 +46,29 @@ describe('classifyFace', () => {
   it('returns all 7 shapes, sorted, summing to 100', () => {
     const scores = classifyFace(PROTOTYPES.round);
     expect(scores).toHaveLength(7);
-    for (let i = 1; i < scores.length; i++) expect(scores[i - 1]!.score).toBeGreaterThanOrEqual(scores[i]!.score);
+    for (let i = 1; i < scores.length; i++)
+      expect(scores[i - 1]!.score).toBeGreaterThanOrEqual(scores[i]!.score);
     expect(scores.reduce((a, s) => a + s.score, 0)).toBeCloseTo(100, 6);
   });
 
   it('still ranks sensibly for extreme inputs', () => {
-    const scores = classifyFace({ lengthRatio: 2.2, foreheadRatio: 0.84, jawRatio: 0.82, chinRatio: 0.5, jawAngle: 126 });
+    const scores = classifyFace({
+      lengthRatio: 2.2,
+      foreheadRatio: 0.84,
+      jawRatio: 0.82,
+      chinRatio: 0.5,
+      jawAngle: 126,
+    });
     expect(scores[0]!.shape).toBe('oblong');
     expect(Number.isFinite(scores[0]!.score)).toBe(true);
   });
 
   it('a face between oval and oblong ranks both on top', () => {
     const mixed = { lengthRatio: 1.38, foreheadRatio: 0.82, jawRatio: 0.78, chinRatio: 0.48, jawAngle: 129 };
-    const top2 = classifyFace(mixed).slice(0, 2).map((s) => s.shape).sort();
+    const top2 = classifyFace(mixed)
+      .slice(0, 2)
+      .map((s) => s.shape)
+      .sort();
     expect(top2).toEqual(['oblong', 'oval']);
   });
 });

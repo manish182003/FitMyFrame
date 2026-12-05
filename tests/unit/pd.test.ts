@@ -66,7 +66,10 @@ describe('aggregatePd', () => {
   });
 
   it('removes outliers and returns the median', () => {
-    const vals = [62.8, 63.1, 63.0, 62.9, 63.2, 63.0, 62.7, 63.3, 63.1, 62.9, 63.0, 63.1, 62.8, 63.0, 63.2, 62.9, 63.0, 63.1, 62.9, 63.0, 71, 52];
+    const vals = [
+      62.8, 63.1, 63.0, 62.9, 63.2, 63.0, 62.7, 63.3, 63.1, 62.9, 63.0, 63.1, 62.8, 63.0, 63.2, 62.9, 63.0,
+      63.1, 62.9, 63.0, 71, 52,
+    ];
     const r = aggregatePd(frames(vals), { source: 'iris' })!;
     expect(r.pd).toBe(63);
     expect(r.framesUsed).toBe(20);

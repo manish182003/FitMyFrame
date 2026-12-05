@@ -53,24 +53,24 @@ const year = new Date().getFullYear();
         <img src={site.logo} alt="" width="24" height="24" class="size-6 dark:invert" loading="lazy" />
         {site.name}
       </a>
-      <p class="mt-3 text-sm text-body">Free, private tools to find glasses that fit your face. Everything runs on your device.</p>
+      <p class="mt-3 text-sm text-body">
+        Free, private tools to find glasses that fit your face. Everything runs on your device.
+      </p>
     </div>
-    {
-      groups.map((g) => (
-        <div>
-          <h2 class="eyebrow">{g.title}</h2>
-          <ul class="mt-3 space-y-2 text-sm">
-            {g.links.map((l) => (
-              <li>
-                <a href={l.href} class="text-body hover:text-ink hover:underline underline-offset-4">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    {groups.map((g) => (
+      <div>
+        <h2 class="eyebrow">{g.title}</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {g.links.map((l) => (
+            <li>
+              <a href={l.href} class="text-body hover:text-ink hover:underline underline-offset-4">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
   <div class="border-t border-hairline">
     <div class="container-page flex flex-col gap-3 py-6 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
@@ -78,9 +78,13 @@ const year = new Date().getFullYear();
         © {year}
         {site.name}. Measurements are estimates and not medical advice. Some shop links are affiliate links.
       </p>
-      <button type="button" data-cookie-settings class="self-start text-left underline underline-offset-4 hover:text-ink sm:self-auto"
-        >Cookie settings</button
+      <button
+        type="button"
+        data-cookie-settings
+        class="self-start text-left underline underline-offset-4 hover:text-ink sm:self-auto"
       >
+        Cookie settings
+      </button>
     </div>
   </div>
 </footer>

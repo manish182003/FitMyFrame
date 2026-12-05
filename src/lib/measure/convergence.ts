@@ -36,7 +36,12 @@ export function nearPd(distancePd: number, workingDistanceMm = 400): number {
  * Estimated camera-to-face distance (mm) from a known object size (iris or card), its size in
  * pixels, the image width and the camera's horizontal field of view.
  */
-export function estimateDistanceMm(objectMm: number, objectPx: number, imageWidthPx: number, hfovDeg = 60): number {
+export function estimateDistanceMm(
+  objectMm: number,
+  objectPx: number,
+  imageWidthPx: number,
+  hfovDeg = 60,
+): number {
   if (objectPx <= 0 || imageWidthPx <= 0) return NaN;
   const fPx = imageWidthPx / 2 / Math.tan((hfovDeg * Math.PI) / 360);
   return (fPx * objectMm) / objectPx;

@@ -45,7 +45,18 @@ const pages = defineCollection({
 });
 
 export const SHAPE_IDS = ['oval', 'round', 'square', 'oblong', 'heart', 'diamond', 'triangle'] as const;
-export const FRAME_SHAPES = ['rectangle', 'square', 'round', 'oval', 'cat-eye', 'aviator', 'browline', 'geometric', 'wayfarer', 'rimless'] as const;
+export const FRAME_SHAPES = [
+  'rectangle',
+  'square',
+  'round',
+  'oval',
+  'cat-eye',
+  'aviator',
+  'browline',
+  'geometric',
+  'wayfarer',
+  'rimless',
+] as const;
 
 const faceShapes = defineCollection({
   loader: glob({ base: './src/content/face-shapes', pattern: '*.{md,mdx}' }),

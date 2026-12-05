@@ -11,8 +11,13 @@ export function pdRulerSvg(opts: { forScreen?: boolean } = {}): string {
   for (let mm = 0; mm <= len; mm++) {
     const x = x0 + mm;
     const h = mm % 10 === 0 ? 8 : mm % 5 === 0 ? 5.5 : 3.5;
-    ticks.push(`<line x1="${x}" y1="20" x2="${x}" y2="${20 + h}" stroke="#000" stroke-width="${mm % 10 === 0 ? 0.3 : 0.18}"/>`);
-    if (mm % 10 === 0) ticks.push(`<text x="${x}" y="33" font-size="3" text-anchor="middle" font-family="Arial, sans-serif">${mm}</text>`);
+    ticks.push(
+      `<line x1="${x}" y1="20" x2="${x}" y2="${20 + h}" stroke="#000" stroke-width="${mm % 10 === 0 ? 0.3 : 0.18}"/>`,
+    );
+    if (mm % 10 === 0)
+      ticks.push(
+        `<text x="${x}" y="33" font-size="3" text-anchor="middle" font-family="Arial, sans-serif">${mm}</text>`,
+      );
   }
   const size = opts.forScreen ? '' : ` width="${W}mm" height="${H}mm"`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${size} role="img" aria-label="Printable pupillary distance ruler with a 50 millimeter print-scale check line and a bank card outline">

@@ -25,9 +25,12 @@ const ld = [organization(), website(), allCrumbs.length ? breadcrumbList(allCrum
     <script is:inline>
       (function () {
         try {
-          var t = localStorage.getItem('fmf.theme');
-          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
-        } catch (e) {}
+          const t = localStorage.getItem('fmf.theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+            document.documentElement.classList.add('dark');
+        } catch {
+          /* storage blocked – keep the light theme */
+        }
       })();
     </script>
     <SEO {...meta} jsonLd={ld} />

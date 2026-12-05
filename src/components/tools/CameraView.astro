@@ -20,85 +20,155 @@ const steps = [
 ];
 ---
 
-<section id={id} data-scan-root class="overflow-hidden rounded-lg border border-hairline bg-elevated shadow-whisper" aria-labelledby={`${id}-title`}>
-  <h2 id={`${id}-title`} class="sr-only">{title}</h2>
+<section
+  id={id}
+  data-scan-root
+  class="overflow-hidden rounded-lg border border-hairline bg-elevated shadow-whisper"
+  aria-labelledby={`${id}-title`}
+>
+  <h2 id={`${id}-title`} class="sr-only">
+    {title}
+  </h2>
   <ol class="flex border-b border-hairline text-sm" aria-label="Progress">
-    {
-      steps.map((s, i) => (
-        <li
-          data-step={s.key}
-          aria-current={i === 0 ? 'step' : undefined}
-          class="group flex flex-1 items-center justify-center gap-2 px-2 py-3 text-mute aria-[current=step]:font-medium aria-[current=step]:text-ink data-[done]:text-body"
-        >
-          <span class="grid size-6 place-items-center rounded-full border border-hairline-strong font-mono text-xs group-aria-[current=step]:border-primary group-aria-[current=step]:bg-primary group-aria-[current=step]:text-on-primary">
-            {i + 1}
-          </span>
-          {s.label}
-        </li>
-      ))
-    }
+    {steps.map((s, i) => (
+      <li
+        data-step={s.key}
+        aria-current={i === 0 ? 'step' : undefined}
+        class="group flex flex-1 items-center justify-center gap-2 px-2 py-3 text-mute aria-[current=step]:font-medium aria-[current=step]:text-ink data-[done]:text-body"
+      >
+        <span class="grid size-6 place-items-center rounded-full border border-hairline-strong font-mono text-xs group-aria-[current=step]:border-primary group-aria-[current=step]:bg-primary group-aria-[current=step]:text-on-primary">
+          {i + 1}
+        </span>
+        {s.label}
+      </li>
+    ))}
   </ol>
 
   <!-- 1. Prepare -->
   <div data-panel="prepare" class="p-5 sm:p-8">
     <ul class="grid gap-3 text-sm text-body sm:grid-cols-2">
-      <li class="flex gap-3"><span aria-hidden="true" class="text-ink">☀</span> Face a window or lamp – even light, no strong backlight.</li>
-      <li class="flex gap-3"><span aria-hidden="true" class="text-ink">👓</span> {t('guide.glasses')}</li>
       <li class="flex gap-3">
-        <span aria-hidden="true" class="text-ink">↔</span> Hold your phone or sit about an arm’s length (40–60 cm) away, camera at eye level.
+        <span aria-hidden="true" class="text-ink">
+          ☀
+        </span>{' '}
+        Face a window or lamp – even light, no strong backlight.
       </li>
-      <li class="flex gap-3"><span aria-hidden="true" class="text-ink">◎</span> Look straight into the camera lens and keep your head level.</li>
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="text-ink">
+          👓
+        </span>{' '}
+        {t('guide.glasses')}
+      </li>
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="text-ink">
+          ↔
+        </span>{' '}
+        Hold your phone or sit about an arm’s length (40–60 cm) away, camera at eye level.
+      </li>
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="text-ink">
+          ◎
+        </span>{' '}
+        Look straight into the camera lens and keep your head level.
+      </li>
     </ul>
     <slot name="options" />
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <button type="button" data-action="start" class="inline-flex h-11 items-center gap-2 rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90">
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
-          ><path d="M15 10l5-3v10l-5-3"></path><rect x="3" y="6" width="12" height="12" rx="2"></rect></svg
+      <button
+        type="button"
+        data-action="start"
+        class="inline-flex h-11 items-center gap-2 rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
         >
+          <path d="M15 10l5-3v10l-5-3"></path>
+          <rect x="3" y="6" width="12" height="12" rx="2"></rect>
+        </svg>
         {t('cam.start')}
       </button>
-      {
-        allowUpload && (
-          <label class="inline-flex h-11 cursor-pointer items-center rounded-pill border border-hairline-strong px-6 font-medium text-ink hover:bg-soft focus-within:outline-2 focus-within:outline-accent">
-            {t('cam.upload')}
-            <input type="file" accept="image/*" data-upload class="sr-only" />
-          </label>
-        )
-      }
+      {allowUpload && (
+        <label class="inline-flex h-11 cursor-pointer items-center rounded-pill border border-hairline-strong px-6 font-medium text-ink hover:bg-soft focus-within:outline-2 focus-within:outline-accent">
+          {t('cam.upload')}
+          <input type="file" accept="image/*" data-upload class="sr-only" />
+        </label>
+      )}
     </div>
     <p class="mt-4 text-xs text-mute">
-      The face model (about 4 MB) loads only when you start. Your camera image is analyzed in this browser tab and never uploaded,
-      recorded or stored.{uploadNote && ` ${uploadNote}`}
+      The face model (about 4 MB) loads only when you start. Your camera image is analyzed in this browser tab
+      and never uploaded, recorded or stored.{uploadNote && ` ${uploadNote}`}
     </p>
   </div>
 
   <!-- 2. Scan -->
   <div data-panel="scan" hidden>
-    <div data-stage class="relative mx-auto aspect-[3/4] w-full overflow-hidden bg-neutral-950 sm:aspect-[4/3]">
-      <video data-video playsinline muted class="absolute inset-0 size-full -scale-x-100 object-cover" aria-label="Your camera preview (mirrored)"></video>
-      <canvas data-overlay class="pointer-events-none absolute inset-0 size-full -scale-x-100 object-cover" aria-hidden="true"></canvas>
+    <div
+      data-stage
+      class="relative mx-auto aspect-[3/4] w-full overflow-hidden bg-neutral-950 sm:aspect-[4/3]"
+    >
+      <video
+        data-video
+        playsinline
+        muted
+        class="absolute inset-0 size-full -scale-x-100 object-cover"
+        aria-label="Your camera preview (mirrored)"
+      ></video>
+      <canvas
+        data-overlay
+        class="pointer-events-none absolute inset-0 size-full -scale-x-100 object-cover"
+        aria-hidden="true"
+      ></canvas>
       <div
         data-ring
         aria-hidden="true"
         class="pointer-events-none absolute top-1/2 left-1/2 h-[62%] w-[64%] -translate-x-1/2 -translate-y-[54%] rounded-[50%] border-2 border-dashed border-white/70 transition-colors data-[good]:border-solid data-[good]:border-emerald-400 sm:h-[74%] sm:w-[42%]"
+      ></div>
+      <div
+        data-loading
+        class="absolute inset-0 grid place-items-center bg-neutral-950/80 p-6 text-center text-sm text-white"
       >
-      </div>
-      <div data-loading class="absolute inset-0 grid place-items-center bg-neutral-950/80 p-6 text-center text-sm text-white">
         <div>
-          <div class="mx-auto size-8 animate-spin rounded-full border-2 border-white/30 border-t-white motion-reduce:animate-none" aria-hidden="true"></div>
-          <p class="mt-3" data-loading-text>{t('cam.loading')}</p>
+          <div
+            class="mx-auto size-8 animate-spin rounded-full border-2 border-white/30 border-t-white motion-reduce:animate-none"
+            aria-hidden="true"
+          ></div>
+          <p class="mt-3" data-loading-text>
+            {t('cam.loading')}
+          </p>
         </div>
       </div>
     </div>
     <div class="space-y-3 p-4 sm:p-5">
       <p data-guidance role="status" aria-live="polite" class="min-h-6 text-center font-medium text-ink"></p>
-      <div class="h-2 overflow-hidden rounded-full bg-soft" role="progressbar" aria-label="Good frames collected" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress>
-        <div data-progress-bar class="h-full w-0 rounded-full bg-primary transition-[width] duration-200"></div>
+      <div
+        class="h-2 overflow-hidden rounded-full bg-soft"
+        role="progressbar"
+        aria-label="Good frames collected"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-progress
+      >
+        <div
+          data-progress-bar
+          class="h-full w-0 rounded-full bg-primary transition-[width] duration-200"
+        ></div>
       </div>
       <p data-progress-text class="text-center text-xs text-mute"></p>
       <slot name="scan-extra" />
       <div class="flex justify-center">
-        <button type="button" data-action="cancel" class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Cancel</button>
+        <button
+          type="button"
+          data-action="cancel"
+          class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+        >
+          Cancel
+        </button>
       </div>
     </div>
   </div>
@@ -107,7 +177,13 @@ const steps = [
   <div data-panel="results" hidden tabindex="-1" class="p-5 outline-none sm:p-8">
     <slot name="results" />
     <div class="mt-8 flex flex-wrap gap-3 border-t border-hairline pt-6 no-print">
-      <button type="button" data-action="restart" class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Scan again</button>
+      <button
+        type="button"
+        data-action="restart"
+        class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+      >
+        Scan again
+      </button>
       <slot name="results-actions" />
     </div>
   </div>
@@ -119,15 +195,19 @@ const steps = [
       <p class="mt-1 text-body" data-error-text></p>
     </div>
     <div class="mt-5 flex flex-wrap gap-3">
-      <button type="button" data-action="retry" class="inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90">Try again</button>
-      {
-        allowUpload && (
-          <label class="inline-flex h-11 cursor-pointer items-center rounded-pill border border-hairline-strong px-6 font-medium text-ink hover:bg-soft focus-within:outline-2 focus-within:outline-accent">
-            {t('cam.upload')}
-            <input type="file" accept="image/*" data-upload class="sr-only" />
-          </label>
-        )
-      }
+      <button
+        type="button"
+        data-action="retry"
+        class="inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        Try again
+      </button>
+      {allowUpload && (
+        <label class="inline-flex h-11 cursor-pointer items-center rounded-pill border border-hairline-strong px-6 font-medium text-ink hover:bg-soft focus-within:outline-2 focus-within:outline-accent">
+          {t('cam.upload')}
+          <input type="file" accept="image/*" data-upload class="sr-only" />
+        </label>
+      )}
       <slot name="error-actions" />
     </div>
   </div>

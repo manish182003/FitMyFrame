@@ -10,7 +10,11 @@ export const DEFAULT_LOCALE: Locale = 'en';
 
 const dictionaries: Record<Locale, Record<UiKey, string>> = { en };
 
-export function t(key: UiKey, locale: Locale = DEFAULT_LOCALE, vars: Record<string, string | number> = {}): string {
+export function t(
+  key: UiKey,
+  locale: Locale = DEFAULT_LOCALE,
+  vars: Record<string, string | number> = {},
+): string {
   let s = dictionaries[locale][key] ?? en[key];
   for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;

@@ -66,7 +66,9 @@ export class ScanController {
     this.video = root.querySelector<HTMLVideoElement>('[data-video]')!;
     this.overlay = root.querySelector<HTMLCanvasElement>('[data-overlay]')!;
     this.target = opts.targetFrames ?? 24;
-    root.querySelectorAll('[data-action="start"],[data-action="retry"]').forEach((b) => b.addEventListener('click', () => void this.start()));
+    root
+      .querySelectorAll('[data-action="start"],[data-action="retry"]')
+      .forEach((b) => b.addEventListener('click', () => void this.start()));
     root.querySelector('[data-action="cancel"]')?.addEventListener('click', () => this.reset());
     root.querySelector('[data-action="restart"]')?.addEventListener('click', () => {
       this.reset();
@@ -97,12 +99,17 @@ export class ScanController {
   }
 
   showPanel(name: 'prepare' | 'scan' | 'results' | 'error'): void {
-    this.root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== name));
+    this.root
+      .querySelectorAll<HTMLElement>('[data-panel]')
+      .forEach((p) => (p.hidden = p.dataset.panel !== name));
     if (name !== 'error') this.setStep(name);
     if (name === 'results') {
       const r = this.q<HTMLElement>('[data-panel="results"]');
       r?.focus({ preventScroll: true });
-      r?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      r?.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
   }
 
@@ -133,7 +140,8 @@ export class ScanController {
     if (bar) bar.style.width = `${pct}%`;
     this.q<HTMLElement>('[data-progress]')?.setAttribute('aria-valuenow', String(pct));
     const txt = this.q<HTMLElement>('[data-progress-text]');
-    if (txt) txt.textContent = this.collecting ? `${Math.min(n, this.target)} of ${this.target} good frames` : '';
+    if (txt)
+      txt.textContent = this.collecting ? `${Math.min(n, this.target)} of ${this.target} good frames` : '';
   }
 
   fail(err: unknown): void {
@@ -267,11 +275,16 @@ export class ScanController {
     }
   }
 
-  private async finish(source: 'camera' | 'photo', photo?: { px: Point[]; width: number; height: number }): Promise<void> {
+  private async finish(
+    source: 'camera' | 'photo',
+    photo?: { px: Point[]; width: number; height: number },
+  ): Promise<void> {
     if (this.done) return;
     this.done = true;
     this.collecting = false;
-    const last = photo ?? (this.latest ? { px: this.latest.px, width: this.latest.width, height: this.latest.height } : null);
+    const last =
+      photo ??
+      (this.latest ? { px: this.latest.px, width: this.latest.width, height: this.latest.height } : null);
     const outcome: ScanOutcome = {
       source,
       pdSamples: this.pdSamples,
@@ -301,8 +314,12 @@ export class ScanController {
       const bitmap = await createImageBitmap(file);
       const result = await detectStill(lm, bitmap);
       const faces = result.faceLandmarks ?? [];
-      if (faces.length === 0) return this.failWith('We couldn’t find a face in that photo. Use a clear, front-facing photo with your whole face visible and no glasses.');
-      if (faces.length > 1) return this.failWith('That photo has more than one face. Please use a photo of just you.');
+      if (faces.length === 0)
+        return this.failWith(
+          'We couldn’t find a face in that photo. Use a clear, front-facing photo with your whole face visible and no glasses.',
+        );
+      if (faces.length > 1)
+        return this.failWith('That photo has more than one face. Please use a photo of just you.');
       const px = toPixels(faces[0]!, bitmap.width, bitmap.height);
       bitmap.close();
       this.faces = [measureFace(px)];

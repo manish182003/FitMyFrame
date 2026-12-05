@@ -3,7 +3,8 @@
  */
 export const PD_SOURCES = {
   ansur: {
-    title: 'Pupillary distance – IPD values from the 2012 Anthropometric Survey of US Army Personnel (Gordon et al. 2014, NATICK/TR-15/007)',
+    title:
+      'Pupillary distance – IPD values from the 2012 Anthropometric Survey of US Army Personnel (Gordon et al. 2014, NATICK/TR-15/007)',
     url: 'https://en.wikipedia.org/wiki/Pupillary_distance',
     publisher: 'Wikipedia (citing the ANSUR II survey report)',
   },
@@ -13,17 +14,20 @@ export const PD_SOURCES = {
     publisher: 'Cleveland Clinic',
   },
   bhalla: {
-    title: 'Bhalla AK, Kaur H, Kaur R. Detection of ocular hypertelorism among Indian children. Indian J Med Res. 2022;155(3-4):364–372. doi:10.4103/ijmr.IJMR_758_20',
+    title:
+      'Bhalla AK, Kaur H, Kaur R. Detection of ocular hypertelorism among Indian children. Indian J Med Res. 2022;155(3-4):364–372. doi:10.4103/ijmr.IJMR_758_20',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9707680/',
     publisher: 'Indian Journal of Medical Research (via PubMed Central)',
   },
   dodgson: {
-    title: 'Dodgson NA. Variation and extrema of human interpupillary distance. Proc SPIE 5291, Stereoscopic Displays and Virtual Reality Systems XI (2004):36–46. doi:10.1117/12.529999',
+    title:
+      'Dodgson NA. Variation and extrema of human interpupillary distance. Proc SPIE 5291, Stereoscopic Displays and Virtual Reality Systems XI (2004):36–46. doi:10.1117/12.529999',
     url: 'https://doi.org/10.1117/12.529999',
     publisher: 'SPIE',
   },
   rufer: {
-    title: 'Rüfer F, Schröder A, Erb C. White-to-white corneal diameter: normal values in healthy humans obtained with the Orbscan II topography system. Cornea. 2005;24(3):259–261',
+    title:
+      'Rüfer F, Schröder A, Erb C. White-to-white corneal diameter: normal values in healthy humans obtained with the Orbscan II topography system. Cornea. 2005;24(3):259–261',
     url: 'https://pubmed.ncbi.nlm.nih.gov/15778595/',
     publisher: 'Cornea (via PubMed)',
   },

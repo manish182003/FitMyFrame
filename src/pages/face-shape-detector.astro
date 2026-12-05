@@ -6,7 +6,14 @@ import { pageEntry } from '../lib/content';
 const entry = await pageEntry('face-shape-detector');
 ---
 
-<ToolLayout entry={entry} path="/face-shape-detector/" crumbs={[{ name: 'Face shape detector', path: '/face-shape-detector/' }]} toolName="Face Shape Detector" camera disclaimerRange="face shape is a styling guide, not a measurement standard – borderline faces often fit two shapes">
+<ToolLayout
+  entry={entry}
+  path="/face-shape-detector/"
+  crumbs={[{ name: 'Face shape detector', path: '/face-shape-detector/' }]}
+  toolName="Face Shape Detector"
+  camera
+  disclaimerRange="face shape is a styling guide, not a measurement standard – borderline faces often fit two shapes"
+>
   <FaceShapeTool />
   <ShapeGrid heading="The 7 face shapes" />
 </ToolLayout>

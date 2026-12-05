@@ -5,6 +5,15 @@ import { pageEntry } from '../lib/content';
 const entry = await pageEntry('pd-ruler');
 ---
 
-<ToolLayout entry={entry} path="/pd-ruler/" crumbs={[{ name: 'PD meter', path: '/pd-meter/' }, { name: 'PD ruler', path: '/pd-ruler/' }]} toolName="Printable Pupillary Distance Ruler" disclaimerRange="±1–2 mm with a ruler and a helper; self-measuring in a mirror is less accurate">
+<ToolLayout
+  entry={entry}
+  path="/pd-ruler/"
+  crumbs={[
+    { name: 'PD meter', path: '/pd-meter/' },
+    { name: 'PD ruler', path: '/pd-ruler/' },
+  ]}
+  toolName="Printable Pupillary Distance Ruler"
+  disclaimerRange="±1–2 mm with a ruler and a helper; self-measuring in a mirror is less accurate"
+>
   <PdRuler />
 </ToolLayout>

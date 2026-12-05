@@ -1,7 +1,10 @@
 export type CameraErrorCode = 'denied' | 'notfound' | 'inuse' | 'insecure' | 'unsupported' | 'error';
 
 export class CameraError extends Error {
-  constructor(public code: CameraErrorCode, message?: string) {
+  constructor(
+    public code: CameraErrorCode,
+    message?: string,
+  ) {
     super(message ?? code);
     this.name = 'CameraError';
   }
@@ -10,9 +13,12 @@ export class CameraError extends Error {
 export function mapCameraError(err: unknown): CameraError {
   if (err instanceof CameraError) return err;
   const name = (err as { name?: string })?.name ?? '';
-  if (name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError') return new CameraError('denied');
-  if (name === 'NotFoundError' || name === 'OverconstrainedError' || name === 'DevicesNotFoundError') return new CameraError('notfound');
-  if (name === 'NotReadableError' || name === 'AbortError' || name === 'TrackStartError') return new CameraError('inuse');
+  if (name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError')
+    return new CameraError('denied');
+  if (name === 'NotFoundError' || name === 'OverconstrainedError' || name === 'DevicesNotFoundError')
+    return new CameraError('notfound');
+  if (name === 'NotReadableError' || name === 'AbortError' || name === 'TrackStartError')
+    return new CameraError('inuse');
   return new CameraError('error', String((err as Error)?.message ?? err));
 }
 
@@ -39,7 +45,9 @@ export async function startCamera(video: HTMLVideoElement): Promise<MediaStream>
     throw mapCameraError(e);
   }
   if (!video.videoWidth) {
-    await new Promise<void>((resolve) => video.addEventListener('loadedmetadata', () => resolve(), { once: true }));
+    await new Promise<void>((resolve) =>
+      video.addEventListener('loadedmetadata', () => resolve(), { once: true }),
+    );
   }
   return stream;
 }

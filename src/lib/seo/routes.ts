@@ -34,6 +34,11 @@ export async function allRoutes(): Promise<RouteInfo[]> {
     if (m) out.push({ path: m.path, title: p.data.h1, description: p.data.description, kind: m.kind });
   }
   for (const s of shapes.sort((a, b) => a.data.order - b.data.order))
-    out.push({ path: `/face-shapes/${s.data.shape}/`, title: s.data.h1, description: s.data.description, kind: 'guide' });
+    out.push({
+      path: `/face-shapes/${s.data.shape}/`,
+      title: s.data.h1,
+      description: s.data.description,
+      kind: 'guide',
+    });
   return out;
 }

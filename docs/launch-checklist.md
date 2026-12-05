@@ -47,6 +47,7 @@ decisions are yours.
 ## 3. Search engines
 
 ### Google Search Console **(account)**
+
 - [ ] Add a **Domain** property for `fitmyframes.com` and verify it with the DNS TXT record in
       Cloudflare.
 - [ ] Submit `https://fitmyframes.com/sitemap-index.xml`.
@@ -56,12 +57,14 @@ decisions are yours.
       Vitals.
 
 ### Bing Webmaster Tools **(account)**
+
 - [ ] Sign in and use **Import from Google Search Console**. This also covers DuckDuckGo and
       Yahoo results, which use Bing's index.
 - [ ] Submit the sitemap and check the robots.txt tester.
 - [ ] Optional: enable IndexNow. This needs a key file in `public/` and a ping on deploy.
 
 ### AI answer engines
+
 - [ ] `robots.txt` already allows GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot,
       PerplexityBot and Google-Extended. Keep it that way unless you decide otherwise.
 - [ ] Check that `/llms.txt` lists the key pages. Update it when you add pages.
@@ -86,15 +89,16 @@ Apply **after** the site is live, with real content, the privacy policy and the 
 disclosure visible. Check each program's current terms on its own site before applying. Program
 details change, so verify the network for each store at signup.
 
-| Store | Network to check | Notes |
-| --- | --- | --- |
-| Zenni Optical | Impact (check) | Ask whether product feeds include frame measurements |
-| GlassesUSA | CJ (check) | |
-| SmartBuyGlasses | CJ (check) | International, useful for Phase 3 |
-| EyeBuyDirect | check on their site | |
-| Warby Parker | check on their site | May not run a public program |
+| Store           | Network to check    | Notes                                                |
+| --------------- | ------------------- | ---------------------------------------------------- |
+| Zenni Optical   | Impact (check)      | Ask whether product feeds include frame measurements |
+| GlassesUSA      | CJ (check)          |                                                      |
+| SmartBuyGlasses | CJ (check)          | International, useful for Phase 3                    |
+| EyeBuyDirect    | check on their site |                                                      |
+| Warby Parker    | check on their site | May not run a public program                         |
 
 For each approval:
+
 - [ ] Read the terms on links, images, price display, coupons and trademark bidding.
 - [ ] Fill in `src/config/affiliates.ts` (network, programUrl, affiliateId, trackingTemplate) and
       set `enabled: true` (see `docs/frames-feed.md` §3).

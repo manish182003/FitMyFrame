@@ -22,29 +22,32 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
 <a
   href="#main"
   class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-3 focus:py-2 focus:text-on-primary"
-  >{t('nav.skip')}</a
 >
+  {t('nav.skip')}
+</a>
 <header class="sticky top-0 z-40 border-b border-hairline bg-canvas/85 backdrop-blur-md no-print">
   <div class="container-page flex h-14 items-center gap-4">
-    <a href="/" class="flex shrink-0 items-center gap-2 font-semibold tracking-tight text-ink" aria-label={`${site.name} home`}>
+    <a
+      href="/"
+      class="flex shrink-0 items-center gap-2 font-semibold tracking-tight text-ink"
+      aria-label={`${site.name} home`}
+    >
       <img src={site.logo} alt="" width="28" height="28" class="size-7 dark:invert" />
       <span>{site.name}</span>
     </a>
     <nav aria-label="Main" class="ml-4 hidden lg:block">
       <ul class="flex items-center gap-1 text-sm">
-        {
-          nav.map((n) => (
-            <li>
-              <a
-                href={n.href}
-                aria-current={isCurrent(n.href) ? 'page' : undefined}
-                class="rounded-full px-3 py-2 text-body transition-colors hover:bg-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:font-medium"
-              >
-                {n.label}
-              </a>
-            </li>
-          ))
-        }
+        {nav.map((n) => (
+          <li>
+            <a
+              href={n.href}
+              aria-current={isCurrent(n.href) ? 'page' : undefined}
+              class="rounded-full px-3 py-2 text-body transition-colors hover:bg-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:font-medium"
+            >
+              {n.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
     <div class="ml-auto flex items-center gap-2">
@@ -54,19 +57,34 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
         class="inline-flex size-9 items-center justify-center rounded-full border border-hairline bg-elevated text-ink hover:bg-soft"
         aria-label={t('theme.toggle')}
       >
-        <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
-          ><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg
+        <svg
+          class="size-4 dark:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
         >
-        <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
-          ><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-          ></path></svg
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+        <svg
+          class="hidden size-4 dark:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
         >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
       </button>
       <a
         href="/"
         class="hidden h-9 items-center rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
-        >Start free scan</a
       >
+        Start free scan
+      </a>
       <button
         type="button"
         data-menu-button
@@ -74,28 +92,38 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
         aria-controls="mobile-menu"
         class="inline-flex h-9 items-center gap-2 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink lg:hidden"
       >
-        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
-          ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
         >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
         {t('nav.menu')}
       </button>
     </div>
   </div>
-  <nav id="mobile-menu" aria-label="Mobile" class="hidden border-t border-hairline bg-canvas lg:hidden" data-menu>
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile"
+    class="hidden border-t border-hairline bg-canvas lg:hidden"
+    data-menu
+  >
     <ul class="container-page grid gap-1 py-3 text-base">
-      {
-        [...nav, ...more].map((n) => (
-          <li>
-            <a
-              href={n.href}
-              aria-current={isCurrent(n.href) ? 'page' : undefined}
-              class="block rounded-sm px-3 py-3 text-body hover:bg-soft hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink"
-            >
-              {n.label}
-            </a>
-          </li>
-        ))
-      }
+      {[...nav, ...more].map((n) => (
+        <li>
+          <a
+            href={n.href}
+            aria-current={isCurrent(n.href) ? 'page' : undefined}
+            class="block rounded-sm px-3 py-3 text-body hover:bg-soft hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink"
+          >
+            {n.label}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 </header>

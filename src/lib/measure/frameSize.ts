@@ -48,8 +48,7 @@ const range = (target: number, half: number): Range => ({
 export function recommendFrameSize(input: FrameSizeInput): FrameSizeRecommendation {
   const { faceWidthMm, pdMm, innerCanthalMm } = input;
   const total = faceWidthMm - 3;
-  const bridge =
-    innerCanthalMm && innerCanthalMm > 0 ? clamp(Math.round(0.58 * innerCanthalMm), 14, 22) : 18;
+  const bridge = innerCanthalMm && innerCanthalMm > 0 ? clamp(Math.round(0.58 * innerCanthalMm), 14, 22) : 18;
   let lens = (total - ENDPIECES_MM - bridge) / 2;
   let framePdMin: number | undefined;
   if (pdMm && pdMm > 0) {
@@ -130,9 +129,13 @@ export function checkFrameFit(frame: FrameDims, rec: FrameSizeRecommendation, to
   const okBridge = within(frame.bridge, rec.bridge);
   const okTemple = within(frame.temple, rec.temple);
   const reasons: string[] = [];
-  if (okTotal) reasons.push(`${Math.round(total)} mm wide – matches your ${rec.total.min}–${rec.total.max} mm face width`);
+  if (okTotal)
+    reasons.push(
+      `${Math.round(total)} mm wide – matches your ${rec.total.min}–${rec.total.max} mm face width`,
+    );
   if (okLens && okBridge) reasons.push(`${frame.lens_width}-${frame.bridge} lens/bridge is in your range`);
-  if (rec.framePdMin && frame.lens_width + frame.bridge >= rec.framePdMin) reasons.push('lens centres suit your PD');
+  if (rec.framePdMin && frame.lens_width + frame.bridge >= rec.framePdMin)
+    reasons.push('lens centres suit your PD');
   const dev =
     Math.abs(total - rec.total.target) / 8 +
     Math.abs(frame.lens_width - rec.lens.target) / 4 +

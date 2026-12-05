@@ -5,14 +5,14 @@ entries for real products once affiliate programs approve the site.
 
 ## 1. Where the data lives
 
-| File | Purpose |
-| --- | --- |
-| `src/content/frames/frames.json` | The catalog. One object per frame. Validated at build time. |
-| `src/content.config.ts` → `frames` | Zod schema – the build fails if an entry is invalid. |
-| `src/config/affiliates.ts` | Store registry: name, network, tracking template, affiliate ID, `enabled`. |
-| `src/lib/affiliate/links.ts` | `buildOutboundLink()` – the **only** place an outbound shop URL is built. |
-| `src/pages/go/[store]/[id].astro` | `/go/<store>/<frame-id>/` redirect page (noindex, disallowed in robots.txt). |
-| `astro.config.mjs` → `image.domains` | Allow-list for remote product images. |
+| File                                 | Purpose                                                                      |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| `src/content/frames/frames.json`     | The catalog. One object per frame. Validated at build time.                  |
+| `src/content.config.ts` → `frames`   | Zod schema – the build fails if an entry is invalid.                         |
+| `src/config/affiliates.ts`           | Store registry: name, network, tracking template, affiliate ID, `enabled`.   |
+| `src/lib/affiliate/links.ts`         | `buildOutboundLink()` – the **only** place an outbound shop URL is built.    |
+| `src/pages/go/[store]/[id].astro`    | `/go/<store>/<frame-id>/` redirect page (noindex, disallowed in robots.txt). |
+| `astro.config.mjs` → `image.domains` | Allow-list for remote product images.                                        |
 
 ## 2. Frame entry format
 

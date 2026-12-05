@@ -10,34 +10,75 @@ interface Props {
 const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
 ---
 
-<section data-fit-profile class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6" aria-labelledby="fp-title">
+<section
+  data-fit-profile
+  class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6"
+  aria-labelledby="fp-title"
+>
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <h2 id="fp-title" class="text-heading-md">{heading}</h2>
+    <h2 id="fp-title" class="text-heading-md">
+      {heading}
+    </h2>
     <p class="text-xs text-mute">Saved only in this browser</p>
   </div>
   <div data-fp-body class="mt-4">
     <p class="text-sm text-body" data-fp-empty>
-      No Fit Profile yet. <a href="/" class="text-link underline underline-offset-4">Run the free fit scan</a> or measure your
-      <a href="/pd-meter/" class="text-link underline underline-offset-4">PD</a> and <a href="/face-shape-detector/" class="text-link underline underline-offset-4">face shape</a>.
+      No Fit Profile yet.{' '}
+      <a href="/" class="text-link underline underline-offset-4">
+        Run the free fit scan
+      </a>{' '}
+      or measure your
+      <a href="/pd-meter/" class="text-link underline underline-offset-4">
+        PD
+      </a>{' '}
+      and{' '}
+      <a href="/face-shape-detector/" class="text-link underline underline-offset-4">
+        face shape
+      </a>
+      .
     </p>
   </div>
   <div data-fp-actions hidden class="mt-5 flex flex-wrap gap-2 no-print">
-    <button type="button" data-fp-copy class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90">Copy</button>
-    <button type="button" data-fp-print class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Print</button>
-    <button type="button" data-fp-clear class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft">Delete from this device</button>
-    {
-      showCta && (
-        <a href="/frames/" class="ml-auto inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90">
-          See frames in your size →
-        </a>
-      )
-    }
+    <button
+      type="button"
+      data-fp-copy
+      class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+    >
+      Copy
+    </button>
+    <button
+      type="button"
+      data-fp-print
+      class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+    >
+      Print
+    </button>
+    <button
+      type="button"
+      data-fp-clear
+      class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+    >
+      Delete from this device
+    </button>
+    {showCta && (
+      <a
+        href="/frames/"
+        class="ml-auto inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
+      >
+        See frames in your size →
+      </a>
+    )}
   </div>
   <p data-fp-status role="status" aria-live="polite" class="mt-2 text-sm text-mute"></p>
 </section>
 
 <script>
-  import { FIT_PROFILE_EVENT, clearFitProfile, fitProfileToText, loadFitProfile } from '../../lib/storage/fitProfile';
+  import {
+    FIT_PROFILE_EVENT,
+    clearFitProfile,
+    fitProfileToText,
+    loadFitProfile,
+  } from '../../lib/storage/fitProfile';
   import { fitProfileHtml } from '../../scripts/render';
   import { track } from '../../lib/analytics';
 

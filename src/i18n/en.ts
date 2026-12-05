@@ -15,7 +15,8 @@ export const en = {
   'cam.upload': 'Use a photo instead',
   'cam.loading': 'Loading the face model (about 4 MB, once)…',
   'cam.starting': 'Starting your camera…',
-  'cam.denied': 'Camera access was blocked. Allow camera access in your browser’s address bar, then try again – or use a photo instead.',
+  'cam.denied':
+    'Camera access was blocked. Allow camera access in your browser’s address bar, then try again – or use a photo instead.',
   'cam.notfound': 'No camera was found on this device. You can use a photo instead.',
   'cam.inuse': 'Your camera is being used by another app. Close it and try again.',
   'cam.insecure': 'Camera access needs a secure (https) connection.',

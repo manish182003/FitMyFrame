@@ -11,7 +11,11 @@ export const getStaticPaths = (async () => {
     { path: '/500/', title: 'Something went wrong', description: '' },
   ];
   return [...routes, ...extra].map((r) => ({
-    params: { slug: ogImageFor(r.path).replace(/^\/og\//, '').replace(/\.png$/, '') },
+    params: {
+      slug: ogImageFor(r.path)
+        .replace(/^\/og\//, '')
+        .replace(/\.png$/, ''),
+    },
     props: { title: r.title, subtitle: 'description' in r ? r.description : '' },
   }));
 }) satisfies GetStaticPaths;

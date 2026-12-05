@@ -48,7 +48,12 @@ export function breadcrumbList(items: Crumb[]): JsonLd {
   };
 }
 
-export function webApplication(opts: { name: string; path: string; description: string; category?: string }): JsonLd {
+export function webApplication(opts: {
+  name: string;
+  path: string;
+  description: string;
+  category?: string;
+}): JsonLd {
   return {
     '@type': 'WebApplication',
     name: opts.name,
@@ -84,7 +89,13 @@ export interface HowToStep {
   text: string;
 }
 
-export function howTo(opts: { name: string; description: string; steps: HowToStep[]; tools?: string[]; totalTime?: string }): JsonLd {
+export function howTo(opts: {
+  name: string;
+  description: string;
+  steps: HowToStep[];
+  tools?: string[];
+  totalTime?: string;
+}): JsonLd {
   return {
     '@type': 'HowTo',
     name: opts.name,

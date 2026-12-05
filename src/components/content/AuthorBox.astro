@@ -5,32 +5,44 @@ interface Props {
   published?: Date;
 }
 const { updated, published } = Astro.props;
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-mute">
-  <span>By <a href={site.author.url} class="text-body underline underline-offset-4 hover:text-ink">{site.author.name}</a></span>
-  {
-    site.reviewer.name ? (
-      <span>
-        Medically reviewed by{' '}
-        {site.reviewer.url ? (
-          <a href={site.reviewer.url} class="text-body underline underline-offset-4">
-            {site.reviewer.name}
-            {site.reviewer.credentials && `, ${site.reviewer.credentials}`}
-          </a>
-        ) : (
-          <span class="text-body">
-            {site.reviewer.name}
-            {site.reviewer.credentials && `, ${site.reviewer.credentials}`}
-          </span>
-        )}
-      </span>
-    ) : (
-      <span title="We are recruiting a licensed eye-care professional to review this page.">Medical review: pending</span>
-    )
-  }
-  <span>Updated <time datetime={iso(updated)}>{fmt(updated)}</time></span>
-  {published && <span class="sr-only">Published <time datetime={iso(published)}>{fmt(published)}</time></span>}
+  <span>
+    By{' '}
+    <a href={site.author.url} class="text-body underline underline-offset-4 hover:text-ink">
+      {site.author.name}
+    </a>
+  </span>
+  {site.reviewer.name ? (
+    <span>
+      Medically reviewed by{' '}
+      {site.reviewer.url ? (
+        <a href={site.reviewer.url} class="text-body underline underline-offset-4">
+          {site.reviewer.name}
+          {site.reviewer.credentials && `, ${site.reviewer.credentials}`}
+        </a>
+      ) : (
+        <span class="text-body">
+          {site.reviewer.name}
+          {site.reviewer.credentials && `, ${site.reviewer.credentials}`}
+        </span>
+      )}
+    </span>
+  ) : (
+    <span title="We are recruiting a licensed eye-care professional to review this page.">
+      Medical review: pending
+    </span>
+  )}
+  <span>
+    Updated <time datetime={iso(updated)}>{fmt(updated)}</time>
+  </span>
+  {published && (
+    <span class="sr-only">
+      Published <time datetime={iso(published)}>{fmt(published)}</time>
+    </span>
+  )}
 </div>

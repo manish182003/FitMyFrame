@@ -19,9 +19,9 @@ warbyparker.com/pd/instructions. Each does one job. We do not copy their design,
    Store tools only show their own catalog, and face-shape tools don't sell or size anything.
 3. **We show our working.** The face-shape result lists the measured ratios (length/width,
    forehead/jaw, jaw angle, chin) on a face outline. You get the top shape and the runner-up with
-   scores, so you can see *why*, plus a printed method for checking it by hand.
+   scores, so you can see _why_, plus a printed method for checking it by hand.
 4. **Honest accuracy.** Every measurement has a ± range that comes from the frame-to-frame spread
-   *and* the known natural variation in iris size. We give a confidence level and say plainly when to
+   _and_ the known natural variation in iris size. We give a confidence level and say plainly when to
    see an optician (progressives, prism, strong Rx). Competitors show one bare number.
 5. **Better PD math.** We take the median of 20+ frames with outlier removal, reject frames with
    head yaw/roll/pitch, and correct for **convergence** (your eyes turn inward to look at a camera
@@ -51,28 +51,29 @@ warbyparker.com/pd/instructions. Each does one job. We do not copy their design,
 
 ## 2. Architecture decisions
 
-| Decision | Choice | Why |
-|---|---|---|
-| Framework | Astro 7, `output: 'static'` | Static HTML is the fastest and cheapest option; islands only where needed. |
-| Islands | Vanilla TS in Astro `<script>` modules (no Preact) | Tools are DOM-driven state machines; a framework would add ~10 KB for no gain. |
-| Styling | Tailwind v4 via `@tailwindcss/vite`, tokens in `@theme` (`src/styles/global.css`) | Matches the brief and DESIGN.md. |
-| Fonts | Geist + Geist Mono from `@fontsource/*`, self-hosted through the Astro Fonts API (`fontProviders.local()`) with preload | No third-party font CDN; works offline at build. |
-| Face model | `@mediapipe/tasks-vision` FaceLandmarker, float16 model in `public/models`, WASM copied to `public/wasm` by `scripts/copy-mediapipe.mjs` (runs on `postinstall`/`prebuild`) | Served from our own domain, as the brief requires. Lazy `import()` only after the user presses Start. |
-| Trailing slash | `trailingSlash: 'always'` + `build.format: 'directory'` | Cloudflare Pages serves `/page/` for `page/index.html` and redirects `/page` to it, so canonicals use the trailing slash. Set once in `astro.config.mjs` and `src/lib/seo/meta.ts`. |
-| HTML whitespace | `compressHTML: true` | Astro 7 defaults to `'jsx'` whitespace handling, which strips spaces between inline elements in prose. |
-| Content | Content collections: `faceShapes` (Markdown), `pages` (Markdown copy for every tool/static page), `frames` (JSON via `file()` loader) | Editable without touching code; zod validates titles <60 chars and descriptions <155 chars. |
-| i18n | `src/i18n/` string tables + `localizePath()`; Astro `i18n` config with `en` only | Phase 3 adds `es, pt, de, fr, ja` without refactoring. Content entries carry `lang`. |
-| Outbound links | Every shop link goes through `buildOutboundLink()` and the `/go/[store]/[id]/` redirect pages (noindex, disallowed in robots) | Affiliate IDs can change in one place (`src/config/affiliates.ts`). |
-| Try-on (Phase 2) | `CameraView` exposes an overlay canvas and the landmark stream (`ScanSession.onFrame`) | A `TryOn` tool can draw frame SVGs scaled with `mmPerPx` without changing the scan code. |
-| Analytics | GA4 only when `PUBLIC_GA_ID` is set; Consent Mode v2 defaults; gtag loads after `load`+idle | Keeps tool pages light. No images or measurements beyond coarse buckets are ever sent. |
+| Decision         | Choice                                                                                                                                                                      | Why                                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework        | Astro 7, `output: 'static'`                                                                                                                                                 | Static HTML is the fastest and cheapest option; islands only where needed.                                                                                                          |
+| Islands          | Vanilla TS in Astro `<script>` modules (no Preact)                                                                                                                          | Tools are DOM-driven state machines; a framework would add ~10 KB for no gain.                                                                                                      |
+| Styling          | Tailwind v4 via `@tailwindcss/vite`, tokens in `@theme` (`src/styles/global.css`)                                                                                           | Matches the brief and DESIGN.md.                                                                                                                                                    |
+| Fonts            | Geist + Geist Mono from `@fontsource/*`, self-hosted through the Astro Fonts API (`fontProviders.local()`) with preload                                                     | No third-party font CDN; works offline at build.                                                                                                                                    |
+| Face model       | `@mediapipe/tasks-vision` FaceLandmarker, float16 model in `public/models`, WASM copied to `public/wasm` by `scripts/copy-mediapipe.mjs` (runs on `postinstall`/`prebuild`) | Served from our own domain, as the brief requires. Lazy `import()` only after the user presses Start.                                                                               |
+| Trailing slash   | `trailingSlash: 'always'` + `build.format: 'directory'`                                                                                                                     | Cloudflare Pages serves `/page/` for `page/index.html` and redirects `/page` to it, so canonicals use the trailing slash. Set once in `astro.config.mjs` and `src/lib/seo/meta.ts`. |
+| HTML whitespace  | `compressHTML: true`                                                                                                                                                        | Astro 7 defaults to `'jsx'` whitespace handling, which strips spaces between inline elements in prose.                                                                              |
+| Content          | Content collections: `faceShapes` (Markdown), `pages` (Markdown copy for every tool/static page), `frames` (JSON via `file()` loader)                                       | Editable without touching code; zod validates titles <60 chars and descriptions <155 chars.                                                                                         |
+| i18n             | `src/i18n/` string tables + `localizePath()`; Astro `i18n` config with `en` only                                                                                            | Phase 3 adds `es, pt, de, fr, ja` without refactoring. Content entries carry `lang`.                                                                                                |
+| Outbound links   | Every shop link goes through `buildOutboundLink()` and the `/go/[store]/[id]/` redirect pages (noindex, disallowed in robots)                                               | Affiliate IDs can change in one place (`src/config/affiliates.ts`).                                                                                                                 |
+| Try-on (Phase 2) | `CameraView` exposes an overlay canvas and the landmark stream (`ScanSession.onFrame`)                                                                                      | A `TryOn` tool can draw frame SVGs scaled with `mmPerPx` without changing the scan code.                                                                                            |
+| Analytics        | GA4 only when `PUBLIC_GA_ID` is set; Consent Mode v2 defaults; gtag loads after `load`+idle                                                                                 | Keeps tool pages light. No images or measurements beyond coarse buckets are ever sent.                                                                                              |
 
 ### Design-token deviations from DESIGN.md (accessibility)
+
 - DESIGN.md `mute` (#8f8f8f) on canvas #fafafa is about 3.2:1, which fails WCAG AA for text. We use **#6b6b6b** (about 5.3:1) for
   text-mute. #8f8f8f stays only for decorative strokes.
 - DESIGN.md `link` (#0070f3) on #fafafa is about 4.36:1, which fails AA for body-size text. Text links use `link-deep` **#0761d1**
   (about 5.5:1). #0070f3 is used for focus rings and non-text accents.
 - DESIGN.md line 60 has stray text inside `label-sm.fontWeight`. We read it as `500`.
-- The Vercel/Geist *language* is adapted, not copied. We use none of Vercel's brand, logo, illustrations or copy.
+- The Vercel/Geist _language_ is adapted, not copied. We use none of Vercel's brand, logo, illustrations or copy.
   The hero gradient is our own composition.
 
 ---
@@ -82,30 +83,32 @@ warbyparker.com/pd/instructions. Each does one job. We do not copy their design,
 All modules are pure functions with unit tests in `tests/unit`.
 
 ### 3.1 Landmarks used (MediaPipe Face Landmarker, 478 points)
-| Feature | Indices |
-|---|---|
-| Iris centres | 468 (subject's right), 473 (subject's left) |
-| Iris edge points | 469/471 + 470/472 (right), 474/476 + 475/477 (left) |
-| Nose bridge (for dual PD) | 168 |
-| Face top (forehead, mesh top) / chin | 10 / 152 |
-| Forehead width | 54 ↔ 284 |
-| Cheekbone (face) width | 234 ↔ 454 |
-| Jaw width (near gonion) | 172 ↔ 397 |
-| Chin width | 176 ↔ 400 |
-| Jaw angle | at 172: rays to 132 (ramus) and 149 (mandible), mirrored with 397→361/378 |
-| Inner eye corners | 133 ↔ 362 |
 
-The mesh top (10) sits below the real hairline, so "face length" is a *mesh* length. Shape prototypes
+| Feature                              | Indices                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| Iris centres                         | 468 (subject's right), 473 (subject's left)                               |
+| Iris edge points                     | 469/471 + 470/472 (right), 474/476 + 475/477 (left)                       |
+| Nose bridge (for dual PD)            | 168                                                                       |
+| Face top (forehead, mesh top) / chin | 10 / 152                                                                  |
+| Forehead width                       | 54 ↔ 284                                                                  |
+| Cheekbone (face) width               | 234 ↔ 454                                                                 |
+| Jaw width (near gonion)              | 172 ↔ 397                                                                 |
+| Chin width                           | 176 ↔ 400                                                                 |
+| Jaw angle                            | at 172: rays to 132 (ramus) and 149 (mandible), mirrored with 397→361/378 |
+| Inner eye corners                    | 133 ↔ 362                                                                 |
+
+The mesh top (10) sits below the real hairline, so "face length" is a _mesh_ length. Shape prototypes
 are defined in mesh units, so this is consistent. Don't compare these numbers with hand measurements
 that start at the hairline.
 
 ### 3.2 PD (`pd.ts`, `convergence.ts`, `cardCalibration.ts`)
+
 1. **Scale.** `mmPerPx = irisMm / irisDiameterPx`, where `irisMm = 11.7` by default. The mean horizontal visible
-   iris diameter (white-to-white) is 11.77 mm in men and 11.64 mm in women (Rüfer et al., *Cornea* 2005;
+   iris diameter (white-to-white) is 11.77 mm in men and 11.64 mm in women (Rüfer et al., _Cornea_ 2005;
    pooled ≈ 11.71 ± 0.42 mm). `irisDiameterPx` is the mean of both eyes and both axes.
    **Card mode:** the user marks the card's edges on a still frame, so `mmPerPx_card = 85.60 / cardWidthPx`
    (ISO/IEC 7810 ID-1). The card sits about 12 mm in front of the eye plane, so
-   `mmPerPx_eye = mmPerPx_card × (D + 12) / D`. Card mode then sets a *personal* `irisMm` that all later
+   `mmPerPx_eye = mmPerPx_card × (D + 12) / D`. Card mode then sets a _personal_ `irisMm` that all later
    frames use.
 2. **Frame filter.** Reject a frame if |yaw| > 8°, |pitch| > 12° or |roll| > 10° (from the facial transformation
    matrix, or from landmarks as a fallback). Also reject it if the left/right iris diameters differ by more than 12% (blink or
@@ -131,29 +134,32 @@ that start at the hairline.
    and shows an extra "children should be measured by an eye-care professional" note.
 
 ### 3.3 Face shape (`faceShape.ts`)
+
 Measurements (scale-free, roll-corrected): `LR = length / cheekWidth`, `F = foreheadWidth / cheekWidth`,
 `J = jawWidth / cheekWidth`, `C = chinWidth / jawWidth`, `A = jawAngle (deg)`.
 
 Each shape is a prototype vector. Score = `exp(−½ Σ wᵢ((mᵢ − pᵢ)/sᵢ)²)`, and the scores are normalised to 100%.
 
-| Shape | LR | F | J | C | A | Rule in words |
-|---|---|---|---|---|---|---|
-| Oval | 1.30 | 0.80 | 0.74 | 0.46 | 132 | Longer than wide, jaw a little narrower than forehead, soft jaw |
-| Round | 1.12 | 0.80 | 0.80 | 0.50 | 141 | Length ≈ width, soft wide jaw |
-| Square | 1.12 | 0.86 | 0.87 | 0.56 | 120 | Length ≈ width, forehead ≈ jaw, angular jaw |
-| Oblong | 1.46 | 0.84 | 0.82 | 0.50 | 126 | Clearly long, sides near-parallel |
-| Heart | 1.24 | 0.90 | 0.68 | 0.38 | 135 | Wide forehead, narrow jaw, pointed chin |
-| Diamond | 1.30 | 0.72 | 0.68 | 0.40 | 132 | Cheekbones widest, forehead and jaw both narrow |
-| Triangle | 1.22 | 0.72 | 0.88 | 0.52 | 124 | Jaw wider than forehead |
+| Shape    | LR   | F    | J    | C    | A   | Rule in words                                                   |
+| -------- | ---- | ---- | ---- | ---- | --- | --------------------------------------------------------------- |
+| Oval     | 1.30 | 0.80 | 0.74 | 0.46 | 132 | Longer than wide, jaw a little narrower than forehead, soft jaw |
+| Round    | 1.12 | 0.80 | 0.80 | 0.50 | 141 | Length ≈ width, soft wide jaw                                   |
+| Square   | 1.12 | 0.86 | 0.87 | 0.56 | 120 | Length ≈ width, forehead ≈ jaw, angular jaw                     |
+| Oblong   | 1.46 | 0.84 | 0.82 | 0.50 | 126 | Clearly long, sides near-parallel                               |
+| Heart    | 1.24 | 0.90 | 0.68 | 0.38 | 135 | Wide forehead, narrow jaw, pointed chin                         |
+| Diamond  | 1.30 | 0.72 | 0.68 | 0.40 | 132 | Cheekbones widest, forehead and jaw both narrow                 |
+| Triangle | 1.22 | 0.72 | 0.88 | 0.52 | 124 | Jaw wider than forehead                                         |
 
 Spread `s` = LR 0.08, F 0.05, J 0.05, C 0.07, A 8°. Weights `w` = LR 1.2, F 1, J 1, C 0.6, A 0.8.
 **These prototype values are first-pass heuristics** built from the shape definitions. They have
-*not* been calibrated on a labelled face dataset. Next step: collect opt-in, anonymous ratio vectors
+_not_ been calibrated on a labelled face dataset. Next step: collect opt-in, anonymous ratio vectors
 (never images) with a self-reported shape, then refit. Tests use synthetic landmark sets built from
 each prototype, which checks the geometry pipeline and classifier logic, not real-world accuracy.
 
 ### 3.4 Frame size (`frameSize.ts`)
+
 Frame measurements follow the ISO 8624 boxing system: lens width (A), bridge (DBL), temple length.
+
 - **Face width** = cheekbone width (234↔454) × mmPerPx.
 - **Target total frame width** = faceWidth − 3 mm, with a range of ±4 mm. Frames should be about as wide as the face at the
   temples, and the mesh edge points sit slightly outside the temples.
@@ -169,12 +175,13 @@ Frame measurements follow the ISO 8624 boxing system: lens width (A), bridge (DB
 ---
 
 ## 4. Content & compliance decisions
+
 - No invented reviews, testimonials, counts, awards or experts. The medical reviewer is a visible placeholder
   (`src/config/site.ts → reviewer`) that the owner fills in. While it's empty, the UI shows
   "Medical review: pending".
 - Frames catalog entries are marked `sample: true` and shown with a "Sample listing" badge until real
   affiliate feeds replace them (see `docs/frames-feed.md`).
-- Children's PD table: Bhalla et al. 2022 (Indian J Med Res) – one population, IPD *derived* from
+- Children's PD table: Bhalla et al. 2022 (Indian J Med Res) – one population, IPD _derived_ from
   canthal distances. The page says so.
 - Adult PD: Cleveland Clinic (≈63 mm, 50–70 mm), and the 2012 US Army anthropometric survey (ANSUR II,
   via Wikipedia) for sex-specific means.

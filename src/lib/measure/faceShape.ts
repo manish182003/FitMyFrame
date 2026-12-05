@@ -90,8 +90,20 @@ export const PROTOTYPES: Record<FaceShape, FaceRatios> = {
   triangle: { lengthRatio: 1.22, foreheadRatio: 0.72, jawRatio: 0.88, chinRatio: 0.52, jawAngle: 124 },
 };
 
-export const SPREAD: FaceRatios = { lengthRatio: 0.08, foreheadRatio: 0.05, jawRatio: 0.05, chinRatio: 0.07, jawAngle: 8 };
-export const WEIGHTS: FaceRatios = { lengthRatio: 1.2, foreheadRatio: 1, jawRatio: 1, chinRatio: 0.6, jawAngle: 0.8 };
+export const SPREAD: FaceRatios = {
+  lengthRatio: 0.08,
+  foreheadRatio: 0.05,
+  jawRatio: 0.05,
+  chinRatio: 0.07,
+  jawAngle: 8,
+};
+export const WEIGHTS: FaceRatios = {
+  lengthRatio: 1.2,
+  foreheadRatio: 1,
+  jawRatio: 1,
+  chinRatio: 0.6,
+  jawAngle: 0.8,
+};
 
 export interface ShapeScore {
   shape: FaceShape;
@@ -137,7 +149,8 @@ export function explainRatios(m: FaceRatios): string[] {
   if (fj >= 0.12) out.push('Your forehead is noticeably wider than your jaw.');
   else if (fj <= -0.08) out.push('Your jaw is wider than your forehead.');
   else out.push('Your forehead and jaw are close in width.');
-  if (m.foreheadRatio <= 0.75 && m.jawRatio <= 0.72) out.push('Your cheekbones are the widest part of your face.');
+  if (m.foreheadRatio <= 0.75 && m.jawRatio <= 0.72)
+    out.push('Your cheekbones are the widest part of your face.');
   if (m.jawAngle <= 124) out.push('Your jawline is fairly angular.');
   else if (m.jawAngle >= 138) out.push('Your jawline is soft and rounded.');
   if (m.chinRatio <= 0.41) out.push('Your chin is narrow or pointed.');

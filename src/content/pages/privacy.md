@@ -52,6 +52,7 @@ Your results – face shape and its percentages, face ratios, PD, face width and
 | fmf.consent | “granted” or “denied” | Remembers your cookie choice |
 | fmf.theme | “light” or “dark” | Remembers your color theme |
 | fmf.screenPxPerMm | Pixels per millimeter for your screen | So you do not need to recalibrate the on-screen ruler |
+| fmf.pdHistory (session storage) | Your last three PD results | Lets you compare repeat scans; cleared when you close the tab |
 
 Local storage stays on your device and is not sent to us with your requests. Delete your Fit Profile with the “Delete from this device” button, or clear all of it by clearing this site’s data in your browser.
 

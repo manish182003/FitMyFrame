@@ -165,4 +165,3 @@ export function pdBucket(pd: number): string {
   const lo = Math.floor(pd / 3) * 3;
   return `${lo}-${lo + 2}`;
 }
-

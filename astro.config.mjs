@@ -64,9 +64,21 @@ export default defineConfig({
       fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
-          { src: ['./node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2'], weight: 400, style: 'normal' },
-          { src: ['./node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2'], weight: 500, style: 'normal' },
-          { src: ['./node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2'], weight: 600, style: 'normal' },
+          {
+            src: ['./node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2'],
+            weight: 400,
+            style: 'normal',
+          },
+          {
+            src: ['./node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2'],
+            weight: 500,
+            style: 'normal',
+          },
+          {
+            src: ['./node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2'],
+            weight: 600,
+            style: 'normal',
+          },
         ],
       },
     },
@@ -77,8 +89,16 @@ export default defineConfig({
       fallbacks: ['ui-monospace', 'monospace'],
       options: {
         variants: [
-          { src: ['./node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2'], weight: 400, style: 'normal' },
-          { src: ['./node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2'], weight: 500, style: 'normal' },
+          {
+            src: ['./node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2'],
+            weight: 400,
+            style: 'normal',
+          },
+          {
+            src: ['./node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2'],
+            weight: 500,
+            style: 'normal',
+          },
         ],
       },
     },
@@ -86,7 +106,10 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [sitemap({
-    filter: (page) => !/\/(go|500|404)\//.test(page) && !page.includes('/og/'),
-  }), mdx()],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(go|500|404)\//.test(page) && !page.includes('/og/'),
+    }),
+    mdx(),
+  ],
 });

@@ -7,7 +7,17 @@ import { graph, type JsonLd } from '../../lib/seo/schema';
 interface Props extends PageMeta {
   jsonLd?: (JsonLd | null)[];
 }
-const { title, description, path, ogImage, ogType = 'website', noindex = false, publishedTime, modifiedTime, jsonLd = [] } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  jsonLd = [],
+} = Astro.props;
 const canonical = absoluteUrl(path);
 const image = absoluteUrl(ogImage ?? ogImageFor(path));
 ---

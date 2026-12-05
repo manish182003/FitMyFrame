@@ -1,6 +1,18 @@
 /** Turns collected scan samples into results (pure-ish glue around src/lib/measure). */
-import { aggregateFace, classifyFace, type FaceMeasurements, type ShapeScore } from '../lib/measure/faceShape';
-import { DEFAULT_IRIS_MM, aggregatePd, frameToMm, type PdMode, type PdResult, type ScaleSource } from '../lib/measure/pd';
+import {
+  aggregateFace,
+  classifyFace,
+  type FaceMeasurements,
+  type ShapeScore,
+} from '../lib/measure/faceShape';
+import {
+  DEFAULT_IRIS_MM,
+  aggregatePd,
+  frameToMm,
+  type PdMode,
+  type PdResult,
+  type ScaleSource,
+} from '../lib/measure/pd';
 import { recommendFrameSize, type FrameSizeRecommendation } from '../lib/measure/frameSize';
 import { median } from '../lib/measure/geometry';
 import type { ScanOutcome } from './scanController';
@@ -14,7 +26,10 @@ export interface FitResult {
   rec: FrameSizeRecommendation | null;
 }
 
-export function computeFit(o: ScanOutcome, scale: { source: ScaleSource; irisMm?: number; mode?: PdMode } = { source: 'iris' }): FitResult {
+export function computeFit(
+  o: ScanOutcome,
+  scale: { source: ScaleSource; irisMm?: number; mode?: PdMode } = { source: 'iris' },
+): FitResult {
   const irisMm = scale.irisMm ?? DEFAULT_IRIS_MM;
   const face = aggregateFace(o.faces);
   const scores = face ? classifyFace(face) : [];
@@ -29,6 +44,8 @@ export function computeFit(o: ScanOutcome, scale: { source: ScaleSource; irisMm?
           { source: scale.source, mode: scale.mode ?? 'adult' },
         )
       : null;
-  const rec = faceWidthMm ? recommendFrameSize({ faceWidthMm, pdMm: pd?.pd, innerCanthalMm: innerCanthalMm ?? undefined }) : null;
+  const rec = faceWidthMm
+    ? recommendFrameSize({ faceWidthMm, pdMm: pd?.pd, innerCanthalMm: innerCanthalMm ?? undefined })
+    : null;
   return { face, scores, pd, faceWidthMm, innerCanthalMm, rec };
 }

@@ -34,33 +34,33 @@ and `src/content/face-shapes/*.mdx` (face shape guides).
 
 ## 3. Page anatomy (front-matter)
 
-| Field | Rule |
-| --- | --- |
-| `title` | ≤ 60 characters (schema-enforced). Main keyword first. |
-| `description` | ≤ 155 characters (schema-enforced). Benefit + privacy/free hook. |
-| `h1` | One per page, rendered by the layout. Do not add `#` headings in the body. |
-| `answer` | 1–3 sentences that fully answer the query (shown first; used by AI answer engines). |
-| `faq` | 3–7 real questions (People Also Ask style). Answers 30–80 words, self-contained. Emits FAQPage JSON-LD. |
-| `sources` | Every source cited in body, answer or FAQ. Title, URL, publisher, optional note. |
-| `howto` | Only for genuine step-by-step tasks (PD meter, PD ruler). Emits HowTo JSON-LD. |
-| `published` / `updated` | ISO dates. Change `updated` on any factual edit. |
+| Field                   | Rule                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| `title`                 | ≤ 60 characters (schema-enforced). Main keyword first.                                                  |
+| `description`           | ≤ 155 characters (schema-enforced). Benefit + privacy/free hook.                                        |
+| `h1`                    | One per page, rendered by the layout. Do not add `#` headings in the body.                              |
+| `answer`                | 1–3 sentences that fully answer the query (shown first; used by AI answer engines).                     |
+| `faq`                   | 3–7 real questions (People Also Ask style). Answers 30–80 words, self-contained. Emits FAQPage JSON-LD. |
+| `sources`               | Every source cited in body, answer or FAQ. Title, URL, publisher, optional note.                        |
+| `howto`                 | Only for genuine step-by-step tasks (PD meter, PD ruler). Emits HowTo JSON-LD.                          |
+| `published` / `updated` | ISO dates. Change `updated` on any factual edit.                                                        |
 
 Body: start with `##` headings. Link to 3+ related pages with descriptive anchors. Tables for
 comparisons. Keep paragraphs to 2–4 sentences.
 
 ## 4. Page targets
 
-| Page | Main keyword | Intent | Length (body + FAQ) |
-| --- | --- | --- | --- |
-| `/` | glasses fit scan | Tool + explain | 1,000–1,200 body |
-| `/face-shape-detector/` | face shape detector | Tool | 1,200–1,500 |
-| `/face-shapes/<shape>/` ×7 | <shape> face shape | Guide | 1,500–2,000 |
-| `/face-shape-chart/` | face shape chart | Reference / linkable asset | 600–900 |
-| `/pd-meter/` | pd meter / measure pd online | Tool | ~1,200 |
-| `/pd-ruler/` | printable pd ruler | Tool | 800–1,000 |
-| `/average-pupillary-distance/` | average pupillary distance | Data | 800–1,000 + tables |
-| `/glasses-size-calculator/` | glasses size calculator | Tool | 1,000–1,200 |
-| `/frames/` | glasses in my size | Commercial | 500–800 |
+| Page                           | Main keyword                 | Intent                     | Length (body + FAQ) |
+| ------------------------------ | ---------------------------- | -------------------------- | ------------------- |
+| `/`                            | glasses fit scan             | Tool + explain             | 1,000–1,200 body    |
+| `/face-shape-detector/`        | face shape detector          | Tool                       | 1,200–1,500         |
+| `/face-shapes/<shape>/` ×7     | <shape> face shape           | Guide                      | 1,500–2,000         |
+| `/face-shape-chart/`           | face shape chart             | Reference / linkable asset | 600–900             |
+| `/pd-meter/`                   | pd meter / measure pd online | Tool                       | ~1,200              |
+| `/pd-ruler/`                   | printable pd ruler           | Tool                       | 800–1,000           |
+| `/average-pupillary-distance/` | average pupillary distance   | Data                       | 800–1,000 + tables  |
+| `/glasses-size-calculator/`    | glasses size calculator      | Tool                       | 1,000–1,200         |
+| `/frames/`                     | glasses in my size           | Commercial                 | 500–800             |
 
 Face shape guide structure (keep the order): direct answer → how to tell (+ the SVG diagram,
 rendered by the template) → vs similar shapes (table) → best frames (`<FrameStyleList shape="…" />`,
@@ -69,18 +69,18 @@ beard / makeup / earrings → shopping checklist → measurement note → CTA (t
 
 ## 5. Approved sources
 
-| Fact | Source |
-| --- | --- |
+| Fact                                                                                         | Source                                                                       |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Adult PD ≈ 63 mm, range 50–70 mm; specialist for progressives/bifocals/trifocals, strabismus | Cleveland Clinic – my.clevelandclinic.org/health/articles/pupillary-distance |
-| Adult PD by sex (mean, SD, percentiles, n) | ANSUR II 2012 via Wikipedia "Pupillary distance" |
-| Children's PD by age (indicative, Indian children, derived from canthal distances) | Bhalla et al. 2022, PMC9707680 |
-| Iris diameter ≈ 11.7 mm (±0.4) | Rüfer et al. 2005, Cornea, PubMed 15778595 |
-| Card size 85.60 × 53.98 mm | ISO/IEC 7810 |
-| Frame boxing system, lens/bridge/temple vocabulary | ISO 8624:2020 |
-| Typical lens 40–60, bridge 14–24, temple 120–150 mm | All About Vision, "How do I measure my glasses?" |
-| Face shape styling ("opposites attract") | All About Vision face shape guides |
-| Face landmarks (478 points) | Google AI Edge – MediaPipe Face Landmarker guide |
-| Affiliate disclosure | FTC Endorsement Guides FAQ |
+| Adult PD by sex (mean, SD, percentiles, n)                                                   | ANSUR II 2012 via Wikipedia "Pupillary distance"                             |
+| Children's PD by age (indicative, Indian children, derived from canthal distances)           | Bhalla et al. 2022, PMC9707680                                               |
+| Iris diameter ≈ 11.7 mm (±0.4)                                                               | Rüfer et al. 2005, Cornea, PubMed 15778595                                   |
+| Card size 85.60 × 53.98 mm                                                                   | ISO/IEC 7810                                                                 |
+| Frame boxing system, lens/bridge/temple vocabulary                                           | ISO 8624:2020                                                                |
+| Typical lens 40–60, bridge 14–24, temple 120–150 mm                                          | All About Vision, "How do I measure my glasses?"                             |
+| Face shape styling ("opposites attract")                                                     | All About Vision face shape guides                                           |
+| Face landmarks (478 points)                                                                  | Google AI Edge – MediaPipe Face Landmarker guide                             |
+| Affiliate disclosure                                                                         | FTC Endorsement Guides FAQ                                                   |
 
 ## 6. Internal linking map
 

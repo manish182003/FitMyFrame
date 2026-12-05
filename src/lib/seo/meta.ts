@@ -29,6 +29,9 @@ export interface PageMeta {
 
 /** Maps a page path to its generated OG image path (/og/<slug>.png). */
 export function ogImageFor(path: string): string {
-  const slug = normalizePath(path).replace(/^\/|\/$/g, '').replace(/\//g, '--') || 'home';
+  const slug =
+    normalizePath(path)
+      .replace(/^\/|\/$/g, '')
+      .replace(/\//g, '--') || 'home';
   return `/og/${slug}.png`;
 }
