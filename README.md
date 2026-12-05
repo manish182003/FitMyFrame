@@ -159,9 +159,8 @@ parameter.
 
 ## Placeholders to replace before launch
 
-Each item is listed in `docs/launch-checklist.md`:
+Each item is listed in `docs/launch-checklist.md`. (The logo is done: `public/logo.svg`; after changing it, run `node scripts/generate-icons.mjs`.)
 
-- the logo and favicon (`public/logo.svg`, `public/favicon.svg`, then `node scripts/generate-icons.mjs`)
 - the medical reviewer
 - the legal name and address in the privacy policy and terms
 - affiliate IDs and tracking templates
