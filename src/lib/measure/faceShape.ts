@@ -105,6 +105,13 @@ export const WEIGHTS: FaceRatios = {
   jawAngle: 0.8,
 };
 
+/**
+ * Softens the scores. Face shape categories overlap and our ratios carry measurement noise
+ * (beards, hair, camera angle), so a face between two prototypes should show both, not 97 / 2.
+ * Ranking is unchanged; only the percentages are less extreme.
+ */
+export const SCORE_TEMPERATURE = 4;
+
 export interface ShapeScore {
   shape: FaceShape;
   /** 0–100, all scores sum to ~100 */
@@ -117,7 +124,7 @@ export function classifyFace(m: FaceRatios): ShapeScore[] {
     const p = PROTOTYPES[shape];
     let d2 = 0;
     for (const k of keys) d2 += WEIGHTS[k] * ((m[k] - p[k]) / SPREAD[k]) ** 2;
-    return { shape, s: Math.exp(-0.5 * d2) };
+    return { shape, s: Math.exp((-0.5 * d2) / SCORE_TEMPERATURE) };
   });
   // If every shape is far away, fall back to relative distances so we still rank sensibly.
   const total = raw.reduce((a, r) => a + r.s, 0);
@@ -130,7 +137,10 @@ export function classifyFace(m: FaceRatios): ShapeScore[] {
       return { shape, d2 };
     });
     const minD = Math.min(...dists.map((d) => d.d2));
-    const rel = dists.map((d) => ({ shape: d.shape, s: Math.exp(-0.5 * (d.d2 - minD)) }));
+    const rel = dists.map((d) => ({
+      shape: d.shape,
+      s: Math.exp((-0.5 * (d.d2 - minD)) / SCORE_TEMPERATURE),
+    }));
     const t2 = rel.reduce((a, r) => a + r.s, 0);
     scored = rel.map((r) => ({ shape: r.shape, score: (r.s / t2) * 100 }));
   } else {
@@ -153,6 +163,6 @@ export function explainRatios(m: FaceRatios): string[] {
     out.push('Your cheekbones are the widest part of your face.');
   if (m.jawAngle <= 124) out.push('Your jawline is fairly angular.');
   else if (m.jawAngle >= 138) out.push('Your jawline is soft and rounded.');
-  if (m.chinRatio <= 0.41) out.push('Your chin is narrow or pointed.');
+  if (m.chinRatio <= 0.38) out.push('Your chin is narrow or pointed.');
   return out;
 }

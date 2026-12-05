@@ -58,7 +58,7 @@ We only use video frames that pass these checks, and we combine **24–30 good f
 
 ## PD meter
 
-1. **Pixels:** for each good frame, we measure the distance between the centers of your irises in pixels, and the distance from each iris to the center of your nose bridge (for dual PD).
+1. **Pixels:** for each good frame, we measure the distance between the centers of your irises in pixels, and, for dual PD, the distance from each iris to the center line of your face. We find that line from the inner corners of your eyes, because a point on the nose bridge sits in front of the eyes and shifts sideways when your head turns even slightly.
 2. **Scale:** we convert pixels to millimeters using one of two rulers:
    - **Iris:** the average adult iris is about 11.7 mm across (Rüfer et al., 2005). Your own iris may differ by a few percent, which is the main source of error.
    - **Card:** a bank or ID card is exactly 85.60 mm wide (ISO/IEC 7810). You hold it against your forehead and we measure it. We correct for the card sitting a little in front of your eyes.

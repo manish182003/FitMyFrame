@@ -190,6 +190,8 @@ export function initTryOn(root: HTMLElement): void {
   let session: ScanSession | null = null;
   let pose: FacePose | null = null;
   let lostFrames = 0;
+  const EXTREME_YAW = 0.75; // ~43°
+  const EXTREME_PITCH = 0.55; // ~32°
   const smoother = new OneEuroVector(15, { minCutoff: 1.4, beta: 0.04 });
   const widths: number[] = [];
   let frameTimes: number[] = [];
@@ -588,8 +590,11 @@ export function initTryOn(root: HTMLElement): void {
       lostFrames = 0;
       const raw = facePoseFromLandmarks(info.px);
       noteIrisPd(raw);
-      pose = smooth(raw, now);
-      showMsg(null);
+      const smoothed = smooth(raw, now);
+      // Beyond these angles the eyes are hidden or too foreshortened to place frames well.
+      const extreme = Math.abs(raw.yaw) > EXTREME_YAW || Math.abs(raw.pitch) > EXTREME_PITCH;
+      pose = extreme ? null : smoothed;
+      showMsg(extreme ? t(Math.abs(raw.pitch) > EXTREME_PITCH ? 'guide.nod' : 'guide.turn') : null);
     } else if (++lostFrames > LOST_AFTER) {
       pose = null;
       smoother.reset();

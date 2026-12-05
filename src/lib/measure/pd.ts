@@ -1,7 +1,7 @@
 /**
  * Pupillary distance from iris landmarks. Pure functions – see docs/decisions.md §3.2.
  */
-import { LM, ceilTo, dist, median, rejectOutliers, roundTo, stdDev, type Point } from './geometry';
+import { LM, ceilTo, dist, median, mid, rejectOutliers, roundTo, stdDev, type Point } from './geometry';
 import { correctForConvergence, estimateDistanceMm, nearPd } from './convergence';
 
 /** Mean horizontal visible iris diameter (white-to-white), Rüfer et al. 2005. */
@@ -46,8 +46,11 @@ export function samplePdFrame(px: readonly Point[], imageWidth: number): PdPixel
   const irisPx = (rD + lD) / 2;
   if (!(irisPx > 0)) return null;
   const pdPx = dist(R, L);
-  // Project the nose bridge onto the pupil line to split PD into right/left.
-  const B = px[LM.noseBridge]!;
+  // Split PD into right/left at the facial midline: the midpoint of the inner eye corners,
+  // projected onto the pupil line. The nose bridge (168) sits well in front of the eyes, so a
+  // small head turn moves it sideways (measured: ~1% of PD per degree, ±5 mm at 8°); the eye
+  // corners are near the pupils' depth and stay put (well under 0.2% per degree).
+  const B = mid(px[LM.innerEyeR]!, px[LM.innerEyeL]!);
   const ux = L.x - R.x;
   const uy = L.y - R.y;
   const t = ((B.x - R.x) * ux + (B.y - R.y) * uy) / (ux * ux + uy * uy || 1);
@@ -110,6 +113,9 @@ export interface AggregateOptions {
   workingDistanceMm?: number;
 }
 
+/** Standard error of the median (mm) above which a scan counts as unsteady. */
+export const UNSTEADY_SE_MM = 0.75;
+
 /** Robust aggregation over many frames: outlier removal, medians, ± range and confidence. */
 export function aggregatePd(frames: readonly PdFrameMm[], opts: AggregateOptions): PdResult | null {
   const mode = opts.mode ?? 'adult';
@@ -134,14 +140,18 @@ export function aggregatePd(frames: readonly PdFrameMm[], opts: AggregateOptions
   const plaus = PD_PLAUSIBLE[mode];
   if (pd < plaus.min || pd > plaus.max) warnings.push('implausible');
   if (kept.length < 20) warnings.push('few-frames');
-  if (sd > 1.6) warnings.push('unsteady');
+  // Judge steadiness by the uncertainty of the median, not single-frame spread: at a normal
+  // laptop distance the iris is ~22 px across and jitters ~0.5 px frame to frame, so single
+  // frames scatter by ~1.7 mm even when the head is perfectly still (measured on a real face).
+  if (seStat > UNSTEADY_SE_MM || sd > 4) warnings.push('unsteady');
   if (distanceMm > 750) warnings.push('too-far');
   if (distanceMm < 250) warnings.push('too-close');
   if (mode === 'child') warnings.push('child');
 
   let confidence: PdConfidence = 'low';
-  if (kept.length >= 20 && sd <= 1.0 && opts.source === 'card') confidence = 'high';
-  else if (kept.length >= 20 && sd <= 1.6) confidence = 'medium';
+  const steady = !warnings.includes('unsteady');
+  if (kept.length >= 20 && steady && seStat <= 0.4 && opts.source === 'card') confidence = 'high';
+  else if (kept.length >= 20 && steady) confidence = 'medium';
   if (warnings.includes('implausible')) confidence = 'low';
 
   return {

@@ -99,6 +99,16 @@ describe('aggregatePd', () => {
     expect(child.warnings).not.toContain('implausible');
   });
 
+  it('does not call normal iris jitter unsteady, but does flag real movement', () => {
+    // ±1.7 mm frame-to-frame scatter, as measured on a still face at ~60 cm.
+    const jitter = Array.from({ length: 24 }, (_, i) => 63 + 1.7 * Math.sin(i * 1.7) * 1.4);
+    const still = aggregatePd(frames(jitter), { source: 'iris' })!;
+    expect(still.warnings).not.toContain('unsteady');
+    expect(still.confidence).toBe('medium');
+    const moving = Array.from({ length: 24 }, (_, i) => 63 + 4.5 * Math.sin(i * 1.7) * 1.4);
+    expect(aggregatePd(frames(moving), { source: 'iris' })!.warnings).toContain('unsteady');
+  });
+
   it('flags distance problems', () => {
     expect(aggregatePd(frames(Array(20).fill(63), 900), { source: 'iris' })!.warnings).toContain('too-far');
     expect(aggregatePd(frames(Array(20).fill(63), 200), { source: 'iris' })!.warnings).toContain('too-close');

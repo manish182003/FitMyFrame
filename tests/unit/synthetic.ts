@@ -73,5 +73,8 @@ export function syntheticEyes(pdPx: number, irisPx: number, bridgeT = 0.5, rollD
   set(476, lx - r, 0);
   set(477, lx, r);
   set(LM.noseBridge, rx + bridgeT * pdPx, -5);
+  // Inner eye corners, symmetric about the facial midline.
+  set(LM.innerEyeR, rx + bridgeT * pdPx - 16, 1);
+  set(LM.innerEyeL, rx + bridgeT * pdPx + 16, 1);
   return rollDeg ? rotate(pts, rollDeg, { x: cx, y: cy }) : pts;
 }
