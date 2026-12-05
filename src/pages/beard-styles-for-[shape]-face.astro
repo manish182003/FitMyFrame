@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import StyleGuidePage from '../components/content/StyleGuidePage.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('styleGuides'))
+    .filter((e) => e.data.kind === 'beard')
+    .map((entry) => ({ params: { shape: entry.data.shape }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+
+<StyleGuidePage entry={entry} />

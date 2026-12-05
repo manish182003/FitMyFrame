@@ -2,6 +2,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { GUIDE_CATEGORIES, SHAPE_IDS } from '../../content.config';
 
+/** URL of a hairstyle or beard page. */
+export const styleGuidePath = (e: CollectionEntry<'styleGuides'>): string =>
+  `/${e.data.kind === 'hair' ? 'hairstyles' : 'beard-styles'}-for-${e.data.shape}-face/`;
+
 /** URL of a guide/article entry. */
 export const guidePath = (e: CollectionEntry<'guides'>): string => e.data.permalink ?? `/guides/${e.id}/`;
 
@@ -61,7 +65,7 @@ export async function allRoutes(): Promise<RouteInfo[]> {
     (a, b) => a.data.kind.localeCompare(b.data.kind) || order(a.data.shape) - order(b.data.shape),
   ))
     out.push({
-      path: `/${g.data.kind === 'hair' ? 'hairstyles' : 'beard-styles'}-for-${g.data.shape}-face/`,
+      path: styleGuidePath(g),
       title: g.data.h1,
       description: g.data.description,
       kind: 'style',
