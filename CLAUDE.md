@@ -114,6 +114,7 @@ docs/                     see §7
   (version 09c9f562) with the Impact `impact-site-verification` tag. **GlassesUSA (Impact)
   application submitted, in review** (Google sign-in manishjoshi182003@gmail.com). Terms and
   log in `docs/affiliates.md`.
+- **2026-12-06, Amazon frames:** 12 owner-picked Amazon products as cards on /frames/ (`AMAZON_PRODUCTS` in `src/config/amazon.ts`, `AmazonFrames.astro`): direct `/dp/ASIN?tag=` links, our line drawings, no copied photos or prices (Amazon's ad widget host is gone; Creators API needs 3 sales). Google and Bing both show the homepage indexed; deployed as b497f678.
 - **2026-12-06, repo:** this file, SETUP.md, `scripts/setup.mjs`, a wider `.gitignore`, pushed
   to GitHub.
 
@@ -128,10 +129,7 @@ docs/                     see §7
    **every build that is deployed must have it**). Search Console (URL-prefix property
    https://fitmyframes.com/) and Bing Webmaster are verified by meta tags (`site.verification` in
    `src/config/site.ts`; never remove them), and `sitemap-index.xml` was submitted to both.
-   IndexNow was pinged (96 URLs). Still to do: in GA4 Admin → Custom definitions, register the
-   event-scoped dimensions `face_shape`, `pd_bucket`, `tool`, `store`, `frame_id`, `page`, and mark
-   `scan_completed` and `affiliate_click` as key events. GA returned "Internal error" on a brand-new
-   property, so try again later.
+   IndexNow was pinged (96 URLs). GA4 custom dimensions `face_shape`, `pd_bucket`, `tool`, `store`, `frame_id`, `page` were registered 2026-12-06. Still to do: star `scan_completed` and `affiliate_click` as key events in Admin → Events once they first appear (GA only lists events it has received). GA loads only on the fitmyframes.com hostname (`Analytics.astro`), so tests and previews send no hits; GA data before 2026-12-06 18:30 IST is mostly test traffic (Mathura, India).
 3. **Affiliate applications** (only after the site is live), using Claude in Chrome with the
    owner's Google sign-in. Order: GlassesUSA (Impact) → Zenni (Impact) → EyeBuyDirect (CJ) →
    SmartBuyGlasses (Awin, product feed) → Vint & York (ShareASale/Awin, data feed) → Warby
