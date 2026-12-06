@@ -29,8 +29,8 @@ sources:
   - title: "Pupillary Distance (PD): What It Is & How To Measure"
     url: "https://my.clevelandclinic.org/health/articles/pupillary-distance"
     publisher: "Cleveland Clinic"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 You had an eye exam, you got your prescription, and you want to order glasses online. Then the order form asks for your PD – and it is not on the prescription. When you call the practice, they say they do not give it out, or that it costs extra. Is that allowed? Here is what the US rules say, why practices handle PD differently, and what you can do.

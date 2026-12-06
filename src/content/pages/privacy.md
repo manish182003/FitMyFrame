@@ -24,7 +24,7 @@ sources:
     url: "https://policies.google.com/technologies/partner-sites"
     publisher: "Google"
 
-published: 2026-12-05
+published: 2026-12-06
 updated: 2026-12-06
 ---
 

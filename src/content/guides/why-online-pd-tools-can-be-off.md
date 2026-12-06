@@ -32,8 +32,8 @@ sources:
     url: "https://my.clevelandclinic.org/health/articles/pupillary-distance"
     publisher: "Cleveland Clinic"
     note: "An eye care specialist gives the most accurate measurement."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Camera-based PD tools – including our own [PD meter](/pd-meter/) – are fast and convenient, but they are not magic. Every one of them has to solve the same problems, and every one of them has error. Here is where that error comes from, roughly how big each part is, and what you can do to reduce it. We think you should know this before you trust any number, including ours.

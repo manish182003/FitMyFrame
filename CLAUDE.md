@@ -103,16 +103,19 @@ docs/                     see §7
   still drawn art: real photos need store images (see §6, step 5).
 - **2026-12-06, affiliate research:** `docs/affiliates.md`, with verified terms, a priority
   list and an empty applications log.
+- **2026-12-06, Amazon/Flipkart check:** neither allows altering product images (so no
+  try-on use), prices only via their served links/API, and Flipkart is India-only. Details in
+  `docs/affiliates.md`.
+- **2026-12-06, launch:** dates set to 2026-12-06, deployed to Cloudflare Workers.
 - **2026-12-06, repo:** this file, SETUP.md, `scripts/setup.mjs`, a wider `.gitignore`, pushed
   to GitHub.
 
 ## 6. Next steps, in order
 
-1. **Deploy** (owner runs it or explicitly asks): `npx wrangler login`, then `npm run deploy`.
-   Before that, set `launched` in `src/config/site.ts` and the `published`/`updated` dates to the
-   real deploy date. Confirm https://fitmyframes.com loads (on 2026-12-06 the domain had **no
-   A/AAAA record**; the `custom_domain` route in `wrangler.jsonc` creates it). Then do the
-   www→apex redirect, Search Console, Bing/IndexNow (`npm run indexnow`) as in `docs/DEPLOY.md`.
+1. ~~Deploy~~ **Done 2026-12-06** (`npx wrangler deploy`, version 1fe23f1d). https://fitmyframes.com
+   serves 200, 404 works, sitemap and robots are live. Still to do (owner, in the Cloudflare
+   dashboard): `www` DNS record + www→apex 301 (DEPLOY.md §4; www did not resolve), Search
+   Console, Bing/IndexNow (`npm run indexnow`). Redeploy later with `npm run deploy`.
 2. **GA4:** the owner adds `PUBLIC_GA_ID` (build variable), rebuilds, redeploys. README "GA4 and DebugView".
 3. **Affiliate applications** (only after the site is live), using Claude in Chrome with the
    owner's Google sign-in. Order: GlassesUSA (Impact) → Zenni (Impact) → EyeBuyDirect (CJ) →

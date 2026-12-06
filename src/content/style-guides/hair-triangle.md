@@ -38,8 +38,8 @@ sources:
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/what-face-shape-do-i-have/"
     publisher: "All About Vision"
     note: "Face shape definitions."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## What a triangle face needs from a haircut

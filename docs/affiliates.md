@@ -47,6 +47,27 @@ No official page said anything about publishers based in India. Impact, CJ, Awin
 accept non-US publishers, but they will ask for tax forms (W-8BEN for a non-US individual) and
 payout details. Those are yours to fill in.
 
+## Amazon and Flipkart: can we show real glasses (name, image, price) with our link?
+
+Checked 2026-12-06: Flipkart in Chrome (affiliate.flipkart.com/terms-and-conditions, updated
+18 Oct 2024); Amazon by fetching its Operating Agreement (Oct 2025) and Program Policies (Apr 2026).
+Chrome's extension blocks amazon.com.
+
+| Question                         | Amazon Associates (US)                                                                                         | Flipkart Affiliate                                                                           |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Product names                    | Yes, with "As an Amazon Associate I earn from qualifying purchases"                                            | Yes (text may only be shortened)                                                             |
+| Product images                   | Only Amazon-served (SiteStripe/widgets) or API images; **no storing/caching**; **no altering** except resizing | Allowed from their tools; **"not modify or alter… other than to resize"**                    |
+| Use images in the virtual try-on | **No.** Removing the background and drawing on a face alters the image                                         | **No**, same rule                                                                            |
+| Prices                           | Only when Amazon serves the link or via the Creators API (PA-API 5 is deprecated), with timestamp rules        | Only "when we serve the link in which those prices are displayed"                            |
+| Before approval                  | Account needs a live site with original content; 3 qualified sales or the account closes; API access later     | Application reviewed against the live site                                                   |
+| Fits our audience?               | Yes (US). But listings rarely give lens/bridge/temple sizes, so few products fit the size finder               | **No.** Flipkart sells and ships in India only; our site targets the US. Pays INR, needs PAN |
+
+**Conclusion:** possible later for a "shop on Amazon" product list (names + Amazon-served images +
+links), but not for the try-on, and not before the site is live and the account approved.
+Flipkart only makes sense if we build an India section. Real try-on images have to come from
+programs that supply front-view images and allow their use (ask SmartBuyGlasses/Vint & York via
+their feeds), or from our own photos of frames we buy.
+
 ## Recommended order (after deploy)
 
 1. **GlassesUSA** (Impact): highest official rate (up to 30%) and asks for review/comparison sites.

@@ -25,8 +25,8 @@ export const site = {
     bio: 'Manish builds the FitMyFrames tools and writes the guides. Manish is not an optician or eye doctor, so every health figure in a guide links to its published source, and the guides are general information, not medical advice.',
     url: '/about/',
   },
-  /** Date the site's content was first published (update on launch day). */
-  launched: '2026-12-05',
+  /** Date the site went live. */
+  launched: '2026-12-06',
 } as const;
 
 export type Site = typeof site;

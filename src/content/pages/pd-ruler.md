@@ -42,8 +42,8 @@ sources:
     url: "https://www.iso.org/standard/70483.html"
     publisher: "ISO"
     note: "ID-1 card size (85.60 × 53.98 mm) used to calibrate the on-screen ruler."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 A ruler is the oldest way to measure pupillary distance (PD), and with a helper it is still a reliable one. This page gives you a true-size ruler to print, a way to check that it printed correctly, and an on-screen ruler for when you have no printer. If you would rather use your camera, the [online PD meter](/pd-meter/) measures PD in about 10 seconds.

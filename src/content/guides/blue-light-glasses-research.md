@@ -26,8 +26,8 @@ sources:
     url: "https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it"
     publisher: "American Academy of Ophthalmology"
     note: "Does not recommend blue light-blocking glasses; suggests the 20-20-20 rule."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Blue light glasses – lenses with a filter or coating that blocks some blue light – are offered as an add-on at almost every online glasses store. The claims are familiar: less eye strain, better sleep, protection from screen damage. What does the research say? This guide summarizes the best available evidence in plain English.

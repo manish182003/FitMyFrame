@@ -25,8 +25,8 @@ sources:
   - title: "Face landmark detection guide (MediaPipe Face Landmarker)"
     url: "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker"
     publisher: "Google AI Edge"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## How to read the chart

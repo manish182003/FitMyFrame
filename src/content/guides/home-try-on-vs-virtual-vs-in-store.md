@@ -29,8 +29,8 @@ sources:
   - title: "How do I measure my glasses?"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
     publisher: "All About Vision"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Choosing glasses used to mean an afternoon in a shop. Now there are three ways to try frames before you buy: on a screen, at home with sample frames, or in person. Each answers different questions. Here is what each method is good at, where it falls short, and how to combine them so you do not end up with frames you regret.

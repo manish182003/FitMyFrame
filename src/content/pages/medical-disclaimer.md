@@ -13,8 +13,8 @@ sources:
   - title: "Pupillary Distance (PD): What It Is & How To Measure"
     url: "https://my.clevelandclinic.org/health/articles/pupillary-distance"
     publisher: "Cleveland Clinic"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## Not medical advice

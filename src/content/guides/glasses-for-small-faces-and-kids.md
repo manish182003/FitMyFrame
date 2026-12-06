@@ -29,8 +29,8 @@ sources:
   - title: "Pupillary distance"
     url: "https://en.wikipedia.org/wiki/Pupillary_distance"
     publisher: "Wikipedia"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Small faces – whether a child’s or an adult’s – are where glasses sizing goes wrong most often. Many frames are made for an average adult, and “kids’ sizes” are grouped by age, not by face. This guide explains what good fit looks like on a small face, what to check, and why children in particular are best fitted in person.

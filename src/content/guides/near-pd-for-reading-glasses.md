@@ -32,8 +32,8 @@ sources:
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/how-to-read-glasses-prescription/"
     publisher: "All About Vision"
     note: "ADD is extra plus power for near vision."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 If you are ordering reading glasses online, you may see a box for “near PD” or “reading PD” below the normal PD field. It is easy to ignore – or to fill in with the wrong number. Here is what it is and when it matters.

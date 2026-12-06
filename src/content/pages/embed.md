@@ -15,8 +15,8 @@ faq:
     a: "Only in the visitor’s browser storage for the embedded page, if their browser allows it. Nothing is sent to us or to your site."
   - q: "Can I change how the embed looks?"
     a: "You can change the iframe’s width and height. The tool itself adapts to the space and follows the visitor’s light or dark setting. Please don’t remove or hide the credit link."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## Terms of use

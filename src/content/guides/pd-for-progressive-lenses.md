@@ -32,8 +32,8 @@ sources:
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/how-to-read-glasses-prescription/"
     publisher: "All About Vision"
     note: "ADD is the added magnifying power in the lower part of multifocal lenses."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Progressive lenses combine distance, intermediate and reading power in one lens, without visible lines. That convenience comes at a price: they are much less forgiving of measurement errors than single-vision lenses. If you are thinking of ordering progressives online, here is what the lab needs and why.

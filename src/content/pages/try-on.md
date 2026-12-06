@@ -43,8 +43,8 @@ sources:
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
     publisher: "All About Vision"
     note: "Typical lens, bridge and temple sizes."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## How the try-on works

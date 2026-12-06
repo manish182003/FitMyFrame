@@ -30,8 +30,8 @@ sources:
   - title: "Bhalla AK, Kaur H, Kaur R. Detection of ocular hypertelorism among Indian children. Indian J Med Res. 2022;155(3-4):364–372. doi:10.4103/ijmr.IJMR_758_20"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9707680/"
     publisher: "Indian Journal of Medical Research (via PubMed Central)"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## How to read these numbers

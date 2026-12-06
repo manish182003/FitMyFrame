@@ -10,8 +10,8 @@ faq:
   - q: "Can I send you a photo so you can check my measurements?"
     a: "Please do not send photos of your face. Our tools are designed so that your images stay on your device. Describe the problem in words and we will do our best to help."
 sources: []
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## Email

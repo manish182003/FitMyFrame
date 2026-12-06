@@ -41,8 +41,8 @@ sources:
   - title: "Glasses for round face shapes: Styles and fit guide"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/round-face-shape/"
     publisher: "All About Vision"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## What a round face needs from a haircut

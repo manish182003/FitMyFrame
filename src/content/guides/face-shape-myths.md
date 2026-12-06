@@ -28,8 +28,8 @@ sources:
   - title: "How do I measure my glasses?"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
     publisher: "All About Vision"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Every glasses shop and style magazine has a face shape chart: round faces get rectangles, square faces get round frames, oval faces can wear anything. We publish one too – our [face shape chart](/face-shape-chart/) and [face shape detector](/face-shape-detector/) are among our most used tools. So it is worth being honest about what face shape can and cannot tell you. Here are seven common beliefs and how well they hold up.

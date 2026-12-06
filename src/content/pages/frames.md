@@ -25,8 +25,8 @@ sources:
   - title: "ISO 8624:2020 Ophthalmic optics – Spectacle frames – Measuring system and vocabulary"
     url: "https://www.iso.org/standard/75385.html"
     publisher: "ISO"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Online stores let you filter by color, material and brand, but rarely by the measurements that decide whether a frame fits. This finder puts size first: it compares every frame’s lens width, bridge, temple length and total width with your Fit Profile and shows you the ones that match.

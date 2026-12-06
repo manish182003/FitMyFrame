@@ -19,8 +19,8 @@ sources:
   - title: "ISO/IEC 7810:2019 Identification cards – Physical characteristics"
     url: "https://www.iso.org/standard/70483.html"
     publisher: "ISO"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## Why we built it

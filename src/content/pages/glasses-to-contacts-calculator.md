@@ -36,8 +36,8 @@ sources:
     url: "https://www.consumer.ftc.gov/articles/understanding-your-prescription-rights-glasses-and-contact-lenses"
     publisher: "US Federal Trade Commission"
     note: "The contact lens prescription is released after the fitting is complete."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 If you have ever compared your glasses prescription with a contact lens box, you may have noticed the numbers do not match. That is not a mistake. Glasses and contact lenses sit at different distances from your eye, and a lens’s effect depends on where it sits. This calculator shows how big that difference is for your prescription. It is a learning tool, not a way to order lenses.

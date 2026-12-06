@@ -28,8 +28,8 @@ sources:
   - title: "Progressive lens fitting"
     url: "https://www.allaboutvision.com/eye-care/eye-doctors/progressive-lens-fitting/"
     publisher: "All About Vision"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 New glasses can feel odd for a day or two. But some problems do not go away – the frame keeps sliding, a red mark appears behind your ear, or one eye always seems to look through the edge of the lens. This checklist helps you tell the difference between “getting used to it” and “this does not fit”. Use it for glasses that just arrived, frames you are trying on in a shop, or a pair you have worn for years.

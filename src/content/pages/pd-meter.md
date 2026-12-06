@@ -54,8 +54,8 @@ sources:
   - title: "Face landmark detection guide (MediaPipe Face Landmarker)"
     url: "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker"
     publisher: "Google AI Edge"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Your pupillary distance (PD) is the one measurement every online glasses store asks for that your eye prescription often leaves out. It tells the lab where to put the optical center of each lens. If it is off, you may look through the wrong part of the lens, which can cause eye strain or blurred vision – especially with stronger prescriptions. This PD meter measures it with your camera and tells you how sure it is.

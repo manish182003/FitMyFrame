@@ -6,8 +6,8 @@ answer: "You may use FitMyFrames and its tools for free, for personal use. Our m
 eyebrow: "Legal"
 faq: []
 sources: []
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 These terms apply to your use of fitmyframes.com (“FitMyFrames”, “we”, “us”), run by **Manish Joshi**, an individual based in India. By using the site you agree to them. If you do not agree, please do not use the site.

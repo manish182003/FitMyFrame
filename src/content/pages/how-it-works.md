@@ -34,8 +34,8 @@ sources:
   - title: "1€ Filter: a simple speed-based low-pass filter for noisy input"
     url: "https://gery.casiez.net/1euro/"
     publisher: "Géry Casiez et al."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 We think you should be able to see how a tool reaches its answer before you trust it with a glasses order. This page explains each method in plain language, where our ± ranges come from, and exactly what we have and have not tested. The full technical notes are kept with our source code.

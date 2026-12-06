@@ -12,8 +12,8 @@ faq:
   - q: "Do stores pay to be ranked higher?"
     a: "No. Frames are filtered and ordered by how well they fit your measurements, then by price. Stores cannot pay for placement."
 sources: []
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 ## How we make money

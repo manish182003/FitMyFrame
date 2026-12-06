@@ -30,8 +30,8 @@ sources:
   - title: "How do I measure my glasses?"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
     publisher: "All About Vision"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Most face shape quizzes ask you to look in a mirror and decide whether your jaw is “soft” or “angular”. That is hard to judge about your own face, and lighting and camera angle change what you see. This detector measures your face instead, shows you the numbers behind the answer and keeps everything on your device.

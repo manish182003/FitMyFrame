@@ -29,8 +29,8 @@ sources:
   - title: "Prism correction (Prentice's rule)"
     url: "https://en.wikipedia.org/wiki/Prism_correction"
     publisher: "Wikipedia"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Take off your glasses and look inside one of the arms. Somewhere near the hinge you will find a short line of numbers, such as **52□18 140** or **52-18-140**. They are the frame’s size, and once you know how to read them they are the most reliable way to buy new glasses that fit.

@@ -28,8 +28,8 @@ sources:
   - title: "Prism correction (Prentice's rule)"
     url: "https://en.wikipedia.org/wiki/Prism_correction"
     publisher: "Wikipedia"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Most glasses are made in a fairly narrow band of sizes. If your face is wider or narrower than that band, shopping becomes frustrating: frames that look fine in photos pinch your temples or slide down your nose. The good news is that the fix is mostly about numbers, and the numbers are easy to find once you know which ones matter.

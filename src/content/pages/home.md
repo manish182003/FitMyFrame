@@ -42,8 +42,8 @@ sources:
   - title: "How do I measure my glasses?"
     url: "https://www.allaboutvision.com/eyewear/eyeglasses/fit/measuring-glasses/"
     publisher: "All About Vision"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Buying glasses online is cheaper and faster than ever, but it comes with one big question: will they fit? Stores ask for your pupillary distance, show frames in sizes like 52-18-140 and sort them by face shape – and leave you to work out what all of that means for you. FitMyFrames answers those questions in one short scan and keeps the answers with you, not with a store.

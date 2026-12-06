@@ -30,8 +30,8 @@ sources:
   - title: "Understanding Your Prescription Rights for Glasses and Contact Lenses"
     url: "https://www.consumer.ftc.gov/articles/understanding-your-prescription-rights-glasses-and-contact-lenses"
     publisher: "US Federal Trade Commission"
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 Buying glasses online can save money, but the most common complaint is simple: the frames arrive and they are the wrong size. Product photos make every frame look neat, and “medium” means something different at every store. The fix is to shop by millimeters, not by pictures. This guide is the routine we recommend, in the order that saves the most mistakes.

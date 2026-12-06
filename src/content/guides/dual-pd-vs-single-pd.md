@@ -35,8 +35,8 @@ sources:
     url: "https://www.allaboutvision.com/eye-care/eye-doctors/progressive-lens-fitting/"
     publisher: "All About Vision"
     note: "PD is taken separately for each eye for progressives."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 When you order glasses online, the form asks for your PD – and then often offers a choice: “one number” or “two numbers”. Both describe the same thing, the position of your pupils, but at different levels of detail. Here is what each one means and which one to use.

@@ -35,8 +35,8 @@ sources:
     url: "https://www.consumer.ftc.gov/articles/understanding-your-prescription-rights-glasses-and-contact-lenses"
     publisher: "US Federal Trade Commission"
     note: "You get a copy of your eyeglass prescription after the exam; few states require the PD to be on it."
-published: 2026-12-05
-updated: 2026-12-05
+published: 2026-12-06
+updated: 2026-12-06
 ---
 
 A glasses prescription looks like a small table of numbers and abbreviations. Once you know the five or six terms it uses, it is easy to read – and easy to copy correctly into an online order form, which is where most mistakes happen. The tool above explains your own values in plain English and flags anything that looks unusual. It runs entirely in your browser: nothing you type is saved, sent or added to the page address.
