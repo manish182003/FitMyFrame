@@ -85,9 +85,18 @@ join early), Skimlinks, Sovrn.
 
 Never write passwords or tokens here.
 
-| Network | Brand      | Date applied         | Status                                                 | Login URL                                                |
-| ------- | ---------- | -------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
-| Impact  | GlassesUSA | 2026-12-06 (started) | Sign-up page opened; owner must accept the offer terms | app.impact.com/campaign-promo-signup/GlassesUSAcom.brand |
+| Network | Brand      | Date applied | Status                                                                                                                                                                                                                         | Login URL      |
+| ------- | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| Impact  | GlassesUSA | 2026-12-06   | **In review.** Google sign-in (manishjoshi182003@gmail.com); publisher, individual, website, editorial content; fitmyframes.com verified by the `impact-site-verification` meta tag (`site.verification.impact`, never remove) | app.impact.com |
+
+### Zenni Optical offer terms (read on Impact, 2026-12-06)
+
+- **3% of order sale amount** (US and CA web, iOS and Android purchases), USD. App installs pay 0.
+- 30-day click window, **last-click** credit.
+- Locks 22 days after the month ends; paid 16 days after locking. Up to 100% reversals.
+- Terms can change with 1 day's notice. Plus Zenni's general affiliate terms and Impact's
+  partner terms (linked on the offer, not read in full).
+- Much lower than GlassesUSA (15%), but Zenni is the best-known budget brand in the US.
 
 ### GlassesUSA offer terms (read on Impact, 2026-12-06)
 
