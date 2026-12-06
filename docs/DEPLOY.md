@@ -31,7 +31,7 @@ The domain is registered at Spaceship, and its DNS moves to Cloudflare.
 1. In the Cloudflare dashboard, add the site `fitmyframes.com` (Free plan) — done.
 2. At Spaceship, open **Domain list → fitmyframes.com → Nameservers** and set them to the two
    Cloudflare nameservers shown in the dashboard. Done; Cloudflare shows "Active" once the change
-   has propagated, which can take up to 24 hours.
+   has propagated, which can take up to 24 hours. **Status on 2026-12-06: Active.**
 3. At Spaceship, keep **domain auto-renew** on. This is the only recurring cost: the domain
    renewal at Spaceship.
 4. In Cloudflare, check these settings:
@@ -89,11 +89,16 @@ Open **Workers & Pages → fitmyframes → Deployments → Rollback**, or run `n
 The `custom_domain` route in `wrangler.jsonc` creates the DNS record for `fitmyframes.com`
 automatically on the first deploy. For `www`:
 
-1. **DNS → Add record:** type `AAAA`, name `www`, IPv6 `100::`, Proxied (orange cloud).
-2. **Rules → Redirect Rules → Create rule → template "Redirect from WWW to root"**:
-   - match: `http.host eq "www.fitmyframes.com"`
-   - target: `https://fitmyframes.com${http.request.uri.path}`
-   - status 301, with "Preserve query string" ticked
+**Both steps below are done (2026-12-06):**
+
+1. **DNS:** `AAAA www → 100::`, Proxied. This is a placeholder address; Cloudflare answers before
+   any origin is contacted.
+2. **Rules → Redirect Rules:** "Redirect from WWW to root [Template]", enabled:
+   - match: `https://www.*`
+   - target: `https://${1}`
+   - status 301, with "Preserve query string" on
+
+   Plain `http://` requests are first upgraded by "Always Use HTTPS".
 3. Test it:
 
    ```sh
@@ -101,6 +106,10 @@ automatically on the first deploy. For `www`:
    ```
 
    The response should be `301` with `location: https://fitmyframes.com/pd-meter/?a=1`.
+
+**AI crawlers:** under **AI Crawl Control → Security**, no crawler is blocked, which matches
+`robots.txt`. "Bot Preference Sync" (which would add Cloudflare's text to robots.txt) is off.
+Keep both settings this way unless you decide otherwise.
 
 ## 5. Keeping preview hosts out of search
 
