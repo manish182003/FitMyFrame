@@ -25,7 +25,7 @@ sources:
     publisher: "Google"
 
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 > **Placeholder notice:** the operator’s legal name and postal address below must be completed before launch, and this policy should be reviewed by a qualified professional for your jurisdictions.
@@ -79,7 +79,7 @@ Your results – face shape and its percentages, face ratios, PD, face width and
 | Key | What it holds | Why |
 | --- | --- | --- |
 | fmf.fitProfile.v1 | Your measurements and recommended size | So the tools and frames finder can use them |
-| fmf.consent | “granted” or “denied” | Remembers your cookie choice |
+| fmf.consent | Your analytics and advertising choices (“granted” or “denied” for each) | Remembers your cookie choice |
 | fmf.theme | “light” or “dark” | Remembers your color theme |
 | fmf.screenPxPerMm | Pixels per millimeter for your screen | So you do not need to recalibrate the on-screen ruler |
 | fmf.pdHistory (session storage) | Your last three PD results | Lets you compare repeat scans; cleared when you close the tab |
@@ -94,9 +94,9 @@ We use **Google Analytics 4** to understand how many people visit, which pages t
 
 - **Visitors in the European Economic Area, the UK and Switzerland:** analytics cookies are off until you click Accept.
 - **Visitors elsewhere:** analytics cookies are on by default; click Reject to turn them off.
-- **Advertising cookies are off for everyone.** We do not run ads.
+- **Advertising cookies are off for everyone** until you allow them. We do not run ads at the moment.
 
-You can change your choice at any time with **Cookie settings** in the footer. Our tools work the same whichever you choose. When analytics cookies are off, Google may still receive cookieless signals (such as a page view without an identifier) under Consent Mode, which it uses in aggregate.
+You can change your choice at any time on the [cookie settings](/cookie-settings/) page, linked in the footer. Our tools work the same whichever you choose. When analytics cookies are off, Google may still receive cookieless signals (such as a page view without an identifier) under Consent Mode, which it uses in aggregate.
 
 **What we send to Google Analytics:** page views and a small set of events, such as that a scan started or finished, which face shape came out on top, a rough PD band (for example “60–62 mm”), that a filter or tool was used, that an affiliate link or embed code was clicked, and your cookie choice. We never send images, your exact PD or face measurements, or anything you type.
 
@@ -108,7 +108,7 @@ Some links to online stores may be affiliate links. When you click one, you go t
 
 ## Hosting and server logs
 
-Our website is hosted on Cloudflare Pages. Like any web host, Cloudflare processes technical data such as IP addresses and request details to deliver pages and protect the site against abuse. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/). We do not run our own application server and do not keep our own access logs.
+Our website is hosted on Cloudflare (Workers static assets). Like any web host, Cloudflare processes technical data such as IP addresses and request details to deliver pages and protect the site against abuse. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/). We do not run our own application server and do not keep our own access logs.
 
 ## Email
 

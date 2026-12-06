@@ -27,6 +27,14 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
   ja: { tag: 'ja', og: 'ja_JP', name: '日本語', intl: 'ja-JP' },
 };
 
+/**
+ * Languages that are built, listed in the switcher, hreflang and sitemaps. A language joins this
+ * list once its dictionary (src/i18n/{code}.json) and its content (src/content/i18n/{pages,face-shapes,best-glasses}/{code}/) are
+ * complete. The others keep their slugs in the route map so they can be switched on later.
+ */
+export const PUBLISHED_LOCALES: readonly Locale[] = ['en', 'es'];
+export const isPublished = (l: Locale): boolean => PUBLISHED_LOCALES.includes(l);
+
 export const isLocale = (x: unknown): x is Locale => LOCALES.includes(x as Locale);
 
 /** Formats a date the way readers of that language expect (e.g. 5. Dezember 2026, 2026年12月5日). */

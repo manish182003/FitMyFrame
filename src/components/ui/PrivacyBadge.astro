@@ -1,5 +1,6 @@
 ---
-import { t } from '../../i18n';
+import { getLang, useT } from '../../i18n';
+const t = useT(getLang(Astro));
 ---
 
 <p class="inline-flex items-center gap-2 rounded-pill border border-hairline bg-elevated px-3 py-1.5 text-sm text-body">

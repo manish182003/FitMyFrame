@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
 import { alternatesFor } from './src/i18n/routes.ts';
-import { LOCALES, LOCALE_META } from './src/i18n/locales.ts';
+import { PUBLISHED_LOCALES as LOCALES, LOCALE_META } from './src/i18n/locales.ts';
 
 const SITE = 'https://fitmyframes.com';
 

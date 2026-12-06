@@ -6,7 +6,7 @@
  * Changing a slug changes a public URL: add a redirect in public/_redirects when you do.
  */
 import { SHAPES as SHAPE_IDS, type FaceShape } from '../lib/measure/faceShape';
-import { DEFAULT_LOCALE, LOCALES, type Locale } from './locales';
+import { DEFAULT_LOCALE, LOCALES, PUBLISHED_LOCALES, type Locale } from './locales';
 
 export type ShapeId = FaceShape;
 
@@ -269,11 +269,11 @@ export function routeForPath(path: string): { id: RouteId; lang: Locale } | null
   return BY_PATH.get(clean.endsWith('/') ? clean : `${clean}/`) ?? null;
 }
 
-/** All language versions of a page, or only English for English-only pages. */
+/** All published language versions of a page, or only English for English-only pages. */
 export function alternatesFor(path: string): { lang: Locale; path: string }[] {
   const r = routeForPath(path);
   if (!r) return [{ lang: DEFAULT_LOCALE, path }];
-  return LOCALES.map((lang) => ({ lang, path: routePath(r.id, lang) }));
+  return PUBLISHED_LOCALES.map((lang) => ({ lang, path: routePath(r.id, lang) }));
 }
 
 /**
@@ -287,10 +287,10 @@ export function localizeHref(href: string, lang: Locale): string {
   return r ? routePath(r.id, lang) + m[2] : href;
 }
 
-/** Localized routes only (everything except English), for getStaticPaths. */
+/** Published localized routes (everything except English), for getStaticPaths. */
 export function localizedRoutes(): { id: RouteId; lang: Exclude<Locale, 'en'>; path: string }[] {
   const out: { id: RouteId; lang: Exclude<Locale, 'en'>; path: string }[] = [];
-  for (const lang of LOCALES) {
+  for (const lang of PUBLISHED_LOCALES) {
     if (lang === 'en') continue;
     for (const id of ROUTE_IDS) out.push({ id, lang, path: routePath(id, lang) });
   }

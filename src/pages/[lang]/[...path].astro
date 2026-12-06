@@ -1,6 +1,6 @@
 ---
 /**
- * Every translated page (es, pt, de, fr, ja). URLs come from src/i18n/routes.ts; each route id
+ * Every translated page in a published language (see PUBLISHED_LOCALES). URLs come from src/i18n/routes.ts; each route id
  * renders the same view as its English page, which reads the language from Astro.currentLocale.
  */
 import ToolPage from '../../views/ToolPage.astro';
@@ -13,11 +13,7 @@ import { localizedRoutes, type RouteId } from '../../i18n/routes';
 import type { FaceShape } from '../../lib/measure/faceShape';
 
 export function getStaticPaths() {
-  // TEMP(i18n): build only these languages while translations are written.
-  const only = (import.meta.env.FMF_LANGS ?? '').split(',').filter(Boolean);
-  return localizedRoutes()
-    .filter((r) => !only.length || only.includes(r.lang))
-    .map((r) => ({
+  return localizedRoutes().map((r) => ({
     params: { lang: r.lang, path: r.path.slice(r.lang.length + 2, -1) || undefined },
     props: { id: r.id },
   }));
