@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { allRoutes } from '../lib/seo/routes';
 import { site } from '../config/site';
+import { PUBLISHED_LOCALES, LOCALE_META } from '../i18n/locales';
 
 export const GET: APIRoute = async () => {
   const routes = await allRoutes();
@@ -37,6 +38,10 @@ ${section('data')}
 
 ## About and policies
 ${section('legal')}
+
+## Other languages and full text
+- Full text of every page (English): ${site.url}/llms-full.txt
+${PUBLISHED_LOCALES.filter((l) => l !== 'en').map((l) => `- ${LOCALE_META[l].name}: ${site.url}/${l}/llms.txt`).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

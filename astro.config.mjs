@@ -41,6 +41,11 @@ export default defineConfig({
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
+        // Ads (off; see README "Enabling ads"). When src/config/ads.ts is switched on, add the
+        // provider's domains here and to scriptDirective.resources, e.g. for AdSense:
+        //   script: https://pagead2.googlesyndication.com https://*.adtrafficquality.google
+        //   frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com
+        //   img-src/connect-src: https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google
       ],
       scriptDirective: {
         // 'wasm-unsafe-eval' is required by the MediaPipe WebAssembly runtime.

@@ -593,5 +593,19 @@
   "cs.adsOff": "We do not show ads at the moment. If that changes, ads will only load if you allow this.",
   "cs.save": "Save my choices",
   "c.consentSaved": "Saved. You can change this at any time.",
-  "ad.label": "Advertisement"
+  "ad.label": "Advertisement",
+  "nf.title": "We can’t find that page",
+  "nf.lead": "It may have moved. Search for it below or start with one of the popular tools.",
+  "nf.search": "Search FitMyFrames",
+  "nf.none": "No matching pages. Try a shorter word, or use one of the tools below.",
+  "nf.home": "Free fit scan",
+  "nf.face-shape-detector": "Face shape detector",
+  "nf.pd-meter": "PD meter",
+  "nf.glasses-size-calculator": "Glasses size calculator",
+  "nf.frames": "Frames in your size",
+  "nf.try-on": "Virtual try-on",
+  "err.title": "Something went wrong",
+  "err.lead": "Please reload the page or try again in a minute. Your Fit Profile is stored on your device and is not affected.",
+  "err.home": "Back to the fit scan",
+  "cam.offline": "You seem to be offline. Pages you have opened before still work; tools need a connection the first time they load."
 }

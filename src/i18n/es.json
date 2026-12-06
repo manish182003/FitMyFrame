@@ -593,5 +593,19 @@
   "cs.adsOff": "Ahora mismo no mostramos anuncios. Si eso cambia, solo se cargarán si lo permites aquí.",
   "cs.save": "Guardar mis preferencias",
   "c.consentSaved": "Guardado. Puedes cambiarlo cuando quieras.",
-  "ad.label": "Publicidad"
+  "ad.label": "Publicidad",
+  "nf.title": "No encontramos esa página",
+  "nf.lead": "Puede que se haya movido. Búscala abajo o empieza por una de las herramientas más usadas.",
+  "nf.search": "Buscar en FitMyFrames",
+  "nf.none": "No hay páginas que coincidan. Prueba con una palabra más corta o usa una de estas herramientas.",
+  "nf.home": "Escáner gratuito",
+  "nf.face-shape-detector": "Detector de forma de cara",
+  "nf.pd-meter": "Medidor de distancia pupilar",
+  "nf.glasses-size-calculator": "Calculadora de talla de gafas",
+  "nf.frames": "Monturas a tu medida",
+  "nf.try-on": "Probador de gafas virtual",
+  "err.title": "Algo ha fallado",
+  "err.lead": "Recarga la página o vuelve a intentarlo en un minuto. Tu perfil de ajuste está guardado en tu dispositivo y no se ha visto afectado.",
+  "err.home": "Volver al escáner",
+  "cam.offline": "Parece que no tienes conexión. Las páginas que ya abriste siguen funcionando; las herramientas necesitan conexión la primera vez que se cargan."
 }

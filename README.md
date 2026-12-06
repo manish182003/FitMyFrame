@@ -9,7 +9,7 @@ earns money through affiliate links to glasses stores, shown in a "frames in you
 
 - Stack: Astro 7 (static output), strict TypeScript, Tailwind CSS v4, vanilla TypeScript
   islands, MediaPipe Face Landmarker (served from `/public`), content collections.
-- Hosting target: Cloudflare Pages (`public/_headers` handles security, caching and noindex on
+- Hosting target: Cloudflare Workers static assets (`public/_headers` handles security, caching and noindex on
   `*.pages.dev`).
 - Quality: ESLint, Prettier, Vitest (measurement maths), Playwright (end-to-end smoke tests),
   and a Lighthouse script.
@@ -44,24 +44,18 @@ Browsers only allow camera access on `localhost` or HTTPS. To test on a phone, r
 | `npm run lint` / `npm run format` | ESLint / Prettier                                                                                                                                                                                                  |
 | `npm run lighthouse`              | Serves the existing `dist/` (build first) and saves Lighthouse reports to `docs/lighthouse/`                                                                                                                       |
 | `node scripts/audit-site.mjs`     | Full-site audit: sideways scroll, alt text, tap targets, console errors, broken links. Needs `npx astro preview --port 4323` running.                                                                              |
-| `npm run deploy`                  | Builds, then runs `wrangler pages deploy`. **Do not run until launch sign-off.**                                                                                                                                   |
+| `npm run seo:audit`               | Static SEO audit of `dist/`: links, titles, H1, canonical, hreflang, JSON-LD, sitemap, internal links. Writes `docs/seo-audit-data.json`.                                                                           |
+| `npm run deploy:dry`              | Builds and runs `wrangler deploy --dry-run` (checks `wrangler.jsonc`, uploads nothing)                                                                                                                             |
+| `npm run deploy`                  | Builds, then `wrangler deploy` to Cloudflare Workers. **Do not run until launch sign-off.**                                                                                                                         |
+| `npm run indexnow`                | Pings IndexNow (Bing, Yandex, …) with every sitemap URL. Run after a deploy.                                                                                                                                       |
 
 ## Deploy (when approved)
 
-The site has **not** been deployed. When you are ready:
-
-1. Create a Cloudflare account and a Pages project named `fitmyframes`. This needs an account
-   but is free. The site will also be reachable on `fitmyframes.pages.dev`, which
-   `_headers` marks as noindex.
-2. Run `npx wrangler login` once, then `npm run deploy`. Alternatively, connect the Git repo in
-   the Cloudflare dashboard with build command `npm run build`, output directory `dist`, and
-   environment variable `NODE_VERSION=24`.
-3. Add the custom domain `fitmyframes.com` (and `www`, redirecting to the apex) in
-   Pages → Custom domains.
-4. Set `PUBLIC_GA_ID` under Pages → Settings → Environment variables (Production), then
-   redeploy. `PUBLIC_*` values are baked in at build time.
-
-Follow `docs/launch-checklist.md` for everything around launch.
+The site has **not** been deployed. It is set up for **Cloudflare Workers with static assets**
+(`wrangler.jsonc`): no server code, free tier, custom domain on the apex, no `*.workers.dev` or
+preview URLs. The full step-by-step guide – build settings, domain and www redirect, email
+routing, Search Console, Bing/IndexNow and GA4 – is in [`docs/DEPLOY.md`](docs/DEPLOY.md).
+Launch tasks for day 1, week 1 and month 1 are in `docs/launch-checklist.md`.
 
 ## Environment variables
 
@@ -93,7 +87,7 @@ src/
   lib/seo/                meta, JSON-LD builders, OG image renderer, route list
   components/ layouts/ pages/
 public/
-  _headers robots.txt ads.txt site.webmanifest
+  _headers robots.txt site.webmanifest   (ads.txt, llms.txt, sitemaps are generated)
   models/face_landmarker.task   (wasm/ is copied in at install)
 docs/                     decisions, content brief, frames feed, launch checklist, Lighthouse
 tests/unit tests/e2e
@@ -119,23 +113,47 @@ To add a medical reviewer, fill in `reviewer` in `src/config/site.ts` (real, con
 licensed person only). The "Medical review: pending" line and the reviewer schema then update
 automatically.
 
-## Adding a language (Phase 3)
+## Languages
 
-The structure is ready, but only English exists today.
+English (no prefix) and Spanish (`/es/`) are published. Portuguese (Brazil), German, French and
+Japanese have their URL slugs ready in `src/i18n/routes.ts` but are switched off.
 
-1. In `astro.config.mjs` → `i18n.locales`, add the code, for example `'es'`. Keep
-   `prefixDefaultLocale: false` so English URLs stay as they are.
-2. In `src/i18n/index.ts`, add the locale to `LOCALES`. Create `src/i18n/es.ts` exporting the
-   same keys as `en.ts`. TypeScript flags any missing key.
-3. Content: add `src/content/pages/es/*.md` and `src/content/face-shapes/es/*.mdx` with
-   `lang: es`. The `pages` loader already globs subfolders, but the face shape loader only
-   matches top-level files, so widen its pattern to `**/*.{md,mdx}`.
-4. Pages: add `src/pages/es/…` routes that call the same layouts with the Spanish entries, or
-   use one `[...locale]` route. Use `localizePath()` and `t()` for links and UI strings.
-5. SEO: add `hreflang` alternates in `src/components/layout/SEO.astro` and the sitemap
-   integration's `i18n` option. Translate `llms.txt` only if you want a localized summary.
-6. Tool text in `src/scripts/render.ts` is English today. Route those strings through `t()`
-   as part of the same step.
+- UI strings: `src/i18n/{lang}.json` (typed by `en.json`; `tests/unit/i18n.test.ts` checks keys and
+  `{placeholders}` for every published language).
+- Page content: `src/content/i18n/{pages,face-shapes,best-glasses}/{lang}/`. Guides and the
+  hairstyle/beard pages stay English-only and are marked "(English)" in other languages.
+- URLs: `src/i18n/routes.ts` (ASCII slugs per language). Every translated page renders the same
+  view as English (`src/views/`), through `src/pages/[lang]/[...path].astro`.
+- To switch a language on: fill its JSON dictionary and its 28 content files, then add it to
+  `PUBLISHED_LOCALES` in `src/i18n/locales.ts`. Switcher, hreflang, sitemap, llms.txt and the
+  404 page follow automatically. Keywords: `docs/i18n-keywords.md`.
+- Medical and legal text must keep the English meaning. Have a native speaker review a language
+  before you scale its content.
+
+## Enabling ads
+
+Ads are built but **off**. Placements exist only on content pages (after the intro, mid-article,
+end of article, desktop sidebar), never on camera tools, above a tool or in the try-on. Space is
+reserved so nothing shifts, and ad code loads only after a visitor grants `ad_storage` in the
+cookie settings (Consent Mode v2).
+
+**AdSense**
+
+1. Get approved in AdSense (needs an account and a live site with content).
+2. In `src/config/ads.ts` set `enabled: true`, `provider: 'adsense'`, `publisherId: 'pub-…'` and
+   the ad-unit slot IDs per placement.
+3. Add the AdSense domains listed in the comment in `astro.config.mjs` (`security.csp`) to the
+   CSP. Without this, the browser blocks the ads.
+4. Build: `/ads.txt` is generated from the config (it is empty while ads are off).
+5. AdSense requires a certified consent platform (CMP) for EEA/UK/CH visitors. Our own banner
+   handles Consent Mode v2, but Google requires a Google-certified CMP for personalized ads in
+   those regions: add one (for example Google's own Privacy & messaging) before turning on ads there.
+6. Update the privacy policy's cookie section (all languages) to name the ad partner.
+
+**Ezoic / Mediavine** – set `provider` and `publisherId`, add their script domains to the CSP,
+and redirect `/ads.txt` to their managed file with a `public/_redirects` line such as
+`/ads.txt https://srv.adstxtmanager.com/19390/fitmyframes.com 301` (use the URL they give you),
+then delete `src/pages/ads.txt.ts`.
 
 ## GA4 and DebugView
 

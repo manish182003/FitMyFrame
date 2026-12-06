@@ -100,3 +100,12 @@ Los números de la varilla de tus gafas actuales (por ejemplo 52-18-140) son la 
 ## ¿Seguro que tu cara es cuadrada?
 
 El [detector de forma de cara](/es/detector-forma-de-cara/) mide tu cara en tu dispositivo y muestra las proporciones del resultado. La [guía completa de la cara cuadrada](/es/forma-de-la-cara/cuadrada/) incluye peinados, barba y maquillaje, y el [buscador de monturas](/es/monturas-a-tu-medida/) filtra por tu talla.
+
+## Gafas para otras formas de cara
+
+- [Gafas para cara ovalada](/es/gafas-para-cara-ovalada/)
+- [Gafas para cara redonda](/es/gafas-para-cara-redonda/)
+- [Gafas para cara alargada](/es/gafas-para-cara-alargada/)
+- [Gafas para cara de corazón](/es/gafas-para-cara-corazon/)
+- [Gafas para cara de diamante](/es/gafas-para-cara-diamante/)
+- [Gafas para cara triangular](/es/gafas-para-cara-triangular/)

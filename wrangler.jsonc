@@ -1,0 +1,18 @@
+// Cloudflare Workers – static assets only (no Worker script). See docs/DEPLOY.md.
+// Nothing here deploys by itself: run `npm run deploy` only after the launch checklist is done.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fitmyframes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /pd-meter → /pd-meter/ (matches trailingSlash: 'always'); unknown URLs get dist/404.html with status 404.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Only the real domain serves the site: no *.workers.dev URL and no preview URLs to index.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "fitmyframes.com", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

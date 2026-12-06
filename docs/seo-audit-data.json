@@ -1,0 +1,694 @@
+{
+  "generated": "2026-12-06T05:19:19.133Z",
+  "htmlFiles": 117,
+  "indexable": 96,
+  "byLang": {
+    "en": 68,
+    "es": 28
+  },
+  "sitemapUrls": 96,
+  "errors": [],
+  "warnings": [
+    "/cookie-settings/: only 1 in-content links point here (nav/footer excluded)",
+    "/embed/: only 0 in-content links point here (nav/footer excluded)",
+    "/es/configuracion-cookies/: only 1 in-content links point here (nav/footer excluded)",
+    "/es/terminos/: only 0 in-content links point here (nav/footer excluded)",
+    "/guides/2/: only 1 in-content links point here (nav/footer excluded)",
+    "/how-it-works/: only 2 in-content links point here (nav/footer excluded)",
+    "/terms/: only 0 in-content links point here (nav/footer excluded)"
+  ],
+  "links": [
+    {
+      "url": "/guides/2/",
+      "in": 1,
+      "out": 38,
+      "inContent": 1,
+      "outContent": 11
+    },
+    {
+      "url": "/beard-styles-for-oval-face/",
+      "in": 3,
+      "out": 32,
+      "inContent": 3,
+      "outContent": 7
+    },
+    {
+      "url": "/beard-styles-for-round-face/",
+      "in": 3,
+      "out": 32,
+      "inContent": 3,
+      "outContent": 8
+    },
+    {
+      "url": "/beard-styles-for-diamond-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/beard-styles-for-heart-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/beard-styles-for-oblong-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/beard-styles-for-square-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/beard-styles-for-triangle-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/best-glasses-for-diamond-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 3,
+      "outContent": 13
+    },
+    {
+      "url": "/best-glasses-for-heart-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 3,
+      "outContent": 13
+    },
+    {
+      "url": "/best-glasses-for-oval-face/",
+      "in": 4,
+      "out": 31,
+      "inContent": 3,
+      "outContent": 12
+    },
+    {
+      "url": "/best-glasses-for-triangle-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 3,
+      "outContent": 13
+    },
+    {
+      "url": "/guides/home-try-on-vs-virtual-vs-in-store/",
+      "in": 4,
+      "out": 34,
+      "inContent": 4,
+      "outContent": 9
+    },
+    {
+      "url": "/hairstyles-for-diamond-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/hairstyles-for-heart-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/hairstyles-for-oblong-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 7
+    },
+    {
+      "url": "/hairstyles-for-oval-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 7
+    },
+    {
+      "url": "/hairstyles-for-round-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/hairstyles-for-square-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/hairstyles-for-triangle-face/",
+      "in": 4,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 8
+    },
+    {
+      "url": "/best-glasses-for-oblong-face/",
+      "in": 5,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 13
+    },
+    {
+      "url": "/best-glasses-for-square-face/",
+      "in": 5,
+      "out": 32,
+      "inContent": 4,
+      "outContent": 13
+    },
+    {
+      "url": "/guides/glasses-for-small-faces-and-kids/",
+      "in": 5,
+      "out": 34,
+      "inContent": 5,
+      "outContent": 9
+    },
+    {
+      "url": "/guides/how-to-buy-glasses-online-right-size/",
+      "in": 5,
+      "out": 35,
+      "inContent": 5,
+      "outContent": 14
+    },
+    {
+      "url": "/best-glasses-for-round-face/",
+      "in": 6,
+      "out": 31,
+      "inContent": 5,
+      "outContent": 12
+    },
+    {
+      "url": "/guides/category/face-shape/",
+      "in": 6,
+      "out": 33,
+      "inContent": 5,
+      "outContent": 6
+    },
+    {
+      "url": "/guides/glasses-for-wide-or-narrow-face/",
+      "in": 6,
+      "out": 36,
+      "inContent": 6,
+      "outContent": 13
+    },
+    {
+      "url": "/guides/what-the-numbers-on-glasses-mean/",
+      "in": 6,
+      "out": 34,
+      "inContent": 6,
+      "outContent": 8
+    },
+    {
+      "url": "/guides/why-online-pd-tools-can-be-off/",
+      "in": 6,
+      "out": 33,
+      "inContent": 6,
+      "outContent": 9
+    },
+    {
+      "url": "/guides/blue-light-glasses-research/",
+      "in": 7,
+      "out": 35,
+      "inContent": 7,
+      "outContent": 9
+    },
+    {
+      "url": "/guides/how-to-tell-if-glasses-fit/",
+      "in": 7,
+      "out": 35,
+      "inContent": 7,
+      "outContent": 11
+    },
+    {
+      "url": "/guides/optometrist-wont-give-pd/",
+      "in": 7,
+      "out": 34,
+      "inContent": 7,
+      "outContent": 10
+    },
+    {
+      "url": "/es/gafas-para-cara-alargada/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/gafas-para-cara-corazon/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/gafas-para-cara-cuadrada/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/gafas-para-cara-diamante/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/gafas-para-cara-ovalada/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/gafas-para-cara-redonda/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/gafas-para-cara-triangular/",
+      "in": 8,
+      "out": 36,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/guides/category/buying-online/",
+      "in": 8,
+      "out": 35,
+      "inContent": 5,
+      "outContent": 8
+    },
+    {
+      "url": "/near-pd-for-reading-glasses/",
+      "in": 8,
+      "out": 33,
+      "inContent": 8,
+      "outContent": 8
+    },
+    {
+      "url": "/pd-for-progressive-lenses/",
+      "in": 8,
+      "out": 33,
+      "inContent": 8,
+      "outContent": 10
+    },
+    {
+      "url": "/guides/category/frame-fit/",
+      "in": 9,
+      "out": 36,
+      "inContent": 5,
+      "outContent": 9
+    },
+    {
+      "url": "/dual-pd-vs-single-pd/",
+      "in": 11,
+      "out": 34,
+      "inContent": 11,
+      "outContent": 9
+    },
+    {
+      "url": "/guides/category/pd-prescription/",
+      "in": 11,
+      "out": 37,
+      "inContent": 5,
+      "outContent": 11
+    },
+    {
+      "url": "/guides/face-shape-myths/",
+      "in": 18,
+      "out": 34,
+      "inContent": 18,
+      "outContent": 10
+    },
+    {
+      "url": "/es/aviso-medico/",
+      "in": 28,
+      "out": 29,
+      "inContent": 8,
+      "outContent": 7
+    },
+    {
+      "url": "/es/calculadora-talla-gafas/",
+      "in": 28,
+      "out": 29,
+      "inContent": 27,
+      "outContent": 8
+    },
+    {
+      "url": "/es/configuracion-cookies/",
+      "in": 28,
+      "out": 29,
+      "inContent": 1,
+      "outContent": 8
+    },
+    {
+      "url": "/es/detector-forma-de-cara/",
+      "in": 28,
+      "out": 29,
+      "inContent": 27,
+      "outContent": 17
+    },
+    {
+      "url": "/es/distancia-pupilar-media/",
+      "in": 28,
+      "out": 29,
+      "inContent": 3,
+      "outContent": 7
+    },
+    {
+      "url": "/es/divulgacion-afiliados/",
+      "in": 28,
+      "out": 29,
+      "inContent": 19,
+      "outContent": 8
+    },
+    {
+      "url": "/es/forma-de-la-cara/alargada/",
+      "in": 28,
+      "out": 32,
+      "inContent": 6,
+      "outContent": 15
+    },
+    {
+      "url": "/es/forma-de-la-cara/corazon/",
+      "in": 28,
+      "out": 32,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/forma-de-la-cara/cuadrada/",
+      "in": 28,
+      "out": 32,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/forma-de-la-cara/diamante/",
+      "in": 28,
+      "out": 32,
+      "inContent": 5,
+      "outContent": 15
+    },
+    {
+      "url": "/es/forma-de-la-cara/ovalada/",
+      "in": 28,
+      "out": 32,
+      "inContent": 8,
+      "outContent": 15
+    },
+    {
+      "url": "/es/forma-de-la-cara/redonda/",
+      "in": 28,
+      "out": 32,
+      "inContent": 7,
+      "outContent": 15
+    },
+    {
+      "url": "/es/forma-de-la-cara/triangular/",
+      "in": 28,
+      "out": 32,
+      "inContent": 5,
+      "outContent": 15
+    },
+    {
+      "url": "/es/",
+      "in": 28,
+      "out": 29,
+      "inContent": 27,
+      "outContent": 15
+    },
+    {
+      "url": "/es/medir-distancia-pupilar/",
+      "in": 28,
+      "out": 29,
+      "inContent": 27,
+      "outContent": 9
+    },
+    {
+      "url": "/es/monturas-a-tu-medida/",
+      "in": 28,
+      "out": 29,
+      "inContent": 27,
+      "outContent": 9
+    },
+    {
+      "url": "/es/privacidad/",
+      "in": 28,
+      "out": 29,
+      "inContent": 6,
+      "outContent": 10
+    },
+    {
+      "url": "/es/probador-gafas-virtual/",
+      "in": 28,
+      "out": 29,
+      "inContent": 21,
+      "outContent": 11
+    },
+    {
+      "url": "/es/regla-distancia-pupilar/",
+      "in": 28,
+      "out": 29,
+      "inContent": 13,
+      "outContent": 10
+    },
+    {
+      "url": "/es/tabla-formas-de-cara/",
+      "in": 28,
+      "out": 29,
+      "inContent": 11,
+      "outContent": 15
+    },
+    {
+      "url": "/es/terminos/",
+      "in": 28,
+      "out": 29,
+      "inContent": 0,
+      "outContent": 11
+    },
+    {
+      "url": "/average-pupillary-distance/",
+      "in": 70,
+      "out": 29,
+      "inContent": 7,
+      "outContent": 7
+    },
+    {
+      "url": "/cookie-settings/",
+      "in": 70,
+      "out": 29,
+      "inContent": 1,
+      "outContent": 8
+    },
+    {
+      "url": "/face-shape-chart/",
+      "in": 70,
+      "out": 29,
+      "inContent": 13,
+      "outContent": 15
+    },
+    {
+      "url": "/face-shape-detector/",
+      "in": 70,
+      "out": 29,
+      "inContent": 49,
+      "outContent": 17
+    },
+    {
+      "url": "/face-shapes/diamond/",
+      "in": 70,
+      "out": 32,
+      "inContent": 8,
+      "outContent": 14
+    },
+    {
+      "url": "/face-shapes/heart/",
+      "in": 70,
+      "out": 32,
+      "inContent": 10,
+      "outContent": 14
+    },
+    {
+      "url": "/face-shapes/oblong/",
+      "in": 70,
+      "out": 32,
+      "inContent": 10,
+      "outContent": 14
+    },
+    {
+      "url": "/face-shapes/oval/",
+      "in": 70,
+      "out": 32,
+      "inContent": 14,
+      "outContent": 15
+    },
+    {
+      "url": "/face-shapes/round/",
+      "in": 70,
+      "out": 32,
+      "inContent": 12,
+      "outContent": 14
+    },
+    {
+      "url": "/face-shapes/square/",
+      "in": 70,
+      "out": 32,
+      "inContent": 13,
+      "outContent": 14
+    },
+    {
+      "url": "/face-shapes/triangle/",
+      "in": 70,
+      "out": 32,
+      "inContent": 7,
+      "outContent": 14
+    },
+    {
+      "url": "/frames/",
+      "in": 70,
+      "out": 29,
+      "inContent": 39,
+      "outContent": 9
+    },
+    {
+      "url": "/",
+      "in": 70,
+      "out": 29,
+      "inContent": 50,
+      "outContent": 15
+    },
+    {
+      "url": "/medical-disclaimer/",
+      "in": 70,
+      "out": 29,
+      "inContent": 12,
+      "outContent": 7
+    },
+    {
+      "url": "/pd-ruler/",
+      "in": 70,
+      "out": 29,
+      "inContent": 20,
+      "outContent": 10
+    },
+    {
+      "url": "/terms/",
+      "in": 70,
+      "out": 29,
+      "inContent": 0,
+      "outContent": 11
+    },
+    {
+      "url": "/try-on/",
+      "in": 70,
+      "out": 29,
+      "inContent": 35,
+      "outContent": 11
+    },
+    {
+      "url": "/glasses-size-calculator/",
+      "in": 71,
+      "out": 29,
+      "inContent": 41,
+      "outContent": 8
+    },
+    {
+      "url": "/pd-meter/",
+      "in": 71,
+      "out": 29,
+      "inContent": 44,
+      "outContent": 9
+    },
+    {
+      "url": "/privacy/",
+      "in": 71,
+      "out": 29,
+      "inContent": 10,
+      "outContent": 12
+    },
+    {
+      "url": "/affiliate-disclosure/",
+      "in": 88,
+      "out": 29,
+      "inContent": 20,
+      "outContent": 8
+    },
+    {
+      "url": "/about/",
+      "in": 97,
+      "out": 28,
+      "inContent": 89,
+      "outContent": 13
+    },
+    {
+      "url": "/contact/",
+      "in": 97,
+      "out": 28,
+      "inContent": 17,
+      "outContent": 8
+    },
+    {
+      "url": "/embed/",
+      "in": 97,
+      "out": 29,
+      "inContent": 0,
+      "outContent": 11
+    },
+    {
+      "url": "/glasses-to-contacts-calculator/",
+      "in": 97,
+      "out": 28,
+      "inContent": 5,
+      "outContent": 9
+    },
+    {
+      "url": "/guides/",
+      "in": 97,
+      "out": 41,
+      "inContent": 5,
+      "outContent": 15
+    },
+    {
+      "url": "/how-it-works/",
+      "in": 97,
+      "out": 30,
+      "inContent": 2,
+      "outContent": 14
+    },
+    {
+      "url": "/how-to-measure-pd-at-home/",
+      "in": 97,
+      "out": 34,
+      "inContent": 8,
+      "outContent": 10
+    },
+    {
+      "url": "/how-to-read-glasses-prescription/",
+      "in": 97,
+      "out": 29,
+      "inContent": 10,
+      "outContent": 10
+    }
+  ]
+}

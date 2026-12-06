@@ -1,6 +1,9 @@
 /** Every indexable page with its OG title – used by OG image generation and llms.txt. */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { GUIDE_CATEGORIES, SHAPE_IDS } from '../../content.config';
+import { bestGlassesEntry, faceShapeEntry, pageEntry } from '../content';
+import { localizedRoutes } from '../../i18n/routes';
+import type { Locale } from '../../i18n/locales';
 
 /** URL of a hairstyle or beard page. */
 export const styleGuidePath = (e: CollectionEntry<'styleGuides'>): string =>
@@ -87,5 +90,23 @@ export async function allRoutes(): Promise<RouteInfo[]> {
       description: 'Guides from FitMyFrames',
       kind: 'hub',
     });
+  return out;
+}
+
+/** Translated pages of one language with their localized titles (for llms.txt and the 404 search). */
+export async function localizedRouteInfo(lang: Exclude<Locale, 'en'>): Promise<RouteInfo[]> {
+  const out: RouteInfo[] = [];
+  for (const r of localizedRoutes().filter((x) => x.lang === lang)) {
+    const id = String(r.id);
+    const e = id.startsWith('face-shape:')
+      ? await faceShapeEntry(id.slice(11), lang)
+      : id.startsWith('best-glasses:')
+        ? await bestGlassesEntry(id.slice(13), lang)
+        : await pageEntry(id, lang);
+    const kind: RouteInfo['kind'] = id.includes(':')
+      ? 'guide'
+      : (PAGE_PATHS[id]?.kind ?? (id === 'cookie-settings' ? 'legal' : 'tool'));
+    out.push({ path: r.path, title: e.data.h1, description: e.data.description, kind });
+  }
   return out;
 }

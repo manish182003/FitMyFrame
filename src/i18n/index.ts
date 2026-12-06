@@ -11,7 +11,7 @@ import fr from './fr.json';
 import ja from './ja.json';
 import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from './locales';
 
-export { LOCALES, DEFAULT_LOCALE, LOCALE_META, formatDate, isLocale, type Locale } from './locales';
+export { LOCALES, PUBLISHED_LOCALES, DEFAULT_LOCALE, LOCALE_META, formatDate, isLocale, isPublished, type Locale } from './locales';
 export type UiKey = keyof typeof en;
 export type Vars = Record<string, string | number>;
 

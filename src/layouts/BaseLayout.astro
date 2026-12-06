@@ -54,3 +54,8 @@ const ld = [organization(), website(), allCrumbs.length ? breadcrumbList(allCrum
     <ConsentBanner />
   </body>
 </html>
+
+<script>
+  import { installErrorLogging } from '../lib/monitoring/errors';
+  installErrorLogging();
+</script>

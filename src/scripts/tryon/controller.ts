@@ -623,7 +623,9 @@ export function initTryOn(root: HTMLElement): void {
     setLoading(null);
     const e = err instanceof CameraError ? err : mapCameraError(err);
     const key: UiKey =
-      (err as Error)?.message === 'model'
+      typeof navigator !== 'undefined' && navigator.onLine === false
+        ? 'cam.offline'
+        : (err as Error)?.message === 'model'
         ? 'cam.modelError'
         : e.code === 'denied'
           ? 'cam.denied'

@@ -1,50 +1,130 @@
 ---
+/**
+ * 404 for every language. Cloudflare serves this file for any unknown URL, so it carries a
+ * client-side search over all page titles (no server, no third-party search) and switches its
+ * own text to the visitor's language from the URL prefix (/es/…).
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { allRoutes, localizedRouteInfo } from '../lib/seo/routes';
+import { PUBLISHED_LOCALES, t, type Locale } from '../i18n';
+import { routePath, type RouteId } from '../i18n/routes';
+
+const langs = PUBLISHED_LOCALES.filter((l): l is Exclude<Locale, 'en'> => l !== 'en');
+const index = [
+  ...(await allRoutes()).map((r) => ({ ...r, lang: 'en' as Locale })),
+  ...(await Promise.all(langs.map(async (l) => (await localizedRouteInfo(l)).map((r) => ({ ...r, lang: l as Locale }))))).flat(),
+];
+const POPULAR: RouteId[] = ['home', 'face-shape-detector', 'pd-meter', 'glasses-size-calculator', 'frames', 'try-on'];
+const TEXT = Object.fromEntries(
+  ['en', ...langs].map((l) => [
+    l,
+    {
+      title: t('nf.title', l as Locale),
+      lead: t('nf.lead', l as Locale),
+      search: t('nf.search', l as Locale),
+      none: t('nf.none', l as Locale),
+      popular: POPULAR.map((id) => ({ href: routePath(id, l as Locale), label: t(`nf.${id}` as 'nf.home', l as Locale) })),
+    },
+  ]),
+);
+const en = TEXT.en!;
 ---
 
-<BaseLayout
-  title="Page not found | FitMyFrames"
-  description="This page doesn’t exist. Try the free fit scan, face shape detector or PD meter."
-  path="/404/"
-  noindex
->
-  <div class="container-page mx-auto max-w-2xl py-24 text-center">
+<BaseLayout title="Page not found | FitMyFrames" description={en.lead} path="/404/" noindex>
+  <div class="container-page mx-auto max-w-2xl py-20 text-center" data-nf>
     <p class="eyebrow">404</p>
-    <h1 class="mt-3 text-display-sm">We can’t find that page</h1>
-    <p class="mt-4 text-body">It may have moved. These are the most popular tools:</p>
-    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-      <li>
-        <a
-          class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
-          href="/"
-        >
-          Free fit scan
-        </a>
-      </li>
-      <li>
-        <a
-          class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
-          href="/face-shape-detector/"
-        >
-          Face shape detector
-        </a>
-      </li>
-      <li>
-        <a
-          class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
-          href="/pd-meter/"
-        >
-          PD meter
-        </a>
-      </li>
-      <li>
-        <a
-          class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
-          href="/frames/"
-        >
-          Frames in your size
-        </a>
-      </li>
+    <h1 class="mt-3 text-display-sm" data-nf-text="title">{en.title}</h1>
+    <p class="mt-4 text-body" data-nf-text="lead">{en.lead}</p>
+
+    <form class="mt-8 text-left" role="search" data-nf-form>
+      <label for="nf-q" class="text-sm font-medium text-ink" data-nf-text="search">{en.search}</label>
+      <input
+        id="nf-q"
+        type="search"
+        autocomplete="off"
+        class="mt-2 h-11 w-full rounded-md border border-hairline-strong bg-elevated px-3 text-ink"
+        data-nf-q
+      />
+    </form>
+    <ul class="mt-4 grid gap-2 text-left" data-nf-results aria-live="polite"></ul>
+    <p class="mt-3 hidden text-sm text-mute" data-nf-none data-nf-text="none">{en.none}</p>
+
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2" data-nf-popular>
+      {
+        en.popular.map((p) => (
+          <li>
+            <a
+              class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
+              href={p.href}
+            >
+              {p.label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
+  <script type="application/json" id="nf-data" set:html={JSON.stringify({ text: TEXT, index }).replace(/</g, '\\u003c')} />
 </BaseLayout>
+
+<script>
+  type Item = { path: string; title: string; description: string; lang: string };
+  type Text = { title: string; lead: string; search: string; none: string; popular: { href: string; label: string }[] };
+  const data = JSON.parse(document.getElementById('nf-data')?.textContent ?? '{}') as {
+    text: Record<string, Text>;
+    index: Item[];
+  };
+  const m = /^\/([a-z]{2})\//.exec(location.pathname);
+  const lang = m && data.text[m[1]!] ? m[1]! : 'en';
+  const tx = data.text[lang]!;
+  if (lang !== 'en') {
+    document.documentElement.lang = lang;
+    document.querySelectorAll<HTMLElement>('[data-nf-text]').forEach((el) => {
+      el.textContent = tx[el.dataset.nfText as 'title'];
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-nf-popular] a').forEach((a, i) => {
+      const p = tx.popular[i];
+      if (p) {
+        a.href = p.href;
+        a.textContent = p.label;
+      }
+    });
+  }
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const q = document.querySelector<HTMLInputElement>('[data-nf-q]')!;
+  const out = document.querySelector<HTMLUListElement>('[data-nf-results]')!;
+  const none = document.querySelector<HTMLElement>('[data-nf-none]')!;
+  // Prefill with words from the broken URL, e.g. /pd-meterr/ -> "pd meterr".
+  q.value = decodeURIComponent(location.pathname).replace(/^\/[a-z]{2}\//, '/').replace(/[/_-]+/g, ' ').trim();
+  const run = () => {
+    const words = norm(q.value).split(/\s+/).filter((w) => w.length > 1);
+    out.replaceChildren();
+    if (!words.length) return none.classList.add('hidden');
+    const hits = data.index
+      .map((it) => {
+        const hay = norm(`${it.title} ${it.description} ${it.path}`);
+        const score = words.filter((w) => hay.includes(w)).length + (it.lang === lang ? 0.5 : 0);
+        return { it, score };
+      })
+      .filter((h) => h.score >= 1)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+    none.classList.toggle('hidden', hits.length > 0);
+    for (const { it } of hits) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.path;
+      a.className = 'block rounded-md border border-hairline p-3 text-ink hover:border-hairline-strong';
+      a.textContent = it.title;
+      if (it.lang !== lang) a.hreflang = it.lang;
+      li.append(a);
+      out.append(li);
+    }
+  };
+  q.addEventListener('input', run);
+  document.querySelector('[data-nf-form]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    out.querySelector('a')?.focus();
+  });
+  run();
+</script>

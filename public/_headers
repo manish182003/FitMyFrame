@@ -1,5 +1,9 @@
-# Cloudflare Pages headers. CSP is emitted per page as a <meta> tag by Astro (security.csp).
+# Cloudflare Workers static assets (same syntax as Pages). Applies to every response from dist/.
+# The full Content-Security-Policy (script/style hashes, GA4 + Consent Mode domains) is emitted per
+# page as a <meta> tag by Astro (security.csp in astro.config.mjs). The header below adds the
+# directives a <meta> CSP cannot carry. Browsers enforce both policies together.
 /*
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
@@ -31,11 +35,15 @@
 # The embedding page must add allow="camera" to its iframe.
 /embed/pd-meter/*
   ! X-Frame-Options
-  Content-Security-Policy: frame-ancestors *
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors *; object-src 'none'; base-uri 'self'
   X-Robots-Tag: noindex
 
-# Never index preview / pages.dev hostnames (only the real domain is indexable)
-https://:project.pages.dev/*
+# Never index preview / workers.dev / pages.dev hostnames (only fitmyframes.com is indexable).
+# wrangler.jsonc turns workers.dev and preview URLs off; these rules cover them if switched on.
+https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
+https://:version-:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+https://:project.pages.dev/*
   X-Robots-Tag: noindex
