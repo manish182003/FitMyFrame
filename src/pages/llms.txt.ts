@@ -41,7 +41,9 @@ ${section('legal')}
 
 ## Other languages and full text
 - Full text of every page (English): ${site.url}/llms-full.txt
-${PUBLISHED_LOCALES.filter((l) => l !== 'en').map((l) => `- ${LOCALE_META[l].name}: ${site.url}/${l}/llms.txt`).join('\n')}
+${PUBLISHED_LOCALES.filter((l) => l !== 'en')
+  .map((l) => `- ${LOCALE_META[l].name}: ${site.url}/${l}/llms.txt`)
+  .join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

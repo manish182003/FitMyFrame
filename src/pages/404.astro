@@ -12,9 +12,20 @@ import { routePath, type RouteId } from '../i18n/routes';
 const langs = PUBLISHED_LOCALES.filter((l): l is Exclude<Locale, 'en'> => l !== 'en');
 const index = [
   ...(await allRoutes()).map((r) => ({ ...r, lang: 'en' as Locale })),
-  ...(await Promise.all(langs.map(async (l) => (await localizedRouteInfo(l)).map((r) => ({ ...r, lang: l as Locale }))))).flat(),
+  ...(
+    await Promise.all(
+      langs.map(async (l) => (await localizedRouteInfo(l)).map((r) => ({ ...r, lang: l as Locale }))),
+    )
+  ).flat(),
 ];
-const POPULAR: RouteId[] = ['home', 'face-shape-detector', 'pd-meter', 'glasses-size-calculator', 'frames', 'try-on'];
+const POPULAR: RouteId[] = [
+  'home',
+  'face-shape-detector',
+  'pd-meter',
+  'glasses-size-calculator',
+  'frames',
+  'try-on',
+];
 const TEXT = Object.fromEntries(
   ['en', ...langs].map((l) => [
     l,
@@ -23,7 +34,10 @@ const TEXT = Object.fromEntries(
       lead: t('nf.lead', l as Locale),
       search: t('nf.search', l as Locale),
       none: t('nf.none', l as Locale),
-      popular: POPULAR.map((id) => ({ href: routePath(id, l as Locale), label: t(`nf.${id}` as 'nf.home', l as Locale) })),
+      popular: POPULAR.map((id) => ({
+        href: routePath(id, l as Locale),
+        label: t(`nf.${id}` as 'nf.home', l as Locale),
+      })),
     },
   ]),
 );
@@ -33,11 +47,17 @@ const en = TEXT.en!;
 <BaseLayout title="Page not found | FitMyFrames" description={en.lead} path="/404/" noindex>
   <div class="container-page mx-auto max-w-2xl py-20 text-center" data-nf>
     <p class="eyebrow">404</p>
-    <h1 class="mt-3 text-display-sm" data-nf-text="title">{en.title}</h1>
-    <p class="mt-4 text-body" data-nf-text="lead">{en.lead}</p>
+    <h1 class="mt-3 text-display-sm" data-nf-text="title">
+      {en.title}
+    </h1>
+    <p class="mt-4 text-body" data-nf-text="lead">
+      {en.lead}
+    </p>
 
     <form class="mt-8 text-left" role="search" data-nf-form>
-      <label for="nf-q" class="text-sm font-medium text-ink" data-nf-text="search">{en.search}</label>
+      <label for="nf-q" class="text-sm font-medium text-ink" data-nf-text="search">
+        {en.search}
+      </label>
       <input
         id="nf-q"
         type="search"
@@ -47,29 +67,39 @@ const en = TEXT.en!;
       />
     </form>
     <ul class="mt-4 grid gap-2 text-left" data-nf-results aria-live="polite"></ul>
-    <p class="mt-3 hidden text-sm text-mute" data-nf-none data-nf-text="none">{en.none}</p>
+    <p class="mt-3 hidden text-sm text-mute" data-nf-none data-nf-text="none">
+      {en.none}
+    </p>
 
     <ul class="mt-8 grid gap-3 sm:grid-cols-2" data-nf-popular>
-      {
-        en.popular.map((p) => (
-          <li>
-            <a
-              class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
-              href={p.href}
-            >
-              {p.label}
-            </a>
-          </li>
-        ))
-      }
+      {en.popular.map((p) => (
+        <li>
+          <a
+            class="block rounded-md border border-hairline bg-elevated p-4 font-medium text-ink hover:border-hairline-strong"
+            href={p.href}
+          >
+            {p.label}
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
-  <script type="application/json" id="nf-data" set:html={JSON.stringify({ text: TEXT, index }).replace(/</g, '\\u003c')} />
+  <script
+    type="application/json"
+    id="nf-data"
+    set:html={JSON.stringify({ text: TEXT, index }).replace(/</g, '\\u003c')}
+  />
 </BaseLayout>
 
 <script>
   type Item = { path: string; title: string; description: string; lang: string };
-  type Text = { title: string; lead: string; search: string; none: string; popular: { href: string; label: string }[] };
+  type Text = {
+    title: string;
+    lead: string;
+    search: string;
+    none: string;
+    popular: { href: string; label: string }[];
+  };
   const data = JSON.parse(document.getElementById('nf-data')?.textContent ?? '{}') as {
     text: Record<string, Text>;
     index: Item[];
@@ -95,9 +125,14 @@ const en = TEXT.en!;
   const out = document.querySelector<HTMLUListElement>('[data-nf-results]')!;
   const none = document.querySelector<HTMLElement>('[data-nf-none]')!;
   // Prefill with words from the broken URL, e.g. /pd-meterr/ -> "pd meterr".
-  q.value = decodeURIComponent(location.pathname).replace(/^\/[a-z]{2}\//, '/').replace(/[/_-]+/g, ' ').trim();
+  q.value = decodeURIComponent(location.pathname)
+    .replace(/^\/[a-z]{2}\//, '/')
+    .replace(/[/_-]+/g, ' ')
+    .trim();
   const run = () => {
-    const words = norm(q.value).split(/\s+/).filter((w) => w.length > 1);
+    const words = norm(q.value)
+      .split(/\s+/)
+      .filter((w) => w.length > 1);
     out.replaceChildren();
     if (!words.length) return none.classList.add('hidden');
     const hits = data.index

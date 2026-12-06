@@ -19,7 +19,12 @@ const results = await Promise.all(
   [...urls.keys()].map(async (u) => {
     for (const method of ['HEAD', 'GET']) {
       try {
-        const r = await fetch(u, { method, redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
+        const r = await fetch(u, {
+          method,
+          redirect: 'follow',
+          headers: { 'User-Agent': UA },
+          signal: AbortSignal.timeout(20000),
+        });
         if (r.ok) return [u, 200];
         if (method === 'GET') return [u, r.status];
       } catch (e) {

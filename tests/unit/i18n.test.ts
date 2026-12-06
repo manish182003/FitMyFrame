@@ -5,13 +5,7 @@ import pt from '../../src/i18n/pt.json';
 import de from '../../src/i18n/de.json';
 import fr from '../../src/i18n/fr.json';
 import ja from '../../src/i18n/ja.json';
-import {
-  ROUTE_IDS,
-  alternatesFor,
-  localizeHref,
-  routeForPath,
-  routePath,
-} from '../../src/i18n/routes';
+import { ROUTE_IDS, alternatesFor, localizeHref, routeForPath, routePath } from '../../src/i18n/routes';
 import { LOCALES, PUBLISHED_LOCALES } from '../../src/i18n/locales';
 
 const all: Record<string, Record<string, string>> = { es, pt, de, fr, ja };

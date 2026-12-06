@@ -153,18 +153,18 @@ export class ScanController {
       typeof navigator !== 'undefined' && navigator.onLine === false
         ? 'cam.offline'
         : (err as Error)?.message === 'model'
-        ? 'cam.modelError'
-        : e.code === 'denied'
-          ? 'cam.denied'
-          : e.code === 'notfound'
-            ? 'cam.notfound'
-            : e.code === 'inuse'
-              ? 'cam.inuse'
-              : e.code === 'insecure'
-                ? 'cam.insecure'
-                : e.code === 'unsupported'
-                  ? 'cam.unsupported'
-                  : 'cam.error';
+          ? 'cam.modelError'
+          : e.code === 'denied'
+            ? 'cam.denied'
+            : e.code === 'notfound'
+              ? 'cam.notfound'
+              : e.code === 'inuse'
+                ? 'cam.inuse'
+                : e.code === 'insecure'
+                  ? 'cam.insecure'
+                  : e.code === 'unsupported'
+                    ? 'cam.unsupported'
+                    : 'cam.error';
     this.failWith(t(key));
   }
 

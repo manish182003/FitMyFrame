@@ -23,8 +23,19 @@ const urlOf = (file) => {
 };
 const attr = (tag, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
 const decode = (s = '') =>
-  s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-const text = (h) => decode(h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  s
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+const text = (h) =>
+  decode(
+    h
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  );
 
 const pages = new Map();
 for (const f of files) {
@@ -49,12 +60,16 @@ for (const f of files) {
       .filter((l) => attr(l, 'rel') === 'alternate' && attr(l, 'hreflang'))
       .map((l) => ({ lang: attr(l, 'hreflang'), href: attr(l, 'href') })),
     h1: [...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1])),
-    jsonld: [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]),
+    jsonld: [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(
+      (m) => m[1],
+    ),
     imgsNoAlt: [...body.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => !/\balt="/.test(t)).length,
     anchors: [...body.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]),
     mainAnchors: [...mainHtml.matchAll(/<a\b[^>]*>/g)].map((m) => attr(m[0], 'href')).filter(Boolean),
     hasTableOrList: /<(table|ul|ol)\b/.test(mainHtml),
-    firstP: text(/<p\b[^>]*>([\s\S]*?)<\/p>/.exec(mainHtml.replace(/<p class="eyebrow[\s\S]*?<\/p>/, ''))?.[1] ?? ''),
+    firstP: text(
+      /<p\b[^>]*>([\s\S]*?)<\/p>/.exec(mainHtml.replace(/<p class="eyebrow[\s\S]*?<\/p>/, ''))?.[1] ?? '',
+    ),
   });
 }
 
@@ -62,7 +77,8 @@ const errors = [];
 const warnings = [];
 const err = (u, m) => errors.push(`${u}: ${m}`);
 const warn = (u, m) => warnings.push(`${u}: ${m}`);
-const isIndexable = (p) => !/noindex/.test(p.robots) && !['/404.html', '/500.html'].includes(p.url) && !/^\/(404|500)\/$/.test(p.url);
+const isIndexable = (p) =>
+  !/noindex/.test(p.robots) && !['/404.html', '/500.html'].includes(p.url) && !/^\/(404|500)\/$/.test(p.url);
 const exists = (path) => {
   const clean = decodeURIComponent(path.split(/[?#]/)[0]);
   if (clean.endsWith('/')) return existsSync(join(DIST, clean, 'index.html'));
@@ -88,21 +104,23 @@ for (const p of pages.values()) {
   if (p.imgsNoAlt) err(p.url, `${p.imgsNoAlt} <img> without alt`);
   // hreflang: self-reference, x-default, reciprocity
   if (p.hreflang.length) {
-    if (!p.hreflang.some((h) => h.href === SITE + p.url)) err(p.url, 'hreflang set does not include the page itself');
+    if (!p.hreflang.some((h) => h.href === SITE + p.url))
+      err(p.url, 'hreflang set does not include the page itself');
     if (!p.hreflang.some((h) => h.lang === 'x-default')) err(p.url, 'hreflang without x-default');
     for (const h of p.hreflang) {
       const other = pages.get(h.href.replace(SITE, ''));
       if (!other) err(p.url, `hreflang ${h.lang} → missing page ${h.href}`);
       else if (h.lang !== 'x-default' && !other.hreflang.some((o) => o.href === SITE + p.url))
         err(p.url, `hreflang ${h.lang} → ${h.href} does not link back`);
-      else if (h.lang !== 'x-default' && other.lang !== h.lang) err(p.url, `hreflang ${h.lang} but ${h.href} has lang=${other.lang}`);
+      else if (h.lang !== 'x-default' && other.lang !== h.lang)
+        err(p.url, `hreflang ${h.lang} but ${h.href} has lang=${other.lang}`);
     }
   }
   // JSON-LD
   for (const j of p.jsonld) {
     try {
       const data = JSON.parse(j);
-      const nodes = Array.isArray(data) ? data : data['@graph'] ?? [data];
+      const nodes = Array.isArray(data) ? data : (data['@graph'] ?? [data]);
       for (const n of nodes) {
         if (!n['@type']) err(p.url, 'JSON-LD node without @type');
         if (n.inLanguage && typeof n.inLanguage === 'string' && n.inLanguage !== p.lang)
@@ -115,7 +133,8 @@ for (const p of pages.values()) {
   }
   if (!p.jsonld.length) warn(p.url, 'no JSON-LD');
   if (!p.hasTableOrList) warn(p.url, 'no table or list in <main>');
-  if (p.firstP.length < 60) warn(p.url, `first paragraph is short (“${p.firstP.slice(0, 60)}”) – check the answer comes first`);
+  if (p.firstP.length < 60)
+    warn(p.url, `first paragraph is short (“${p.firstP.slice(0, 60)}”) – check the answer comes first`);
 }
 for (const [t, urls] of titles) if (urls.length > 1) err(urls.join(', '), `duplicate title “${t}”`);
 for (const [d, urls] of descs) if (d && urls.length > 1) err(urls.join(', '), `duplicate description`);
@@ -128,24 +147,31 @@ for (const p of pages.values()) {
     if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
     if (/^https?:\/\//.test(href) && !href.startsWith(SITE)) {
       const rel = attr(a, 'rel') ?? '';
-      if (attr(a, 'target') === '_blank' && !/noopener/.test(rel)) err(p.url, `target=_blank without noopener: ${href}`);
+      if (attr(a, 'target') === '_blank' && !/noopener/.test(rel))
+        err(p.url, `target=_blank without noopener: ${href}`);
       continue;
     }
     const path = href.startsWith(SITE) ? href.slice(SITE.length) || '/' : href;
     if (!path.startsWith('/')) continue;
     if (path.startsWith('/go/')) {
       const rel = attr(a, 'rel') ?? '';
-      if (!/sponsored/.test(rel) || !/nofollow/.test(rel)) err(p.url, `affiliate link without rel="sponsored nofollow": ${path}`);
+      if (!/sponsored/.test(rel) || !/nofollow/.test(rel))
+        err(p.url, `affiliate link without rel="sponsored nofollow": ${path}`);
       continue;
     }
     const clean = path.split(/[?#]/)[0];
     if (!exists(clean)) err(p.url, `broken internal link ${href}`);
-    else if (!clean.endsWith('/') && !/\.[a-z0-9]+$/i.test(clean)) warn(p.url, `link without trailing slash (redirect): ${href}`);
+    else if (!clean.endsWith('/') && !/\.[a-z0-9]+$/i.test(clean))
+      warn(p.url, `link without trailing slash (redirect): ${href}`);
     if (clean.endsWith('/') && clean !== p.url) outs.add(clean);
   }
   p.outCount = outs.size;
   for (const o of outs) inbound.set(o, (inbound.get(o) ?? 0) + 1);
-  const mainOuts = new Set(p.mainAnchors.map((h) => decode(h).split(/[?#]/)[0]).filter((h) => h.startsWith('/') && h !== p.url && !h.startsWith('/go/')));
+  const mainOuts = new Set(
+    p.mainAnchors
+      .map((h) => decode(h).split(/[?#]/)[0])
+      .filter((h) => h.startsWith('/') && h !== p.url && !h.startsWith('/go/')),
+  );
   p.mainOutCount = mainOuts.size;
   for (const o of mainOuts) inboundMain.set(o, (inboundMain.get(o) ?? 0) + 1);
 }
@@ -158,7 +184,8 @@ for (const p of pages.values()) {
   if (p.inCount === 0) err(p.url, 'orphan page (no internal links point to it)');
   else if (p.inCount < 3 && !paged) err(p.url, `only ${p.inCount} pages link here (< 3)`);
   if (p.outCount < 3) err(p.url, `links to only ${p.outCount} other pages (< 3)`);
-  if (p.mainInCount < 3) warn(p.url, `only ${p.mainInCount} in-content links point here (nav/footer excluded)`);
+  if (p.mainInCount < 3)
+    warn(p.url, `only ${p.mainInCount} in-content links point here (nav/footer excluded)`);
   if (p.mainOutCount < 3) warn(p.url, `only ${p.mainOutCount} in-content links out (nav/footer excluded)`);
 }
 
@@ -170,14 +197,16 @@ for (const f of readdirSync(DIST).filter((f) => /^sitemap-.*\.xml$/.test(f) && f
 }
 const index = readFileSync(join(DIST, 'sitemap-index.xml'), 'utf8');
 for (const m of index.matchAll(/<loc>([^<]+)<\/loc>/g))
-  if (!existsSync(join(DIST, m[1].replace(SITE + '/', '')))) err('sitemap-index.xml', `lists missing ${m[1]}`);
+  if (!existsSync(join(DIST, m[1].replace(SITE + '/', ''))))
+    err('sitemap-index.xml', `lists missing ${m[1]}`);
 for (const u of sitemapUrls) {
   const p = pages.get(u);
   if (!p) err('sitemap', `URL without a page: ${u}`);
   else if (!isIndexable(p)) err('sitemap', `noindex page in sitemap: ${u}`);
 }
 for (const p of pages.values())
-  if (isIndexable(p) && !sitemapUrls.has(p.url) && !/^\/(embed|pins|og)\//.test(p.url)) err(p.url, 'indexable page missing from sitemap');
+  if (isIndexable(p) && !sitemapUrls.has(p.url) && !/^\/(embed|pins|og)\//.test(p.url))
+    err(p.url, 'indexable page missing from sitemap');
 
 // Report
 const indexable = [...pages.values()].filter(isIndexable);
@@ -192,16 +221,26 @@ const summary = {
   errors,
   warnings,
   links: indexable
-    .map((p) => ({ url: p.url, in: p.inCount, out: p.outCount, inContent: p.mainInCount, outContent: p.mainOutCount }))
+    .map((p) => ({
+      url: p.url,
+      in: p.inCount,
+      out: p.outCount,
+      inContent: p.mainInCount,
+      outContent: p.mainOutCount,
+    }))
     .sort((a, b) => a.in - b.in),
 };
 writeFileSync('docs/seo-audit-data.json', JSON.stringify(summary, null, 2) + '\n');
-console.log(`HTML files: ${pages.size}  indexable: ${indexable.length}  by language: ${JSON.stringify(byLang)}  sitemap URLs: ${sitemapUrls.size}`);
+console.log(
+  `HTML files: ${pages.size}  indexable: ${indexable.length}  by language: ${JSON.stringify(byLang)}  sitemap URLs: ${sitemapUrls.size}`,
+);
 console.log(`Errors: ${errors.length}`);
 for (const e of errors.slice(0, 80)) console.log('  ✗ ' + e);
 console.log(`Warnings: ${warnings.length}`);
 for (const w of warnings.slice(0, 60)) console.log('  ! ' + w);
 const minIn = Math.min(...summary.links.map((l) => l.in));
 const minOut = Math.min(...summary.links.map((l) => l.out));
-console.log(`Internal links: min in ${minIn}, min out ${minOut} (all links); details in docs/seo-audit-data.json`);
+console.log(
+  `Internal links: min in ${minIn}, min out ${minOut} (all links); details in docs/seo-audit-data.json`,
+);
 process.exitCode = errors.length ? 1 : 0;
