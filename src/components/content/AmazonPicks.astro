@@ -1,0 +1,61 @@
+---
+/**
+ * "Shop on Amazon" box: plain text search links with our Associates tag, shown on English
+ * pages only (the links go to amazon.com). No product images or prices – see src/config/amazon.ts.
+ */
+import { AMAZON_PICKS, amazon, amazonSearchUrl, type AmazonPickId } from '../../config/amazon';
+import { getLang } from '../../i18n';
+
+interface Props {
+  picks: readonly AmazonPickId[];
+}
+const { picks } = Astro.props;
+const show = amazon.enabled && picks.length > 0 && getLang(Astro) === 'en';
+---
+
+{show && (
+  <aside
+    class="not-prose mt-10 rounded-lg border border-hairline bg-elevated p-5"
+    aria-labelledby="amazon-picks"
+  >
+    <h2 id="amazon-picks" class="text-heading-md text-ink">
+      Useful things to buy
+    </h2>
+    <p class="mt-1 text-sm text-mute">
+      Search results on Amazon.com. We haven't tested specific products; check reviews and sizes before you
+      buy.
+    </p>
+    <ul class="mt-4 space-y-3">
+      {picks.map((id) => {
+        const p = AMAZON_PICKS[id];
+        return (
+          <li>
+            <a
+              href={amazonSearchUrl(p.query)}
+              rel="sponsored nofollow noopener"
+              target="_blank"
+              class="font-medium text-link underline underline-offset-4"
+              data-affiliate-link
+              data-store="amazon"
+              data-frame-id={`amazon-${id}`}
+            >
+              {p.label} on Amazon
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <p class="mt-0.5 text-sm text-body">{p.why}</p>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="mt-4 text-xs text-mute">
+      {amazon.disclosure}{' '}
+      <a href="/affiliate-disclosure/" class="underline underline-offset-4">
+        How we earn money
+      </a>
+    </p>
+  </aside>
+)}
+
+<script>
+  import '../../scripts/affiliateClicks';
+</script>

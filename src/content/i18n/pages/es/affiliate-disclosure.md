@@ -20,7 +20,10 @@ lang: es
 
 FitMyFrames es gratuito. Para financiarlo nos unimos a programas de afiliados de ópticas online (directamente o a través de redes de afiliación). Si haces clic en un enlace de una tienda y compras, la tienda puede pagarnos una pequeña comisión. Tú pagas lo mismo.
 
-**Estado en el lanzamiento:** nuestras solicitudes de afiliación están pendientes, así que los enlaces a tiendas van a sus páginas principales sin seguimiento de afiliado. Las monturas del [buscador](/es/monturas-a-tu-medida/) son ejemplos claramente marcados.
+**Programas de los que formamos parte:**
+
+- **Amazon Associates (EE. UU.).** Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Algunas páginas en inglés enlazan a resultados de búsqueda de Amazon.com (por ejemplo, reglas de distancia pupilar o gafas de lectura). Esos enlaces van directamente a Amazon.
+- **Ópticas:** nuestras solicitudes están pendientes, así que los enlaces del [buscador](/es/monturas-a-tu-medida/) van a la página principal de cada tienda sin seguimiento de afiliado, y las monturas son ejemplos claramente marcados.
 
 ## Nuestros compromisos
 
@@ -34,7 +37,7 @@ FitMyFrames es gratuito. Para financiarlo nos unimos a programas de afiliados de
 
 ## Cómo funcionan los enlaces
 
-Los enlaces apuntan a una redirección propia, como fitmyframes.com/go/tienda/id-montura/, que te lleva a la tienda. Llevan el atributo rel="sponsored nofollow". La tienda o su red puede poner una cookie para registrar que vienes de FitMyFrames; esa cookie se rige por su política. Consulta nuestra [política de privacidad](/es/privacidad/).
+Los enlaces a ópticas apuntan a una redirección propia, como fitmyframes.com/go/tienda/id-montura/, que te lleva a la tienda. Los de Amazon van directamente a amazon.com, como exigen sus normas. Llevan el atributo rel="sponsored nofollow". La tienda o su red puede poner una cookie para registrar que vienes de FitMyFrames; esa cookie se rige por su política. Consulta nuestra [política de privacidad](/es/privacidad/).
 
 ## Base legal
 

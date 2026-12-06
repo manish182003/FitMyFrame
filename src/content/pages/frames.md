@@ -27,6 +27,7 @@ sources:
     publisher: "ISO"
 published: 2026-12-06
 updated: 2026-12-06
+amazon: [cleaning-kit, glasses-case, nose-pads]
 ---
 
 Online stores let you filter by color, material and brand, but rarely by the measurements that decide whether a frame fits. This finder puts size first: it compares every frame’s lens width, bridge, temple length and total width with your Fit Profile and shows you the ones that match.

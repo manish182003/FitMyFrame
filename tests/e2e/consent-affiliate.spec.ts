@@ -53,9 +53,16 @@ test.describe('affiliate links', () => {
     for (const a of await links.all()) {
       const rel = (await a.getAttribute('rel')) ?? '';
       for (const token of ['sponsored', 'nofollow', 'noopener']) expect(rel.split(/\s+/)).toContain(token);
-      expect(await a.getAttribute('href')).toMatch(/^\/go\/[a-z0-9-]+\/[a-z0-9-]+\/$/);
+      const href = (await a.getAttribute('href')) ?? '';
+      if ((await a.getAttribute('data-store')) === 'amazon')
+        // Amazon forbids redirects that hide the destination: direct link with our tag.
+        expect(href).toMatch(/^https:\/\/www\.amazon\.com\/s\?k=[^&]+&tag=fitmyframes-20$/);
+      else expect(href).toMatch(/^\/go\/[a-z0-9-]+\/[a-z0-9-]+\/$/);
     }
     await expect(page.locator('[data-affiliate-disclosure]').first()).toBeVisible();
+    await expect(
+      page.getByText('As an Amazon Associate I earn from qualifying purchases.').first(),
+    ).toBeVisible();
     await expect(page.getByText('Sample listing').first()).toBeVisible();
   });
 

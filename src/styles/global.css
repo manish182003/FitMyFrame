@@ -217,33 +217,42 @@
   .dark .mesh-hero::before {
     opacity: 0.55;
   }
+}
 
-  /* Article/prose colours wired to tokens. */
-  .prose-fmf {
-    --tw-prose-body: var(--c-body);
-    --tw-prose-headings: var(--c-ink);
-    --tw-prose-lead: var(--c-body);
-    --tw-prose-links: var(--c-link);
-    --tw-prose-bold: var(--c-ink);
-    --tw-prose-counters: var(--c-mute);
-    --tw-prose-bullets: var(--c-hairline-strong);
-    --tw-prose-hr: var(--c-hairline);
-    --tw-prose-quotes: var(--c-ink);
-    --tw-prose-quote-borders: var(--c-hairline-strong);
-    --tw-prose-captions: var(--c-mute);
-    --tw-prose-code: var(--c-ink);
-    --tw-prose-th-borders: var(--c-hairline-strong);
-    --tw-prose-td-borders: var(--c-hairline);
-  }
-  .prose-fmf :where(h2) {
-    letter-spacing: -0.03em;
-  }
-  .prose-fmf :where(table) {
-    font-size: 0.9375rem;
-  }
-  .prose-fmf :where(a) {
-    text-underline-offset: 3px;
-  }
+/*
+ * Unlayered on purpose: the typography plugin lives in the utilities layer, which beats
+ * anything in components.
+ * Prose colours wired to tokens, for every .prose block (the typography plugin's own grays
+ * do not flip in dark mode). Doubled class = higher specificity than the plugin.
+ */
+.prose.prose,
+.prose-fmf {
+  --tw-prose-pre-code: var(--c-ink);
+  --tw-prose-pre-bg: var(--c-soft);
+  --tw-prose-kbd: var(--c-ink);
+  --tw-prose-body: var(--c-body);
+  --tw-prose-headings: var(--c-ink);
+  --tw-prose-lead: var(--c-body);
+  --tw-prose-links: var(--c-link);
+  --tw-prose-bold: var(--c-ink);
+  --tw-prose-counters: var(--c-mute);
+  --tw-prose-bullets: var(--c-hairline-strong);
+  --tw-prose-hr: var(--c-hairline);
+  --tw-prose-quotes: var(--c-ink);
+  --tw-prose-quote-borders: var(--c-hairline-strong);
+  --tw-prose-captions: var(--c-mute);
+  --tw-prose-code: var(--c-ink);
+  --tw-prose-th-borders: var(--c-hairline-strong);
+  --tw-prose-td-borders: var(--c-hairline);
+}
+.prose-fmf :where(h2) {
+  letter-spacing: -0.03em;
+}
+.prose-fmf :where(table) {
+  font-size: 0.9375rem;
+}
+.prose-fmf :where(a) {
+  text-underline-offset: 3px;
 }
 
 /* Printing only the Fit Profile card. */

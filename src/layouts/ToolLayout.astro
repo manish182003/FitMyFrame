@@ -6,6 +6,7 @@
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import AuthorBox from '../components/content/AuthorBox.astro';
+import AmazonPicks from '../components/content/AmazonPicks.astro';
 import Disclaimer from '../components/content/Disclaimer.astro';
 import FaqBlock from '../components/content/FaqBlock.astro';
 import SourcesList from '../components/content/SourcesList.astro';
@@ -90,6 +91,7 @@ const jsonLd = [
         <Content />
       </div>
       <FaqBlock faq={d.faq} />
+      <AmazonPicks picks={d.amazon ?? []} />
       <SourcesList sources={d.sources} />
       <RelatedLinks exclude={path} />
     </article>

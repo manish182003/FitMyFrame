@@ -8,6 +8,34 @@ import { STYLE_DEFS, type FrameGeometry, type FramePart, type Pt, type TryOnColo
 
 let tortoise: CanvasPattern | null | undefined;
 
+/**
+ * Scene light (0 dark … 1 bright), sampled from a tiny copy of the camera frame every few
+ * frames. Highlights and glare scale with it so the frame matches a dim webcam image instead
+ * of looking pasted on.
+ */
+let sceneLight = 0.6;
+let lightTick = 0;
+let lightCanvas: HTMLCanvasElement | null = null;
+function sampleLight(source: CanvasImageSource, w: number, h: number): void {
+  if (lightTick++ % 12 !== 0) return;
+  try {
+    lightCanvas ??= document.createElement('canvas');
+    lightCanvas.width = lightCanvas.height = 16;
+    const g = lightCanvas.getContext('2d', { willReadFrequently: true });
+    if (!g) return;
+    // Center of the frame, where the face usually is.
+    g.drawImage(source, w * 0.25, h * 0.2, w * 0.5, h * 0.6, 0, 0, 16, 16);
+    const d = g.getImageData(0, 0, 16, 16).data;
+    let sum = 0;
+    for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+    const now = sum / (d.length / 4) / 255;
+    sceneLight += (now - sceneLight) * 0.5;
+  } catch {
+    /* tainted or not ready – keep the last value */
+  }
+}
+const lightK = () => Math.min(1.1, Math.max(0.35, 0.25 + sceneLight * 1.1));
+
 /** A small, seeded tortoiseshell texture (same look every time). */
 function tortoisePattern(ctx: CanvasRenderingContext2D): CanvasPattern | null {
   if (tortoise !== undefined) return tortoise;
@@ -83,15 +111,16 @@ function drawLenses(ctx: CanvasRenderingContext2D, g: FrameGeometry, color: TryO
     const glare = ctx.createLinearGradient(c.x - w * 0.5, c.y - h * 0.5, c.x + w * 0.15, c.y + h * 0.2);
     glare.addColorStop(0, 'rgba(255,255,255,0)');
     glare.addColorStop(0.32, 'rgba(255,255,255,0)');
-    glare.addColorStop(0.42, 'rgba(255,255,255,0.16)');
-    glare.addColorStop(0.5, 'rgba(255,255,255,0.05)');
-    glare.addColorStop(0.58, 'rgba(255,255,255,0.11)');
+    const k = lightK();
+    glare.addColorStop(0.42, `rgba(255,255,255,${(0.07 * k).toFixed(3)})`);
+    glare.addColorStop(0.5, `rgba(255,255,255,${(0.025 * k).toFixed(3)})`);
+    glare.addColorStop(0.58, `rgba(255,255,255,${(0.045 * k).toFixed(3)})`);
     glare.addColorStop(0.66, 'rgba(255,255,255,0)');
     ctx.fillStyle = glare;
     ctx.fill(lens);
     // Faint sheen near the top edge.
     const sheen = ctx.createLinearGradient(0, c.y - h / 2, 0, c.y);
-    sheen.addColorStop(0, 'rgba(255,255,255,0.10)');
+    sheen.addColorStop(0, `rgba(255,255,255,${(0.06 * k).toFixed(3)})`);
     sheen.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = sheen;
     ctx.fill(lens);
@@ -104,7 +133,8 @@ function lightingGradient(ctx: CanvasRenderingContext2D, g: FrameGeometry, stron
   const top = -g.lensHeightMm / 2 - 3;
   const bottom = g.lensHeightMm / 2 + 3;
   const grad = ctx.createLinearGradient(0, top, 0, bottom);
-  grad.addColorStop(0, `rgba(255,255,255,${strong ? 0.38 : 0.24})`);
+  const k = lightK();
+  grad.addColorStop(0, `rgba(255,255,255,${((strong ? 0.32 : 0.18) * k).toFixed(3)})`);
   grad.addColorStop(0.3, 'rgba(255,255,255,0.04)');
   grad.addColorStop(0.6, 'rgba(0,0,0,0.06)');
   grad.addColorStop(1, `rgba(0,0,0,${strong ? 0.3 : 0.34})`);
@@ -170,7 +200,7 @@ function drawGeometry(
     }
     // 4. Specular edge: a thin highlight on the upper half of each part.
     const spec = ctx.createLinearGradient(0, -g.lensHeightMm / 2 - 2, 0, 0);
-    spec.addColorStop(0, `rgba(255,255,255,${shiny ? 0.7 : 0.45})`);
+    spec.addColorStop(0, `rgba(255,255,255,${((shiny ? 0.6 : 0.32) * lightK()).toFixed(3)})`);
     spec.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.strokeStyle = spec;
     for (const p of solid) {
@@ -257,13 +287,13 @@ function drawArm(
   ctx.save();
   ctx.fillStyle = color;
   setContactShadow(ctx, pxPerMm, 0.22);
-  quad(0, 0.7);
+  quad(0, 0.5);
   noShadow(ctx);
-  // Fade out over the last 30% so the arm seems to pass behind the ear.
-  const steps = 6;
+  // Fade out over the last half so the arm seems to pass along the head and behind the ear.
+  const steps = 8;
   for (let i = 0; i < steps; i++) {
-    ctx.globalAlpha = 1 - (i + 1) / (steps + 1);
-    quad(0.7 + (0.3 * i) / steps, 0.7 + (0.3 * (i + 1)) / steps);
+    ctx.globalAlpha = 0.9 * (1 - (i + 1) / (steps + 1));
+    quad(0.5 + (0.4 * i) / steps, 0.5 + (0.4 * (i + 1)) / steps);
   }
   ctx.restore();
 }
@@ -300,6 +330,10 @@ export function drawScene(
   ctx.drawImage(source, 0, 0, width, height);
   const pl = opts.placement;
   if (!pl) return;
+  sampleLight(source, width, height);
+  // Match the camera's softness: webcam frames are never razor sharp, so neither is the frame.
+  const soften = `blur(${Math.max(0.35, Math.min(1.1, width / 1100)).toFixed(2)}px)`;
+  ctx.filter = soften;
   const { asset, color } = opts.frame;
 
   // Temple arms (image space), behind the front.
@@ -329,4 +363,5 @@ export function drawScene(
     ctx.drawImage(opts.frame.image, r.x, r.y, r.w, r.h);
   }
   ctx.restore();
+  ctx.filter = 'none';
 }

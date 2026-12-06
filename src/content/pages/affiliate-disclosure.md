@@ -20,7 +20,10 @@ updated: 2026-12-06
 
 FitMyFrames is free to use and shows no ads. To pay for the site, we join affiliate programs run by online glasses stores (directly or through affiliate networks). When you click a store link on our site and then buy something, the store may pay us a small commission. You pay the same price either way.
 
-**Status at launch:** our affiliate applications are pending, so store links on the site currently go to store home pages without affiliate tracking. The frames on our [frames finder](/frames/) are clearly marked sample listings. We will update this page with the programs we belong to as they are approved.
+**Programs we belong to:**
+
+- **Amazon Associates (US).** As an Amazon Associate I earn from qualifying purchases. Some pages have a short "Useful things to buy" list with links to Amazon.com search results – for example PD rulers, reading glasses, cases and nose pads. These links go straight to Amazon.
+- **Glasses stores:** our applications are pending, so store links in the [frames finder](/frames/) go to store home pages without affiliate tracking, and the frames there are clearly marked sample listings. We will list each program here when it approves us.
 
 ## Our promises
 
@@ -32,7 +35,7 @@ FitMyFrames is free to use and shows no ads. To pay for the site, we join affili
 
 ## How affiliate links work on our site
 
-Store links point to a redirect on our own site, such as fitmyframes.com/go/store/frame-id/, which sends you on to the store. This lets us keep affiliate codes in one place and update them if a program changes. The links carry the attribute rel="sponsored nofollow" so search engines know they are commercial links.
+Glasses store links point to a redirect on our own site, such as fitmyframes.com/go/store/frame-id/, which sends you on to the store. Amazon links are the exception: they go directly to amazon.com, as Amazon's rules require. This lets us keep affiliate codes in one place and update them if a program changes. The links carry the attribute rel="sponsored nofollow" so search engines know they are commercial links.
 
 When you reach the store, it – or its affiliate network – may set a cookie to record that you came from FitMyFrames. That cookie is governed by the store’s own privacy policy. See our [privacy policy](/privacy/) for what we collect (we record that an affiliate link was clicked if you allow analytics, but not what you buy).
 

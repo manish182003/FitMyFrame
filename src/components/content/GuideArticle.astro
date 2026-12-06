@@ -3,6 +3,7 @@
 import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import GuideAuthorBox from './GuideAuthorBox.astro';
+import AmazonPicks from './AmazonPicks.astro';
 import { categoryLabel, categoryPath, readingMinutes, relatedFor, type Guide } from '../../lib/guides';
 import { guidePath } from '../../lib/seo/routes';
 import { howTo } from '../../lib/seo/schema';
@@ -41,5 +42,6 @@ const minutes = readingMinutes(entry.body);
     {minutes} min read
   </p>
   <Content />
+  <AmazonPicks slot="bottom" picks={d.amazon} />
   <GuideAuthorBox slot="bottom" />
 </ArticleLayout>

@@ -1,4 +1,5 @@
 import { defineCollection } from 'astro:content';
+import { AMAZON_PICK_IDS } from './config/amazon';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { TRYON_STYLES } from './lib/tryon/styles';
@@ -28,6 +29,8 @@ const seo = {
   noindex: z.boolean().default(false),
   /** Short breadcrumb label (defaults to the H1). */
   crumb: z.string().optional(),
+  /** Amazon text links shown near the end of the page (English only; src/config/amazon.ts). */
+  amazon: z.array(z.enum(AMAZON_PICK_IDS)).default([]),
 };
 
 const howto = z
