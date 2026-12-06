@@ -80,7 +80,8 @@ const gaId = import.meta.env.PUBLIC_GA_ID ?? '';
   } catch {
     /* storage blocked or unreadable – keep the defaults */
   }
-  if (gaId) {
+  // Only the real site reports to GA: local previews, tests and preview hosts never send hits.
+  if (gaId && /(^|\.)fitmyframes\.com$/.test(location.hostname)) {
     const load = () => {
       const s = document.createElement('script');
       s.async = true;
