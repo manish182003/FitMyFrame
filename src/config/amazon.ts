@@ -57,3 +57,120 @@ export const AMAZON_PICK_IDS = Object.keys(AMAZON_PICKS) as [AmazonPickId, ...Am
 
 export const amazonSearchUrl = (query: string): string =>
   `${amazon.host}/s?k=${encodeURIComponent(query).replace(/%20/g, '+')}&tag=${amazon.tag}`;
+
+/**
+ * Specific Amazon products picked by the owner (SiteStripe links, 2026-12-06). Names are taken
+ * from the words in Amazon's own product URL and shortened; they are not reviews. No images or
+ * prices: Amazon only allows those when Amazon serves them (Creators API, after qualifying sales).
+ * `style` only picks the drawing on the card, which is labeled as an illustration.
+ * `lens` is set only when the listing itself states it.
+ */
+export type AmazonProductKind = 'reading' | 'blue-light' | 'sun-reader' | 'designer' | 'protective';
+
+export interface AmazonProduct {
+  asin: string;
+  name: string;
+  brand: string;
+  kind: AmazonProductKind;
+  style: 'rectangle' | 'rimless' | 'aviator';
+  lens?: number;
+}
+
+export const AMAZON_PRODUCT_KIND_LABELS: Record<AmazonProductKind, string> = {
+  reading: 'Reading glasses',
+  'blue-light': 'Blue light / computer',
+  'sun-reader': 'Reading sunglasses',
+  designer: 'Designer frame',
+  protective: 'Protective glasses',
+};
+
+export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
+  {
+    asin: 'B0047H2DP2',
+    brand: 'Versace',
+    name: 'Versace VE1175B eyeglasses, gold',
+    kind: 'designer',
+    style: 'rectangle',
+    lens: 53,
+  },
+  {
+    asin: 'B08GQCXT6J',
+    brand: 'FEIVSN',
+    name: 'FEIVSN rimless lightweight eyeglasses',
+    kind: 'reading',
+    style: 'rimless',
+  },
+  {
+    asin: 'B08TLRM5BV',
+    brand: 'SIGVAN',
+    name: 'SIGVAN blue light blocking reading glasses, multicolour',
+    kind: 'blue-light',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B09CT58CSP',
+    brand: 'SIGVAN',
+    name: 'SIGVAN blue light blocking reading glasses, tortoiseshell',
+    kind: 'blue-light',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B0DYXXKPWS',
+    brand: 'YMRFW',
+    name: 'YMRFW blue light blocking computer glasses',
+    kind: 'blue-light',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B0C1VFZ2BZ',
+    brand: 'Kerecsen',
+    name: 'Kerecsen blue light blocking computer glasses',
+    kind: 'blue-light',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B0B5K7R2TD',
+    brand: 'Kerecsen',
+    name: 'Kerecsen fashion reading glasses',
+    kind: 'reading',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B0FQNPYKB5',
+    brand: 'NORPERWIS',
+    name: 'NORPERWIS reading glasses',
+    kind: 'reading',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B09Z2985VT',
+    brand: 'Readers',
+    name: 'Spring-hinge blue light blocking readers',
+    kind: 'blue-light',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B0CMDB38HG',
+    brand: 'Yexiya',
+    name: 'Yexiya lightweight glasses with adjustable diopters',
+    kind: 'reading',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B09VXDCLNC',
+    brand: 'Bifocal',
+    name: 'Bifocal reading sunglasses for outdoors',
+    kind: 'sun-reader',
+    style: 'aviator',
+  },
+  {
+    asin: 'B0CWKTFPH2',
+    brand: 'TICONN',
+    name: 'TICONN adjustable anti-fog protective glasses',
+    kind: 'protective',
+    style: 'rectangle',
+  },
+];
+
+/** Standard Associates product link: amazon.com/dp/ASIN with our tag. */
+export const amazonProductUrl = (asin: string): string => `${amazon.host}/dp/${asin}?tag=${amazon.tag}`;

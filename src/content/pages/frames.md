@@ -11,7 +11,7 @@ faq:
   - q: "How does the frames finder know my size?"
     a: "It reads the Fit Profile saved in your browser by the fit scan or the glasses size calculator. If you have not measured yet, you can still filter by store, face shape, frame shape and price, or choose “Any size”."
   - q: "Are these frames real products?"
-    a: "The current listings are clearly marked samples that show how the finder works. Each links to the store’s website, not to a specific product. We will replace them with real products from store feeds as affiliate programs approve us."
+    a: "The “Glasses on Amazon” cards are real Amazon products with links to their Amazon pages, where you see the photos and today’s price. The size finder below them still uses clearly marked sample listings, because it needs lens, bridge and temple sizes that most Amazon listings do not give. We will replace the samples with real frames from store feeds as affiliate programs approve us."
   - q: "Do you earn money from these links?"
     a: "Once affiliate programs are active, we may earn a commission when you buy through a store link, at no extra cost to you. Affiliate links are labeled, and commissions never change how frames are filtered or ranked. See our affiliate disclosure."
   - q: "How are frames ranked?"
@@ -44,7 +44,9 @@ All filtering happens in your browser. We do not see your measurements.
 
 ## A note on the current listings
 
-The frames listed here right now are **sample entries** that show how the finder works. They carry a “Sample listing” badge and link to each store’s home page rather than to a specific product. Measurements and prices are realistic examples, not live data. We are applying to store affiliate programs and will replace the samples with real products from their feeds – with images only where the store’s program allows it.
+The **Glasses on Amazon** cards are real products on Amazon.com. We show a drawing of the frame type because Amazon only allows its photos and prices when Amazon serves them; tap a card to see both on Amazon. As an Amazon Associate we earn from qualifying purchases.
+
+The frames in the size finder right now are **sample entries** that show how the finder works. They carry a “Sample listing” badge and link to each store’s home page rather than to a specific product. Measurements and prices are realistic examples, not live data. We are applying to store affiliate programs and will replace the samples with real products from their feeds – with images only where the store’s program allows it.
 
 ## How we choose stores and frames
 

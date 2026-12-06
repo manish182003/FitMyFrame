@@ -56,7 +56,9 @@ test.describe('affiliate links', () => {
       const href = (await a.getAttribute('href')) ?? '';
       if ((await a.getAttribute('data-store')) === 'amazon')
         // Amazon forbids redirects that hide the destination: direct link with our tag.
-        expect(href).toMatch(/^https:\/\/www\.amazon\.com\/s\?k=[^&]+&tag=fitmyframes-20$/);
+        expect(href).toMatch(
+          /^https:\/\/www\.amazon\.com\/(s\?k=[^&]+&|dp\/[A-Z0-9]{10}\?)tag=fitmyframes-20$/,
+        );
       else expect(href).toMatch(/^\/go\/[a-z0-9-]+\/[a-z0-9-]+\/$/);
     }
     await expect(page.locator('[data-affiliate-disclosure]').first()).toBeVisible();
@@ -68,7 +70,7 @@ test.describe('affiliate links', () => {
 
   test('/go/ redirect pages are noindex and link out with sponsored rel', async ({ page }) => {
     await page.goto('/frames/');
-    const href = await page.locator('a[data-affiliate-link]').first().getAttribute('href');
+    const href = await page.locator('a[data-affiliate-link][href^="/go/"]').first().getAttribute('href');
     // Read the redirect page without following the meta refresh.
     const res = await page.request.get(href!);
     const html = await res.text();

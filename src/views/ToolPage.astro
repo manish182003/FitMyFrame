@@ -11,6 +11,7 @@ import PdTool from '../components/tools/PdTool.astro';
 import PdRuler from '../components/tools/PdRuler.astro';
 import SizeCalculator from '../components/tools/SizeCalculator.astro';
 import FramesGrid from '../components/content/FramesGrid.astro';
+import AmazonFrames from '../components/content/AmazonFrames.astro';
 import TryOn from '../components/tools/TryOn.astro';
 import { pageEntry } from '../lib/content';
 import { getLang, useT, type UiKey } from '../i18n';
@@ -85,6 +86,11 @@ const steps = [1, 2, 3].map((n) => ({
   {id === 'pd-meter' && <PdTool />}
   {id === 'pd-ruler' && <PdRuler />}
   {id === 'glasses-size-calculator' && <SizeCalculator />}
-  {id === 'frames' && <FramesGrid />}
+  {id === 'frames' && (
+    <>
+      <AmazonFrames />
+      <FramesGrid />
+    </>
+  )}
   {id === 'try-on' && <TryOn />}
 </ToolLayout>
