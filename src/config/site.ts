@@ -18,6 +18,8 @@ export const site = {
   verification: {
     google: 'OCeLRETqKlbctsAHuI5urehv6p5adKHU24KCPPpSEtQ',
     bing: 'F87C1054779CF952953EEA92B881B9B7',
+    // Impact (GlassesUSA, Zenni): Impact checks a `value` attribute, not `content`.
+    impact: '24ab2561-fb38-4e53-8cf4-2f5caa1cfefa',
   },
   /** Social profiles for Organization schema "sameAs". Add when they exist. */
   sameAs: [] as string[],

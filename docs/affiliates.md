@@ -85,6 +85,18 @@ join early), Skimlinks, Sovrn.
 
 Never write passwords or tokens here.
 
-| Network | Brand | Date applied | Status                              | Login URL |
-| ------- | ----- | ------------ | ----------------------------------- | --------- |
-| –       | –     | –            | Not applied (site not deployed yet) | –         |
+| Network | Brand      | Date applied         | Status                                                 | Login URL                                                |
+| ------- | ---------- | -------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
+| Impact  | GlassesUSA | 2026-12-06 (started) | Sign-up page opened; owner must accept the offer terms | app.impact.com/campaign-promo-signup/GlassesUSAcom.brand |
+
+### GlassesUSA offer terms (read on Impact, 2026-12-06)
+
+- **15% of order sale amount** (the "up to 30%" on their site is the top tier), USD.
+- 30-day click window, first-click credit, no impression attribution.
+- Actions lock 1 month after the month they are tracked; paid 30 days after locking.
+  Refunds, cancellations and fraud are reversed (up to 100%).
+- Terms can change with 0 days' notice. New York law and courts.
+- Banned: paid search on any search engine, incentivised traffic (rewards, points, offer
+  walls), cookie stuffing. Sites must not target under-18s.
+- Affiliate indemnifies GlassesUSA; FTC disclosure of sponsored content required.
+- Our site fits: no paid search, no coupons/cashback, disclosure page exists.
