@@ -110,8 +110,10 @@ docs/                     see §7
 - **2026-12-06, analytics and search engines:** see §6 step 2. The e2e privacy tests now allow
   only small Google Analytics hits (`tests/e2e/privacy.ts`) and still fail on any other upload.
 - **2026-12-06, redeploy** (version bfefb974): dark-mode prose fix, natural try-on lighting,
-  Amazon Associates text links (tag `fitmyframes-20`, `src/config/amazon.ts`). GlassesUSA
-  (Impact) sign-up started with manishjoshi182003@gmail.com; terms in `docs/affiliates.md`.
+  Amazon Associates text links (tag `fitmyframes-20`, `src/config/amazon.ts`). Redeployed again
+  (version 09c9f562) with the Impact `impact-site-verification` tag. **GlassesUSA (Impact)
+  application submitted, in review** (Google sign-in manishjoshi182003@gmail.com). Terms and
+  log in `docs/affiliates.md`.
 - **2026-12-06, repo:** this file, SETUP.md, `scripts/setup.mjs`, a wider `.gitignore`, pushed
   to GitHub.
 
