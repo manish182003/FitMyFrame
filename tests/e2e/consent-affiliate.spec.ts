@@ -10,7 +10,8 @@ test.describe('consent banner', () => {
 
     await banner.getByRole('button', { name: 'Reject' }).click();
     await expect(banner).toBeHidden();
-    expect(await page.evaluate(() => localStorage.getItem('fmf.consent'))).toBe('denied');
+    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('fmf.consent') ?? 'null'));
+    expect(await stored()).toEqual({ analytics: 'denied', ads: 'denied' });
 
     await page.reload();
     await expect(banner).toBeHidden();
@@ -18,7 +19,19 @@ test.describe('consent banner', () => {
     await page.locator('[data-cookie-settings]').first().click();
     await expect(banner).toBeVisible();
     await banner.getByRole('button', { name: 'Accept' }).click();
-    expect(await page.evaluate(() => localStorage.getItem('fmf.consent'))).toBe('granted');
+    expect(await stored()).toEqual({ analytics: 'granted', ads: 'granted' });
+  });
+
+  test('cookie settings page saves analytics and ads separately', async ({ page }) => {
+    await page.goto('/cookie-settings/');
+    const form = page.locator('[data-consent-settings]');
+    await form.locator('input[name=analytics]').check();
+    await form.locator('input[name=ads]').uncheck();
+    await form.locator('button[type=submit]').click();
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('fmf.consent') ?? 'null'))).toEqual({
+      analytics: 'granted',
+      ads: 'denied',
+    });
   });
 
   test('no Google script loads without a GA ID', async ({ page }) => {
