@@ -281,6 +281,7 @@
   "ru.sliderHelp": "Use arrow keys for fine steps. Your calibration is saved on this device.",
   "ru.screenRuler": "On-screen millimeter ruler",
   "c.calSaved": "Calibration saved on this device.",
+  "c.cardTooWide": "This window is narrower than your saved card width. Widen it or turn your phone sideways, then check the card again.",
   "ru.svg.alt": "Printable pupillary distance ruler with a 50 millimeter print-scale check line and a bank card outline",
   "ru.svg.title": "FitMyFrames PD ruler (mm)",
   "ru.svg.cut": "Cut along the dashed line. Hold the zero under the center of one pupil, read the center of the other.",

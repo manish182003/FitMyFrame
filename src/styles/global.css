@@ -251,6 +251,14 @@
 .prose-fmf :where(table) {
   font-size: 0.9375rem;
 }
+/* Phones: a wide table scrolls sideways inside itself instead of widening the page. */
+@media (max-width: 40rem) {
+  .prose-fmf :where(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
 .prose-fmf :where(a) {
   text-underline-offset: 3px;
 }

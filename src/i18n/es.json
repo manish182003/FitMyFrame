@@ -281,6 +281,7 @@
   "ru.sliderHelp": "Usa las flechas del teclado para ajustes finos. La calibración se guarda en este dispositivo.",
   "ru.screenRuler": "Regla milimetrada en pantalla",
   "c.calSaved": "Calibración guardada en este dispositivo.",
+  "c.cardTooWide": "Esta ventana es más estrecha que el ancho de tarjeta guardado. Ensánchala o gira el teléfono y vuelve a comprobar la tarjeta.",
   "ru.svg.alt": "Regla de distancia pupilar imprimible con una línea de control de 50 milímetros y el contorno de una tarjeta bancaria",
   "ru.svg.title": "Regla de DP de FitMyFrames (mm)",
   "ru.svg.cut": "Recorta por la línea discontinua. Pon el cero bajo el centro de una pupila y lee el centro de la otra.",

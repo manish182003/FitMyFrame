@@ -21,7 +21,7 @@ const svgHref = lang === 'en' ? '/pd-ruler.svg' : `/pd-ruler-${lang}.svg`;
       <Fragment
         set:html={pdRulerSvg({ forScreen: true, labels: rulerLabels(lang) }).replace(
           '<svg ',
-          '<svg class="h-auto w-full min-w-[32rem] max-w-3xl" ',
+          '<svg class="h-auto w-full max-w-3xl" ',
         )}
       />
     </div>
@@ -52,10 +52,10 @@ const svgHref = lang === 'en' ? '/pd-ruler.svg' : `/pd-ruler-${lang}.svg`;
       {t('ru.screenTitle')}
     </h2>
     <p class="mt-1 text-sm text-body">{t('ru.screenText')}</p>
-    <div class="mt-4">
+    <div class="mt-4 min-w-0" data-card-wrap>
       <div
         data-card-box
-        class="h-[54mm] rounded-[3mm] border-2 border-ink bg-soft"
+        class="h-[54mm] max-w-full rounded-[3mm] border-2 border-ink bg-soft"
         style="width: 85.6mm"
       ></div>
       <label class="mt-3 block text-sm text-body">
@@ -85,6 +85,7 @@ const svgHref = lang === 'en' ? '/pd-ruler.svg' : `/pd-ruler-${lang}.svg`;
   import { track } from '../../lib/analytics';
   import { t } from '../../i18n/client';
   const KEY = 'fmf.screenPxPerMm';
+  const wrap = document.querySelector<HTMLElement>('[data-card-wrap]');
   const box = document.querySelector<HTMLElement>('[data-card-box]');
   const slider = document.querySelector<HTMLInputElement>('[data-card-slider]');
   const svg = document.querySelector<SVGSVGElement>('[data-screen-ruler]');
@@ -108,30 +109,55 @@ const svgHref = lang === 'en' ? '/pd-ruler.svg' : `/pd-ruler-${lang}.svg`;
     svg.innerHTML = s;
   }
 
-  if (box && slider) {
+  if (box && slider && wrap) {
     const saved = Number(localStorage.getItem(KEY) || 0);
-    const initialPx = saved ? saved * 85.6 : box.getBoundingClientRect().width;
-    slider.value = String(Math.round(initialPx));
+    // Real card width in CSS px: the saved calibration, else the browser's own 85.6mm.
+    let wanted = saved ? saved * 85.6 : box.getBoundingClientRect().width;
+    let fitted = false;
+    /** The box and slider never go past the card's container (narrow windows, phones). */
+    const fit = () => {
+      const room = Math.max(150, Math.floor(wrap.clientWidth));
+      const max = Math.min(700, room);
+      slider.max = String(max);
+      slider.value = String(Math.round(Math.min(wanted, max)));
+      fitted = wanted > max;
+    };
     const apply = (persist: boolean) => {
       const px = slider.valueAsNumber;
       box.style.width = `${px}px`;
-      const pxPerMm = px / 85.6;
+      // The ruler keeps the real (saved) scale even when the box had to shrink; it scrolls.
+      const pxPerMm = (fitted ? wanted : px) / 85.6;
       draw(pxPerMm);
       if (persist) {
+        wanted = px;
+        fitted = false;
         try {
           localStorage.setItem(KEY, String(pxPerMm));
         } catch {
           /* ignore */
         }
         if (status) status.textContent = t('c.calSaved');
-      }
+      } else if (status && fitted) status.textContent = t('c.cardTooWide');
+      else if (status && status.textContent === t('c.cardTooWide')) status.textContent = '';
     };
-    slider.addEventListener('input', () => apply(false));
+    slider.addEventListener('input', () => {
+      wanted = slider.valueAsNumber;
+      fitted = false;
+      apply(false);
+    });
     slider.addEventListener('change', () => {
       apply(true);
       track('tool_used', { tool: 'pd_ruler_screen' });
     });
+    fit();
     apply(false);
+    let lastW = wrap.clientWidth;
+    new ResizeObserver(() => {
+      if (wrap.clientWidth === lastW) return;
+      lastW = wrap.clientWidth;
+      fit();
+      apply(false);
+    }).observe(wrap);
   }
 
   document.querySelector('[data-print-ruler]')?.addEventListener('click', () => {
