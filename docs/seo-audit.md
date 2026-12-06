@@ -6,25 +6,25 @@ and the Playwright suite. Re-run both after any content change.
 
 ## Result
 
-| Check | Result |
-| --- | --- |
-| Indexable pages | 96 (English 68, Spanish 28) + 21 noindex (404, 500, embed widget, pins, OG helpers) |
-| Sitemaps | `sitemap-index.xml` → `sitemap-en-0.xml`, `sitemap-es-0.xml`; 96 URLs = every indexable page, no noindex page listed |
-| Non-200 pages | None. Every internal link resolves to a built file; unknown URLs get `404.html` with status 404 (Workers `not_found_handling`) |
-| Broken internal links | 0 |
-| Redirect chains | 0 – every internal link already ends in `/`, so no `/page` → `/page/` hop; www → apex is a single 301 (DEPLOY.md §4) |
-| Orphan pages | 0 |
-| Duplicate titles / descriptions | 0 / 0 (titles ≤ 60, descriptions ≤ 155 enforced by the content schema) |
-| H1 | Exactly one on every indexable page |
-| Canonical | Present on every indexable page and equal to its own `https://fitmyframes.com/…/` URL |
-| `<img>` without `alt` | 0 |
-| `html lang` / `og:locale` | `en` / `en_US` and `es` / `es_ES` on every page, with `og:locale:alternate` |
-| hreflang | Every translated pair links both ways, includes itself and `x-default` (English); English-only pages carry no hreflang set |
-| JSON-LD | Every block parses; every node has `@type`; `inLanguage` matches the page language (WebSite lists all published languages) |
-| Outbound links | Affiliate links go through `/go/` with `rel="sponsored nofollow noopener"`; every `target="_blank"` link has `noopener` |
-| Sources | 31 cited URLs, all 200 (two iso.org pages block automated requests and were opened manually) |
-| robots.txt | Allows all crawlers including GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended; disallows `/go/`; points to `sitemap-index.xml` |
-| llms.txt | `/llms.txt` (English index, links the other files), `/es/llms.txt` (Spanish pages), `/llms-full.txt` (full English text of every indexable page with its sources, ~350 KB) |
+| Check                           | Result                                                                                                                                                                          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Indexable pages                 | 96 (English 68, Spanish 28) + 21 noindex (404, 500, embed widget, pins, OG helpers)                                                                                             |
+| Sitemaps                        | `sitemap-index.xml` → `sitemap-en-0.xml`, `sitemap-es-0.xml`; 96 URLs = every indexable page, no noindex page listed                                                            |
+| Non-200 pages                   | None. Every internal link resolves to a built file; unknown URLs get `404.html` with status 404 (Workers `not_found_handling`)                                                  |
+| Broken internal links           | 0                                                                                                                                                                               |
+| Redirect chains                 | 0 – every internal link already ends in `/`, so no `/page` → `/page/` hop; www → apex is a single 301 (DEPLOY.md §4)                                                            |
+| Orphan pages                    | 0                                                                                                                                                                               |
+| Duplicate titles / descriptions | 0 / 0 (titles ≤ 60, descriptions ≤ 155 enforced by the content schema)                                                                                                          |
+| H1                              | Exactly one on every indexable page                                                                                                                                             |
+| Canonical                       | Present on every indexable page and equal to its own `https://fitmyframes.com/…/` URL                                                                                           |
+| `<img>` without `alt`           | 0                                                                                                                                                                               |
+| `html lang` / `og:locale`       | `en` / `en_US` and `es` / `es_ES` on every page, with `og:locale:alternate`                                                                                                     |
+| hreflang                        | Every translated pair links both ways, includes itself and `x-default` (English); English-only pages carry no hreflang set                                                      |
+| JSON-LD                         | Every block parses; every node has `@type`; `inLanguage` matches the page language (WebSite lists all published languages)                                                      |
+| Outbound links                  | Affiliate links go through `/go/` with `rel="sponsored nofollow noopener"`; every `target="_blank"` link has `noopener`                                                         |
+| Sources                         | 31 cited URLs, all 200 (two iso.org pages block automated requests and were opened manually)                                                                                    |
+| robots.txt                      | Allows all crawlers including GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended; disallows `/go/`; points to `sitemap-index.xml` |
+| llms.txt                        | `/llms.txt` (English index, links the other files), `/es/llms.txt` (Spanish pages), `/llms-full.txt` (full English text of every indexable page with its sources, ~350 KB)      |
 
 ## Internal links
 
@@ -36,12 +36,12 @@ Counting **in-content links only** (header/footer excluded), these pages have fe
 pointing at them. All are legal or utility pages reached from the footer on every page, so this
 is expected:
 
-| Page | In-content links in | Why it is fine |
-| --- | --- | --- |
-| `/terms/`, `/es/terminos/` | 0 | Footer on every page |
-| `/embed/` | 0 | Footer and the chart/PD pages' embed buttons |
-| `/cookie-settings/`, `/es/configuracion-cookies/` | 1 | Footer + consent banner "Choose" link |
-| `/how-it-works/` | 2 | Header Guides menu + footer |
+| Page                                              | In-content links in | Why it is fine                               |
+| ------------------------------------------------- | ------------------- | -------------------------------------------- |
+| `/terms/`, `/es/terminos/`                        | 0                   | Footer on every page                         |
+| `/embed/`                                         | 0                   | Footer and the chart/PD pages' embed buttons |
+| `/cookie-settings/`, `/es/configuracion-cookies/` | 1                   | Footer + consent banner "Choose" link        |
+| `/how-it-works/`                                  | 2                   | Header Guides menu + footer                  |
 
 Fixes made during the audit:
 

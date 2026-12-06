@@ -6,16 +6,16 @@ not a real device.
 
 ## Automated (run before every deploy)
 
-| Check | Command | Last result (2026-12-06) |
-| --- | --- | --- |
-| Types and content schemas | `npm run check` | 0 errors, 0 warnings |
-| Unit tests (maths, i18n dictionaries and routes, error scrubbing) | `npm test` | 146 passed |
-| End-to-end, desktop Chromium + Pixel 7 (emulated) | `npm run test:e2e` | 186 passed, 2 skipped (desktop-only / mobile-only cases) |
-| End-to-end, Microsoft Edge (installed, desktop) | `npx playwright test` with `channel: 'msedge'` | 93 passed, 1 skipped |
-| SEO audit of `dist/` | `npm run seo:audit` | 0 errors, 7 warnings (footer-only links to legal pages, by design) |
-| Every Sources link | `node scripts/check-sources.mjs` | 31 URLs, 0 failures (2 iso.org pages block bots – opened manually) |
-| Lighthouse, 10 pages × en/es × mobile/desktop | `npm run lighthouse` | 40 runs: performance 96–100, accessibility 100, best practices 100, SEO 100 (`docs/lighthouse/README.md`) |
-| Outbound store links use `/go/` + `rel="sponsored nofollow noopener"` | e2e `consent-affiliate.spec.ts` and `seo:audit` | pass |
+| Check                                                                 | Command                                         | Last result (2026-12-06)                                                                                  |
+| --------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Types and content schemas                                             | `npm run check`                                 | 0 errors, 0 warnings                                                                                      |
+| Unit tests (maths, i18n dictionaries and routes, error scrubbing)     | `npm test`                                      | 146 passed                                                                                                |
+| End-to-end, desktop Chromium + Pixel 7 (emulated)                     | `npm run test:e2e`                              | 186 passed, 2 skipped (desktop-only / mobile-only cases)                                                  |
+| End-to-end, Microsoft Edge (installed, desktop)                       | `npx playwright test` with `channel: 'msedge'`  | 93 passed, 1 skipped                                                                                      |
+| SEO audit of `dist/`                                                  | `npm run seo:audit`                             | 0 errors, 7 warnings (footer-only links to legal pages, by design)                                        |
+| Every Sources link                                                    | `node scripts/check-sources.mjs`                | 31 URLs, 0 failures (2 iso.org pages block bots – opened manually)                                        |
+| Lighthouse, 10 pages × en/es × mobile/desktop                         | `npm run lighthouse`                            | 40 runs: performance 96–100, accessibility 100, best practices 100, SEO 100 (`docs/lighthouse/README.md`) |
+| Outbound store links use `/go/` + `rel="sponsored nofollow noopener"` | e2e `consent-affiliate.spec.ts` and `seo:audit` | pass                                                                                                      |
 
 The e2e suite covers, per language: every translated page returns 200 with `lang="es"`, one H1,
 canonical and hreflang back to English; the language switcher keeps the same page; the 404 page
@@ -24,15 +24,15 @@ consent banner and settings page, the try-on snapshot, the size calculator and f
 
 ## Browser coverage
 
-| Browser / device | How tested | Result |
-| --- | --- | --- |
-| Chrome desktop (Chromium 1255) | Playwright, automated | Pass |
-| Android Chrome | **Emulated** (Playwright Pixel 7: viewport, touch, UA) | Pass |
-| Microsoft Edge desktop | Playwright with the installed Edge (`channel: 'msedge'`) | Pass |
-| Firefox desktop | **Not tested** – the Playwright Firefox build is not installed (needs a download) | To do manually |
-| Safari macOS | **Not tested** – needs a Mac (Playwright WebKit on Windows is not Safari) | To do manually |
-| iOS Safari | **Not tested** – needs a real iPhone; camera behaviour differs from desktop | To do manually (required) |
-| Real Android phone | **Not tested** on hardware | To do manually (required) |
+| Browser / device               | How tested                                                                        | Result                    |
+| ------------------------------ | --------------------------------------------------------------------------------- | ------------------------- |
+| Chrome desktop (Chromium 1255) | Playwright, automated                                                             | Pass                      |
+| Android Chrome                 | **Emulated** (Playwright Pixel 7: viewport, touch, UA)                            | Pass                      |
+| Microsoft Edge desktop         | Playwright with the installed Edge (`channel: 'msedge'`)                          | Pass                      |
+| Firefox desktop                | **Not tested** – the Playwright Firefox build is not installed (needs a download) | To do manually            |
+| Safari macOS                   | **Not tested** – needs a Mac (Playwright WebKit on Windows is not Safari)         | To do manually            |
+| iOS Safari                     | **Not tested** – needs a real iPhone; camera behaviour differs from desktop       | To do manually (required) |
+| Real Android phone             | **Not tested** on hardware                                                        | To do manually (required) |
 
 ## Manual checklist
 

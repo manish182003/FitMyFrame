@@ -1,0 +1,165 @@
+# CLAUDE.md – FitMyFrames handoff
+
+Read this first. It tells an AI agent (or a new developer) what this project is, how it is built,
+the rules it must keep, what has been done, and what to do next. Last updated **2026-12-06**.
+
+@AGENTS.md
+
+## 1. What this is
+
+**fitmyframes.com**: a free, static website that helps US shoppers find glasses that fit.
+
+- **Tools (all in the browser, nothing uploaded):** fit scan, face shape detector, PD
+  (pupillary distance) meter, printable/on-screen PD ruler, glasses size calculator, real-size
+  virtual try-on, prescription reader, glasses-to-contacts calculator, and a "frames in your size" finder.
+- **Content:** 7 face-shape guides, 7 "best glasses for X face" pages, 14 hairstyle/beard
+  pages, 14 guides, data pages (average PD, face shape chart), legal pages. English plus Spanish
+  (`/es/`). pt-BR, de, fr and ja are prepared but switched off.
+- **Money:** affiliate links to glasses stores (none approved yet). Ads are built but off.
+- **Owner:** Manish Joshi (India), contact **gyaniexpert@gmail.com**. Not an eye care
+  professional, and there is **no medical reviewer**.
+- **GitHub:** https://github.com/manish182003/FitMyFrame (default branch `main`).
+
+## 2. Stack and commands
+
+Astro 7 (static output, `trailingSlash: 'always'`), strict TypeScript, Tailwind CSS v4 (tokens
+in `src/styles/global.css`), vanilla TS islands (no UI framework), MediaPipe Face Landmarker
+(model in `public/models/`, WASM copied to `public/wasm/` at install), Astro content collections
+(`src/content.config.ts`), Vitest and Playwright. Hosting: Cloudflare Workers static assets
+(`wrangler.jsonc`).
+
+| Command                         | Use                                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| `npm run setup`                 | First-time setup on a new machine (see SETUP.md)                                          |
+| `npx astro dev --background`    | Dev server at http://localhost:4321. Stop with `npx astro dev stop`                       |
+| `npm test`                      | Unit tests (146): measurement maths, try-on geometry, rx, i18n keys                       |
+| `npm run build`                 | `astro check` + static build to `dist/` (about 45 s, ~115 pages). Must show 0 errors, 0 warnings |
+| `npm run test:e2e`              | Playwright (186 tests) against a preview on port 4324. Build first, stop other previews   |
+| `npm run lint` / `npm run format` | ESLint / Prettier. Run Prettier before committing                                       |
+| `npm run seo:audit`, `npm run lighthouse` | Static SEO audit of `dist/`; Lighthouse reports                                 |
+| `npm run deploy:dry`            | Checks the Workers config, uploads nothing                                                |
+| `npm run deploy`                | **Production deploy. Only when the owner explicitly says so.**                            |
+
+The dev environment is Windows (PowerShell and Git Bash). Scratch scripts go in `scripts/_*.mjs`
+(git-ignored). To render browser-only modules for a visual check, start the dev server and
+`import('/src/lib/...')` from a Playwright page.
+
+## 3. Map
+
+```text
+src/config/site.ts        name, URL, email, owner, author, guideAuthor, launched date
+src/config/affiliates.ts  store registry: network, tracking template, ID, enabled (all off now)
+src/config/ads.ts         ads (off)
+src/content/              pages/, face-shapes/, best-glasses/, style-guides/, guides/,
+                          frames/frames.json (18 SAMPLE frames), i18n/{pages,face-shapes,best-glasses}/es/
+src/lib/measure/          PD, face shape, frame size maths (pure, unit-tested; formulas in docs/decisions.md §3)
+src/lib/vision/           MediaPipe loader, camera, scan session
+src/lib/tryon/            placement.ts (pose → 2D matrix), styles.ts (12 drawn styles), render.ts (canvas), assets.ts
+src/scripts/tryon/controller.ts  try-on UI
+src/lib/seo/              meta, JSON-LD (schema.ts), OG images, routes
+src/i18n/                 en.json/es.json UI strings, routes.ts (localized slugs), locales.ts (PUBLISHED_LOCALES)
+src/pages/go/             /go/<frame>/ affiliate redirect pages
+public/_headers           security, caching, noindex for preview hosts
+docs/                     see §7
+```
+
+## 4. Rules that must not be broken
+
+1. **Privacy promise.** Camera frames and photos never leave the device. No upload endpoint, no
+   analytics parameter with images, exact measurements or typed input.
+2. **No fake anything.** No invented reviews, ratings, user counts, experts, studies, awards,
+   product listings or prices presented as real. Samples must be badged "Sample listing".
+3. **No medical reviewer.** Never claim or imply a medical review. Every health number needs an
+   entry in that page's `sources` front-matter.
+4. **Estimates, not medical advice.** Show ± ranges, and send strong prescriptions, progressives,
+   prism and children to an optician.
+5. **Affiliate links:** only through `/go/…` with `rel="sponsored nofollow noopener"` and a
+   visible disclosure. Product images only where the program allows them. No coupons/cashback,
+   no paid search on brand terms, no email spam.
+6. **Front-matter limits** (schema-enforced): title ≤ 60 characters, description ≤ 155.
+7. **Translations:** any change to legal or medical text must be made in English *and* Spanish
+   (`src/content/i18n/pages/es/`). UI strings need the same keys in en.json and es.json
+   (`tests/unit/i18n.test.ts` checks).
+8. **Secrets** (feed API tokens, etc.) go in `.env` / `.dev.vars` / Cloudflare variables, never in
+   `src/`. Only public affiliate link IDs may live in `src/config/affiliates.ts`.
+9. **Do not deploy, sign up for accounts, or push** unless the owner asks. Stop and hand over to
+   the owner for passwords, verification codes, CAPTCHAs, legal agreements, tax forms (W-8BEN),
+   ID numbers (PAN), bank or PayPal details, and payments.
+10. Copy style: plain US English, short sentences, explain terms (docs/content-brief.md).
+
+## 5. Done so far
+
+- **Phase 1–3 (2026-12-04 → 06):** all tools, content, en/es i18n, SEO (JSON-LD, hreflang,
+  sitemaps, llms.txt, OG images), consent banner (Consent Mode v2), GA4 wiring (off until
+  `PUBLIC_GA_ID`), ads (off), 404 search, error logging, CSP and headers, Workers config,
+  Lighthouse 96–100 / 100 / 100 / 100, e2e on Chromium and Edge, DEPLOY.md, launch checklist.
+- **2026-12-06, owner details:** Manish Joshi + gyaniexpert@gmail.com everywhere (site.ts,
+  privacy, terms, about, contact, disclaimers; en + es). Governing law: India. The reviewer
+  feature was removed (config, AuthorBox, GuideAuthorBox, JSON-LD `reviewedBy`/`lastReviewed`),
+  and pages state plainly that there is no medical review. Article author in JSON-LD is now a Person.
+- **2026-12-06, try-on realism** (`src/lib/tryon/render.ts`): size-aware contact shadow, rim
+  lighting and specular edge, lens groove, glass lenses (edge darkening and glare), nose pads
+  on metal frames, hinge rivets on acetate, tapered temple arms that fade behind the ear. It is
+  still drawn art: real photos need store images (see §6, step 5).
+- **2026-12-06, affiliate research:** `docs/affiliates.md`, with verified terms, a priority
+  list and an empty applications log.
+- **2026-12-06, repo:** this file, SETUP.md, `scripts/setup.mjs`, a wider `.gitignore`, pushed
+  to GitHub.
+
+## 6. Next steps, in order
+
+1. **Deploy** (owner runs it or explicitly asks): `npx wrangler login`, then `npm run deploy`.
+   Before that, set `launched` in `src/config/site.ts` and the `published`/`updated` dates to the
+   real deploy date. Confirm https://fitmyframes.com loads (on 2026-12-06 the domain had **no
+   A/AAAA record**; the `custom_domain` route in `wrangler.jsonc` creates it). Then do the
+   www→apex redirect, Search Console, Bing/IndexNow (`npm run indexnow`) as in `docs/DEPLOY.md`.
+2. **GA4:** the owner adds `PUBLIC_GA_ID` (build variable), rebuilds, redeploys. README "GA4 and DebugView".
+3. **Affiliate applications** (only after the site is live), using Claude in Chrome with the
+   owner's Google sign-in. Order: GlassesUSA (Impact) → Zenni (Impact) → EyeBuyDirect (CJ) →
+   SmartBuyGlasses (Awin, product feed) → Vint & York (ShareASale/Awin, data feed) → Warby
+   Parker (Awin). Later, once there is traffic: Amazon Associates (accessories only; the
+   3-sales-in-180-days clock starts at sign-up), Skimlinks, Sovrn. Profile text, promotional
+   methods and "new site, no traffic yet" wording are in `docs/affiliates.md`. Log every
+   application there. **Ask the owner which Google account to use** (manishjoshi182003@gmail.com
+   was authorized for sign-in; the public site email is gyaniexpert@gmail.com).
+4. **Approved programs:** fill `src/config/affiliates.ts` (network, `trackingTemplate`,
+   `affiliateId`, `enabled: true`, `imageHosts` only if images are allowed). Feed URLs and
+   tokens go in `.env`.
+5. **`scripts/import-feed.ts` + `npm run frames:import`** (not written yet): import each
+   approved feed into `src/content/frames/frames.json` using the schema in `src/content.config.ts`.
+   Drop items without lens/bridge/temple; set `try_on` only for clean, front-view, transparent
+   images the program allows (prepare per `docs/try-on-assets.md`; same-origin
+   `/tryon/<id>.png`). Remove `sample: true` entries. Aim for 200+ frames across sizes. Then update
+   `src/content/pages/frames.md` and `affiliate-disclosure.md` (en + es), which still say the
+   samples are temporary.
+6. **Verify and hand over:** `npm run build && npm test && npm run test:e2e`, check outbound
+   links (`rel`, disclosure), give the owner the redeploy command. Do not deploy yourself.
+7. Later: the real-face accuracy study for `/how-it-works/`, switching on more languages
+   (README "Languages"), a backlinks and Pinterest plan (`docs/launch-checklist.md`).
+
+## 7. Docs index
+
+| File                        | What                                                        |
+| --------------------------- | ----------------------------------------------------------- |
+| `README.md`                 | Scripts, env vars, languages, ads, GA4 events               |
+| `SETUP.md`                  | Setting up on a new machine                                 |
+| `docs/DEPLOY.md`            | Cloudflare deploy, domain, redirects, Search Console, IndexNow |
+| `docs/launch-checklist.md`  | Launch tasks: day 1, week 1, month 1                        |
+| `docs/affiliates.md`        | Program research, priorities, applications log              |
+| `docs/frames-feed.md`       | Frame fields, tracking templates, feed import, image rules  |
+| `docs/try-on-assets.md`     | Try-on coordinates and product image requirements           |
+| `docs/decisions.md`         | Architecture and measurement formulas, with reasons         |
+| `docs/content-brief.md`     | Voice, hard rules, front-matter, approved sources           |
+| `DESIGN.md`                 | Visual design system                                        |
+| `docs/qa-checklist.md`, `docs/seo-audit.md`, `docs/i18n-keywords.md` | QA, SEO, keywords |
+| `docs/*.txt`                | Original research and plan (background only)                |
+
+## 8. Gotchas
+
+- `wrangler.toml` is a leftover Pages config. Deploys use `wrangler.jsonc` (Workers). Don't
+  "fix" one into the other without reading DEPLOY.md.
+- Astro runs one `astro preview` per project. Stop it before `npm run test:e2e`.
+- Camera tools need `localhost` or HTTPS.
+- `public/wasm/` is generated (postinstall/prebuild). Don't commit it.
+- The CSP is a per-page `<meta>` with build hashes. New third-party scripts need CSP changes in
+  `astro.config.mjs`.

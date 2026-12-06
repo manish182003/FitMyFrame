@@ -5,13 +5,13 @@ deploy only after you approve it.
 
 ## Decision: Cloudflare Workers (static assets), not Pages
 
-| | Workers + static assets (chosen) | Pages |
-| --- | --- | --- |
-| Cloudflare's direction | Recommended for new projects; new features land here first | Maintained, but Cloudflare points new projects to Workers |
-| Cost for this site | Free: static asset requests are free and unlimited; no Worker script runs | Free |
-| `_headers` / `_redirects` | Supported (same syntax) | Supported |
-| Preview / `*.dev` URLs | Can be switched off completely (`workers_dev: false`, `preview_urls: false`) | `*.pages.dev` always exists (we mark it noindex) |
-| Future server code (IndexNow on deploy, form handler, feed proxy) | Add a Worker script to the same project | Separate Pages Functions |
+|                                                                   | Workers + static assets (chosen)                                             | Pages                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Cloudflare's direction                                            | Recommended for new projects; new features land here first                   | Maintained, but Cloudflare points new projects to Workers |
+| Cost for this site                                                | Free: static asset requests are free and unlimited; no Worker script runs    | Free                                                      |
+| `_headers` / `_redirects`                                         | Supported (same syntax)                                                      | Supported                                                 |
+| Preview / `*.dev` URLs                                            | Can be switched off completely (`workers_dev: false`, `preview_urls: false`) | `*.pages.dev` always exists (we mark it noindex)          |
+| Future server code (IndexNow on deploy, form handler, feed proxy) | Add a Worker script to the same project                                      | Separate Pages Functions                                  |
 
 The site is fully static (`dist/`), so a Worker with **assets only** is the simplest setup: there
 is no server code to maintain and no request-based billing.
@@ -40,20 +40,20 @@ The domain is registered at Spaceship, and its DNS moves to Cloudflare.
 
 ## 2. Build settings
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` (runs `astro check`, then `astro build`) |
-| Deploy command | `npx wrangler deploy` |
-| Output directory | `dist` (set in `wrangler.jsonc`) |
-| Node version | 24 (set `NODE_VERSION=24` as a build variable; `package.json` requires ≥ 22.23.4) |
-| Root directory | `/` |
+| Setting          | Value                                                                             |
+| ---------------- | --------------------------------------------------------------------------------- |
+| Build command    | `npm run build` (runs `astro check`, then `astro build`)                          |
+| Deploy command   | `npx wrangler deploy`                                                             |
+| Output directory | `dist` (set in `wrangler.jsonc`)                                                  |
+| Node version     | 24 (set `NODE_VERSION=24` as a build variable; `package.json` requires ≥ 22.23.4) |
+| Root directory   | `/`                                                                               |
 
 ### Environment variables (build-time)
 
-| Name | Required | Value |
-| --- | --- | --- |
-| `NODE_VERSION` | yes | `24` |
-| `PUBLIC_GA_ID` | no | GA4 measurement ID `G-XXXXXXXXXX`. If it is empty, no Google script loads. |
+| Name           | Required | Value                                                                      |
+| -------------- | -------- | -------------------------------------------------------------------------- |
+| `NODE_VERSION` | yes      | `24`                                                                       |
+| `PUBLIC_GA_ID` | no       | GA4 measurement ID `G-XXXXXXXXXX`. If it is empty, no Google script loads. |
 
 `PUBLIC_*` values are compiled into the HTML at build time. After you change one, redeploy.
 
@@ -99,6 +99,7 @@ automatically on the first deploy. For `www`:
    - status 301, with "Preserve query string" on
 
    Plain `http://` requests are first upgraded by "Always Use HTTPS".
+
 3. Test it:
 
    ```sh
@@ -128,7 +129,7 @@ Keep both settings this way unless you decide otherwise.
 3. **Custom addresses:** create `hello@fitmyframes.com` → Gmail and `contact@fitmyframes.com` →
    Gmail. Optionally add a catch-all → Gmail.
 4. Test it by sending a message from another account to both addresses.
-5. Optional: to reply *as* hello@ from Gmail, use **Settings → Accounts → Send mail as**. This
+5. Optional: to reply _as_ hello@ from Gmail, use **Settings → Accounts → Send mail as**. This
    needs an SMTP provider; Cloudflare Email Routing only receives mail.
 
 ## 7. Google Search Console
@@ -142,28 +143,28 @@ Keep both settings this way unless you decide otherwise.
    `sitemap-en-0.xml` and `sitemap-es-0.xml`.
 4. In **URL Inspection**, run "Request indexing" for these 20 URLs, in this order:
 
-| # | URL |
-| --: | --- |
-| 1 | https://fitmyframes.com/ |
-| 2 | https://fitmyframes.com/face-shape-detector/ |
-| 3 | https://fitmyframes.com/pd-meter/ |
-| 4 | https://fitmyframes.com/try-on/ |
-| 5 | https://fitmyframes.com/glasses-size-calculator/ |
-| 6 | https://fitmyframes.com/average-pupillary-distance/ |
-| 7 | https://fitmyframes.com/face-shape-chart/ |
-| 8 | https://fitmyframes.com/pd-ruler/ |
-| 9 | https://fitmyframes.com/frames/ |
-| 10 | https://fitmyframes.com/how-to-read-glasses-prescription/ |
-| 11 | https://fitmyframes.com/best-glasses-for-round-face/ |
-| 12 | https://fitmyframes.com/best-glasses-for-oval-face/ |
-| 13 | https://fitmyframes.com/face-shapes/oval/ |
-| 14 | https://fitmyframes.com/face-shapes/round/ |
-| 15 | https://fitmyframes.com/guides/ |
-| 16 | https://fitmyframes.com/es/ |
-| 17 | https://fitmyframes.com/es/detector-forma-de-cara/ |
-| 18 | https://fitmyframes.com/es/medir-distancia-pupilar/ |
-| 19 | https://fitmyframes.com/es/probador-gafas-virtual/ |
-| 20 | https://fitmyframes.com/es/gafas-para-cara-redonda/ |
+|   # | URL                                                       |
+| --: | --------------------------------------------------------- |
+|   1 | https://fitmyframes.com/                                  |
+|   2 | https://fitmyframes.com/face-shape-detector/              |
+|   3 | https://fitmyframes.com/pd-meter/                         |
+|   4 | https://fitmyframes.com/try-on/                           |
+|   5 | https://fitmyframes.com/glasses-size-calculator/          |
+|   6 | https://fitmyframes.com/average-pupillary-distance/       |
+|   7 | https://fitmyframes.com/face-shape-chart/                 |
+|   8 | https://fitmyframes.com/pd-ruler/                         |
+|   9 | https://fitmyframes.com/frames/                           |
+|  10 | https://fitmyframes.com/how-to-read-glasses-prescription/ |
+|  11 | https://fitmyframes.com/best-glasses-for-round-face/      |
+|  12 | https://fitmyframes.com/best-glasses-for-oval-face/       |
+|  13 | https://fitmyframes.com/face-shapes/oval/                 |
+|  14 | https://fitmyframes.com/face-shapes/round/                |
+|  15 | https://fitmyframes.com/guides/                           |
+|  16 | https://fitmyframes.com/es/                               |
+|  17 | https://fitmyframes.com/es/detector-forma-de-cara/        |
+|  18 | https://fitmyframes.com/es/medir-distancia-pupilar/       |
+|  19 | https://fitmyframes.com/es/probador-gafas-virtual/        |
+|  20 | https://fitmyframes.com/es/gafas-para-cara-redonda/       |
 
 5. After 3–7 days, check:
    - **Pages** (indexing)
@@ -229,10 +230,10 @@ check that the camera prompt appears and works. Camera access only works over HT
 
 ## Costs and accounts
 
-| Item | Account | Cost |
-| --- | --- | --- |
-| Cloudflare (DNS, Workers static assets, Email Routing, Redirect Rules) | Cloudflare (exists) | Free |
-| Domain renewal | Spaceship (exists) | Yearly renewal fee |
-| Google Search Console, GA4 | Google | Free |
-| Bing Webmaster Tools, IndexNow | Microsoft account | Free |
-| AdSense (later, optional) | Google | Free; revenue share |
+| Item                                                                   | Account             | Cost                |
+| ---------------------------------------------------------------------- | ------------------- | ------------------- |
+| Cloudflare (DNS, Workers static assets, Email Routing, Redirect Rules) | Cloudflare (exists) | Free                |
+| Domain renewal                                                         | Spaceship (exists)  | Yearly renewal fee  |
+| Google Search Console, GA4                                             | Google              | Free                |
+| Bing Webmaster Tools, IndexNow                                         | Microsoft account   | Free                |
+| AdSense (later, optional)                                              | Google              | Free; revenue share |

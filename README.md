@@ -18,6 +18,9 @@ earns money through affiliate links to glasses stores, shown in a "frames in you
 
 ## Run it locally
 
+New machine? Run `npm run setup` (see [`SETUP.md`](SETUP.md)). Project status and next steps for
+agents and developers: [`CLAUDE.md`](CLAUDE.md).
+
 You need Node 22.12+ (developed on Node 24) and npm.
 
 ```sh
@@ -44,9 +47,9 @@ Browsers only allow camera access on `localhost` or HTTPS. To test on a phone, r
 | `npm run lint` / `npm run format` | ESLint / Prettier                                                                                                                                                                                                  |
 | `npm run lighthouse`              | Serves the existing `dist/` (build first) and saves Lighthouse reports to `docs/lighthouse/`                                                                                                                       |
 | `node scripts/audit-site.mjs`     | Full-site audit: sideways scroll, alt text, tap targets, console errors, broken links. Needs `npx astro preview --port 4323` running.                                                                              |
-| `npm run seo:audit`               | Static SEO audit of `dist/`: links, titles, H1, canonical, hreflang, JSON-LD, sitemap, internal links. Writes `docs/seo-audit-data.json`.                                                                           |
+| `npm run seo:audit`               | Static SEO audit of `dist/`: links, titles, H1, canonical, hreflang, JSON-LD, sitemap, internal links. Writes `docs/seo-audit-data.json`.                                                                          |
 | `npm run deploy:dry`              | Builds and runs `wrangler deploy --dry-run` (checks `wrangler.jsonc`, uploads nothing)                                                                                                                             |
-| `npm run deploy`                  | Builds, then `wrangler deploy` to Cloudflare Workers. **Do not run until launch sign-off.**                                                                                                                         |
+| `npm run deploy`                  | Builds, then `wrangler deploy` to Cloudflare Workers. **Do not run until launch sign-off.**                                                                                                                        |
 | `npm run indexnow`                | Pings IndexNow (Bing, Yandex, …) with every sitemap URL. Run after a deploy.                                                                                                                                       |
 
 ## Deploy (when approved)
@@ -70,7 +73,7 @@ Only `PUBLIC_*` variables reach the browser. Put secrets such as affiliate feed 
 
 ```text
 src/
-  config/site.ts          name, URL, email, reviewer placeholder, author
+  config/site.ts          name, URL, contact email, owner, author
   config/affiliates.ts    store registry (all disabled until programs approve)
   content/pages/*.md      copy, FAQ, sources and HowTo for every tool, data and legal page
   content/face-shapes/    the 7 face shape guides (MDX)
@@ -109,9 +112,8 @@ Read `docs/content-brief.md` first. Every page's title, description, direct answ
 sources live in its front-matter, and the schema enforces title ≤ 60 characters and description
 ≤ 155 characters. Every health number must appear in that page's `sources`.
 
-To add a medical reviewer, fill in `reviewer` in `src/config/site.ts` (real, consenting,
-licensed person only). The "Medical review: pending" line and the reviewer schema then update
-automatically.
+The site has no medical reviewer, and pages say so. Never add a reviewer name unless a real,
+licensed person has actually reviewed the content and agreed to be named.
 
 ## Languages
 
@@ -184,16 +186,14 @@ then delete `src/pages/ads.txt.ts`.
 Analytics never receive images, exact measurements or typed input. Do not add any such
 parameter.
 
-## Placeholders to replace before launch
+## Still to replace
 
-Each item is listed in `docs/launch-checklist.md`. (The logo is done: `public/logo.svg`; after changing it, run `node scripts/generate-icons.mjs`.)
+Status and next steps are in [`CLAUDE.md`](CLAUDE.md). Owner details, author and legal pages are
+done (2026-12-06). Remaining:
 
-- the medical reviewer
-- the guide author (`site.guideAuthor`; guides fall back to the Editorial Team)
 - the real-face accuracy study for `/how-it-works/` (currently "testing in progress")
-- the legal name and address in the privacy policy and terms
-- affiliate IDs and tracking templates
+- affiliate IDs and tracking templates (`docs/affiliates.md`), after approvals
+- the sample frames, replaced from approved product feeds
 - `PUBLIC_GA_ID`
-- the sample frames
-- email routing for hello@fitmyframes.com
+- `launched` and page dates, set to the real deploy date
 - `public/ads.txt` (only if ads are ever added)

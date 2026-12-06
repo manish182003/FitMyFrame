@@ -6,6 +6,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "postinstall": "node scripts/copy-mediapipe.mjs",
     "dev": "astro dev",
     "prebuild": "node scripts/copy-mediapipe.mjs",

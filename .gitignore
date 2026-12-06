@@ -42,3 +42,30 @@ scripts/_*.mjs
 scripts/_*.ts
 scripts/_*.py
 docs/lighthouse/reports/
+
+# Environment variants (only .env.example is committed)
+.env.*
+!.env.example
+
+# Claude Code / agent local state (shared skills live in .agents/skills; setup copies them)
+.claude/
+CLAUDE.local.md
+
+# Caches and tool output
+.cache/
+coverage/
+*.tsbuildinfo
+.eslintcache
+playwright/.cache/
+blob-report/
+*.log
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+ehthumbs.db
+*.swp
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
