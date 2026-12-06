@@ -85,11 +85,11 @@ join early), Skimlinks, Sovrn.
 
 Never write passwords or tokens here.
 
-| Network | Brand         | Date applied         | Status                                                                                                                                                                                                                         | Login URL                                           |
-| ------- | ------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| Impact  | GlassesUSA    | 2026-12-06           | **In review.** Google sign-in (manishjoshi182003@gmail.com); publisher, individual, website, editorial content; fitmyframes.com verified by the `impact-site-verification` meta tag (`site.verification.impact`, never remove) | app.impact.com                                      |
-| Impact  | Zenni Optical | 2026-12-06           | **Declined** within seconds (automatic, no reason given). Likely new site / no traffic or non-US publisher. Re-apply once the site has traffic                                                                                 | app.impact.com                                      |
-| CJ      | EyeBuyDirect  | 2026-12-06 (started) | CJ sign-up form opened (email, country India); owner sets password and CAPTCHA                                                                                                                                                 | public.cj.com/signup/publisher?advertiserId=6273459 |
+| Network | Brand         | Date applied | Status                                                                                                                                                                                                                         | Login URL      |
+| ------- | ------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| Impact  | GlassesUSA    | 2026-12-06   | **In review.** Google sign-in (manishjoshi182003@gmail.com); publisher, individual, website, editorial content; fitmyframes.com verified by the `impact-site-verification` meta tag (`site.verification.impact`, never remove) | app.impact.com |
+| Impact  | Zenni Optical | 2026-12-06   | **Declined** within seconds (automatic, no reason given). Likely new site / no traffic or non-US publisher. Re-apply once the site has traffic                                                                                 | app.impact.com |
+| CJ      | EyeBuyDirect  | 2026-12-06   | **In review** (submitted on account activation). CJ account active: W-8BEN and payment done by owner; org name FitMyFrames; network profile and website property 101951929 (Content/Blog primary, Product Comparison)          | members.cj.com |
 
 ### Zenni Optical offer terms (read on Impact, 2026-12-06)
 
