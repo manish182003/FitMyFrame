@@ -14,6 +14,11 @@ export const site = {
   /** Logo mark (made with logofa.st). After changing it, run node scripts/generate-icons.mjs. */
   logo: '/logo.svg',
   ogDefault: '/og-default.png',
+  /** Search engine ownership tags (public values; emitted as <meta> on every page). */
+  verification: {
+    google: 'OCeLRETqKlbctsAHuI5urehv6p5adKHU24KCPPpSEtQ',
+    bing: 'F87C1054779CF952953EEA92B881B9B7',
+  },
   /** Social profiles for Organization schema "sameAs". Add when they exist. */
   sameAs: [] as string[],
   /** Author shown on articles and tool pages. */

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { watchUploads } from './privacy';
 
 /**
  * Camera tools without a real camera. Chromium only (uses Chromium fake-media flags / behaviour).
@@ -26,10 +27,7 @@ test.describe('camera tools', () => {
 
   test('reports no face in a photo without a face (runs the real model locally)', async ({ page }) => {
     test.setTimeout(120_000); // loads the real face model; slow when many workers run in parallel
-    const requests: string[] = [];
-    page.on('request', (r) => {
-      if (r.method() !== 'GET') requests.push(`${r.method()} ${r.url()}`);
-    });
+    const requests = watchUploads(page);
     await page.goto('/face-shape-detector/');
     // A real image with no face in it: the generated Open Graph card.
     await page.locator('input[data-upload]').first().setInputFiles(path.resolve('dist/og-default.png'));

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gaEnabled } from './privacy';
 
 test.describe('consent banner', () => {
   test('shows on first visit, Reject is stored and Cookie settings reopens it', async ({ page }) => {
@@ -35,6 +36,7 @@ test.describe('consent banner', () => {
   });
 
   test('no Google script loads without a GA ID', async ({ page }) => {
+    test.skip(await gaEnabled(), 'this build has a GA4 measurement ID');
     const requests: string[] = [];
     page.on('request', (r) => requests.push(r.url()));
     await page.goto('/');

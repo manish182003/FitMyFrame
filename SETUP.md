@@ -23,7 +23,8 @@ node scripts/setup.mjs          # or: npm run setup
 
 1. Checks the Node version.
 2. Runs `npm ci`. The postinstall step copies the MediaPipe WASM runtime into `public/wasm/`.
-3. Creates `.env` from `.env.example` if there is none. An empty `PUBLIC_GA_ID` means no analytics.
+3. Creates `.env` from `.env.example` if there is none. **For production builds set
+   `PUBLIC_GA_ID=G-3XNYFV7E2B`** in it. If it's empty, analytics is off.
 4. Copies the shared agent skills from `.agents/skills/` into `.claude/skills/`, where Claude Code reads them.
 5. Installs Playwright Chromium for the end-to-end tests.
 6. Runs `npm test` and `npm run build` to prove the setup works.

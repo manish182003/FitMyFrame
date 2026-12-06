@@ -107,6 +107,8 @@ docs/                     see §7
   try-on use), prices only via their served links/API, and Flipkart is India-only. Details in
   `docs/affiliates.md`.
 - **2026-12-06, launch:** dates set to 2026-12-06, deployed to Cloudflare Workers.
+- **2026-12-06, analytics and search engines:** see §6 step 2. The e2e privacy tests now allow
+  only small Google Analytics hits (`tests/e2e/privacy.ts`) and still fail on any other upload.
 - **2026-12-06, repo:** this file, SETUP.md, `scripts/setup.mjs`, a wider `.gitignore`, pushed
   to GitHub.
 
@@ -116,7 +118,15 @@ docs/                     see §7
    serves 200, 404 works, sitemap and robots are live. Still to do (owner, in the Cloudflare
    dashboard): `www` DNS record + www→apex 301 (DEPLOY.md §4; www did not resolve), Search
    Console, Bing/IndexNow (`npm run indexnow`). Redeploy later with `npm run deploy`.
-2. **GA4:** the owner adds `PUBLIC_GA_ID` (build variable), rebuilds, redeploys. README "GA4 and DebugView".
+2. ~~GA4, Search Console, Bing~~ **Done 2026-12-06.** GA4 property "FitMyFrames" (id 567593533,
+   account 373562632, measurement ID `G-3XNYFV7E2B`, set as `PUBLIC_GA_ID` in the local `.env`;
+   **every build that is deployed must have it**). Search Console (URL-prefix property
+   https://fitmyframes.com/) and Bing Webmaster are verified by meta tags (`site.verification` in
+   `src/config/site.ts`; never remove them), and `sitemap-index.xml` was submitted to both.
+   IndexNow was pinged (96 URLs). Still to do: in GA4 Admin → Custom definitions, register the
+   event-scoped dimensions `face_shape`, `pd_bucket`, `tool`, `store`, `frame_id`, `page`, and mark
+   `scan_completed` and `affiliate_click` as key events. GA returned "Internal error" on a brand-new
+   property, so try again later.
 3. **Affiliate applications** (only after the site is live), using Claude in Chrome with the
    owner's Google sign-in. Order: GlassesUSA (Impact) → Zenni (Impact) → EyeBuyDirect (CJ) →
    SmartBuyGlasses (Awin, product feed) → Vint & York (ShareASale/Awin, data feed) → Warby

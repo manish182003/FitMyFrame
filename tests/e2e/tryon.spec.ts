@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { watchUploads } from './privacy';
 
 /** Virtual try-on with Chromium's fake camera (a moving test pattern, no real face). */
 test.use({
@@ -11,10 +12,7 @@ test.describe('virtual try-on with a fake camera', () => {
 
   test('starts, switches frames with the arrow keys and makes a local-only snapshot', async ({ page }) => {
     test.setTimeout(120_000); // loads the real face model
-    const sent: string[] = [];
-    page.on('request', (r) => {
-      if (r.method() !== 'GET') sent.push(`${r.method()} ${r.url()}`);
-    });
+    const sent = watchUploads(page);
     await page.goto('/try-on/');
     await page.locator('[data-idle] [data-action="start"]').click();
 
