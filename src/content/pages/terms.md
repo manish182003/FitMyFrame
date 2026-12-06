@@ -10,9 +10,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-> **Placeholder notice:** the operator’s legal name, address and governing law below must be completed before launch, and these terms should be reviewed by a qualified professional.
-
-These terms apply to your use of fitmyframes.com (“FitMyFrames”, “we”, “us”), operated by **[legal name – to be completed]**, **[postal address – to be completed]**. By using the site you agree to them. If you do not agree, please do not use the site.
+These terms apply to your use of fitmyframes.com (“FitMyFrames”, “we”, “us”), run by **Manish Joshi**, an individual based in India. By using the site you agree to them. If you do not agree, please do not use the site.
 
 ## 1. Using the site
 
@@ -53,8 +51,8 @@ We may update these terms. The date at the top of this page shows when they last
 
 ## 9. Governing law
 
-These terms are governed by the laws of **[jurisdiction – to be completed]**, without affecting any mandatory consumer protection laws of the country where you live.
+These terms are governed by the laws of **India**, and the courts of India have jurisdiction over any dispute, without affecting any mandatory consumer protection laws of the country where you live.
 
 ## 10. Contact
 
-Questions about these terms: [hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+Questions about these terms: [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).

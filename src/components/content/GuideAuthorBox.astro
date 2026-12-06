@@ -1,8 +1,5 @@
 ---
-/**
- * Author box at the end of each guide. Shows the guide author from src/config/site.ts
- * (PLACEHOLDER until filled in) or, while that is empty, the editorial team.
- */
+/** Author box at the end of each guide. Shows the guide author from src/config/site.ts. */
 import { site } from '../../config/site';
 const a = site.guideAuthor;
 const name = a.name || site.author.name;
@@ -39,7 +36,6 @@ const initials = name
     {role && <p class="text-sm text-mute">{role}</p>}
     {bio && <p class="mt-2 text-sm text-body">{bio}</p>}
     <p class="mt-2 text-sm text-body">
-      {site.reviewer.name ? `Medically reviewed by ${site.reviewer.name}.` : 'Medical review: pending.'}{' '}
       Spotted an error?{' '}
       <a href="/contact/" class="text-link underline underline-offset-4">
         Tell us

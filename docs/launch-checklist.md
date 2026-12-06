@@ -8,16 +8,13 @@ decisions are yours.
 
 - [x] Logo and favicon: made with logofa.st (Lucide glasses, black rounded square) – `public/logo.svg`,
       `public/favicon.svg`; PNGs via `node scripts/generate-icons.mjs`. Optional: a wordmark or custom mark later.
-- [ ] Fill in the operator's legal name, postal address and governing law in
-      `src/content/pages/privacy.md` and `terms.md`, then remove the placeholder notices. Have
-      both reviewed by a qualified professional.
-- [ ] Guide author: optional. Fill `site.guideAuthor` in `src/config/site.ts` only with a real person who
-      agrees to be named; until then guides credit the FitMyFrames Editorial Team.
+- [x] Operator in privacy policy and terms (en + es): Manish Joshi, India; governing law India;
+      contact gyaniexpert@gmail.com (2026-12-06). Optional: add a postal address.
+- [x] Author and guide author: Manish Joshi (`src/config/site.ts`).
 - [ ] Accuracy study: compare PD and face width with optician pupillometer measurements on real people,
       then update "What we have tested" on `/how-it-works/` with the actual method and results.
-- [ ] Medical reviewer: find a licensed optometrist or optician who agrees to review the PD and
-      disclaimer pages. Add them to `src/config/site.ts` → `reviewer` **only after** the review
-      is done. Leave it empty otherwise.
+- [x] Medical reviewer: none. The reviewer feature was removed (2026-12-06); pages say plainly
+      that content is not medically reviewed and cite sources instead.
 - [ ] Set `launched` and every content `published`/`updated` date to the real launch date.
 - [ ] Decide whether to keep or remove the SAMPLE frames (see §5). Do not launch with samples
       that look like real offers. They are clearly badged, but real feeds are better.
@@ -32,7 +29,7 @@ All of these steps are in [`docs/DEPLOY.md`](DEPLOY.md):
 
 - Cloudflare Workers
 - the www redirect
-- Email Routing for contact@ and hello@
+- Email: the site uses gyaniexpert@gmail.com directly (no MX records on the domain; routing optional)
 - Search Console with the top 20 URLs
 - Bing and IndexNow
 - GA4 and DebugView
@@ -106,7 +103,7 @@ Track referring domains in Search Console → Links each month.
 - [ ] Search Console: verify the property, submit the sitemap, request indexing for the top 20 URLs.
 - [ ] Bing: import from Search Console, then run `npm run indexnow`.
 - [ ] GA4: check DebugView. Then check that no GA cookie is set before Accept, using an EU VPN.
-- [ ] Send a test email to hello@ and contact@.
+- [ ] Send a test email to gyaniexpert@gmail.com from the contact page link.
 - [ ] Publish the site's Pinterest business profile **(account)** with the 7 face-shape pins
       from `/pins/` (one pin per board: "Glasses for your face shape").
 - [ ] Post once on your own social profiles. Do not post in communities yet.
@@ -115,15 +112,15 @@ Track referring domains in Search Console → Links each month.
 
 - [ ] **Directories (free, one per day; do not mass-submit):**
 
-  | Directory | URL | Angle |
-  | --- | --- | --- |
-  | AlternativeTo | alternativeto.net | Alternative to store-locked try-ons |
-  | Toolify | toolify.ai | AI face analysis that runs in the browser |
-  | There's An AI For That | theresanaiforthat.com | Face shape detector |
-  | Futurepedia | futurepedia.io | Try-on and PD meter |
-  | SaaSHub | saashub.com | Free glasses tools |
-  | Uneed | uneed.best | Launch listing |
-  | Indie Hackers | indiehackers.com/products | Product page and build story |
+  | Directory              | URL                       | Angle                                     |
+  | ---------------------- | ------------------------- | ----------------------------------------- |
+  | AlternativeTo          | alternativeto.net         | Alternative to store-locked try-ons       |
+  | Toolify                | toolify.ai                | AI face analysis that runs in the browser |
+  | There's An AI For That | theresanaiforthat.com     | Face shape detector                       |
+  | Futurepedia            | futurepedia.io            | Try-on and PD meter                       |
+  | SaaSHub                | saashub.com               | Free glasses tools                        |
+  | Uneed                  | uneed.best                | Launch listing                            |
+  | Indie Hackers          | indiehackers.com/products | Product page and build story              |
 
 - [ ] **Product Hunt (account), aim for a Tuesday–Thursday about 2 weeks after launch:**
   - Tagline: "Measure your face for glasses – privately, in your browser".
@@ -140,12 +137,12 @@ Track referring domains in Search Console → Links each month.
 
 ### Reddit plan (week 1 onwards, slow and helpful)
 
-| Community | What to do | What not to do |
-| --- | --- | --- |
-| r/glasses, r/eyeglasses | Answer "what's my PD / what size do I need" with a full answer; link the PD ruler or calculator only when it helps | No launch post, no repeated links |
-| r/SideProject, r/webdev | One build post: on-device MediaPipe, privacy, Astro static site | No affiliate links |
-| r/privacy (read the rules first) | Only if the rules allow it: how camera tools can work without uploads | No marketing tone |
-| r/OculusQuest, r/virtualreality | Answer IPD questions with the ANSUR II average PD data page | No tool spam |
+| Community                        | What to do                                                                                                         | What not to do                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| r/glasses, r/eyeglasses          | Answer "what's my PD / what size do I need" with a full answer; link the PD ruler or calculator only when it helps | No launch post, no repeated links |
+| r/SideProject, r/webdev          | One build post: on-device MediaPipe, privacy, Astro static site                                                    | No affiliate links                |
+| r/privacy (read the rules first) | Only if the rules allow it: how camera tools can work without uploads                                              | No marketing tone                 |
+| r/OculusQuest, r/virtualreality  | Answer IPD questions with the ANSUR II average PD data page                                                        | No tool spam                      |
 
 Rules:
 
@@ -172,14 +169,14 @@ Offer the face shape chart (`/face-shape-chart/`, embed code with credit link) a
 embeddable PD meter (`/embed/`). Find targets with these searches. Contact each one personally,
 with no templates in bulk:
 
-| Target type | Search to find them | Offer |
-| --- | --- | --- |
-| Hair stylists and salon blogs | "face shape haircut guide" blog | Face shape chart embed |
-| Men's grooming blogs | "beard styles for face shape" | Chart plus beard pages |
-| Independent opticians' blogs | "glasses for your face shape" optician blog | Chart; PD meter embed for their customers |
-| Budget-glasses and frugal-living blogs | "how to buy glasses online cheap" | Printable PD ruler, PD meter embed |
-| VR/AR forums and wikis | "IPD setting" guide | Average PD data page |
-| School nurse and low-vision resources | "children's glasses resources" | PD ruler (with the "child: see an optician" note) |
+| Target type                            | Search to find them                         | Offer                                             |
+| -------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| Hair stylists and salon blogs          | "face shape haircut guide" blog             | Face shape chart embed                            |
+| Men's grooming blogs                   | "beard styles for face shape"               | Chart plus beard pages                            |
+| Independent opticians' blogs           | "glasses for your face shape" optician blog | Chart; PD meter embed for their customers         |
+| Budget-glasses and frugal-living blogs | "how to buy glasses online cheap"           | Printable PD ruler, PD meter embed                |
+| VR/AR forums and wikis                 | "IPD setting" guide                         | Average PD data page                              |
+| School nurse and low-vision resources  | "children's glasses resources"              | PD ruler (with the "child: see an optician" note) |
 
 Track contacts in a simple sheet: site, contact, date, reply, link (yes/no). Follow up once.
 

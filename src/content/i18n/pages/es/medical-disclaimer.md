@@ -51,10 +51,10 @@ Pide a un óptico-optometrista u oftalmólogo que tome tus medidas, y no confíe
 
 Nuestras herramientas no detectan enfermedades oculares. Busca atención médica rápida ante una pérdida repentina de visión, visión doble repentina, destellos de luz o muchas moscas volantes nuevas, una cortina sobre parte de la visión, dolor ocular o un ojo rojo y doloroso.
 
-## Revisión médica
+## Quién escribe el contenido
 
-Nuestro equipo editorial redacta el contenido y comprueba las cifras de salud con las fuentes de cada página. Estamos trabajando para que un profesional de la visión colegiado revise el contenido; hasta entonces, las páginas indican «Revisión médica: pendiente».
+El contenido lo escribe Manish Joshi, que gestiona FitMyFrames y no es profesional de la visión. Ningún óptico, optometrista u oftalmólogo ha revisado el contenido de salud. En su lugar, cada cifra de salud se comprueba con la fuente publicada que aparece en su página, para que puedas verificarla tú mismo.
 
 ## Preguntas
 
-Si crees que algo es inexacto, escríbenos a [hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+Si crees que algo es inexacto, escríbenos a [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).

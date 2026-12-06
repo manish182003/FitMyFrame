@@ -7,8 +7,8 @@ eyebrow: "About us"
 faq:
   - q: "Is FitMyFrames owned by a glasses store?"
     a: "No. We are independent and do not sell glasses. We link to several stores and may earn affiliate commissions, which we disclose."
-  - q: "Who reviews your health content?"
-    a: "Our editorial team checks every health figure against the cited source. A medical review by a licensed eye care professional is planned; until it happens, pages are marked “Medical review: pending”."
+  - q: "Who writes FitMyFrames, and is it medically reviewed?"
+    a: "FitMyFrames is built and written by Manish Joshi, who is not an eye care professional. The content is not medically reviewed. Instead, every health figure links to its published source so you can check it, and we say clearly when you should see an optician."
 sources:
   - title: "Face landmark detection guide (MediaPipe Face Landmarker)"
     url: "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker"
@@ -69,15 +69,15 @@ The measurement code is covered by automated tests using synthetic faces with kn
 
 ## Editorial standards
 
-Our content is written by the **FitMyFrames Editorial Team**. (A named guide author with credentials is a placeholder until one is confirmed; we will not invent one.) Every health figure is checked against its source before publishing, and each page shows when it was last updated. Styling advice (such as which frames suit a face shape) reflects common eyewear styling guidance and is labeled as such, not presented as science.
+FitMyFrames is built and written by **Manish Joshi**, who runs the site from India. Every health figure is checked against its source before publishing, and each page shows when it was last updated. Styling advice (such as which frames suit a face shape) reflects common eyewear styling guidance and is labeled as such, not presented as science.
 
-### Medical review
+### No medical review
 
-> **Placeholder:** we are looking for a licensed optometrist or optician to review our health content. Once a reviewer has agreed and completed a review, their name, credentials and a link to verify them will appear here and on each reviewed page. Until then, pages show “Medical review: pending”.
+Manish is not an optometrist, optician or doctor, and our health content has not been reviewed by one. We do not claim otherwise. That is why every health figure links to its source, and why our pages tell you when a professional measurement or eye exam is the better choice. Read our [medical disclaimer](/medical-disclaimer/).
 
 ### Corrections
 
-If you find an error, email [hello@fitmyframes.com](mailto:hello@fitmyframes.com). We fix factual errors promptly and update the page date.
+If you find an error, email [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com). We fix factual errors promptly and update the page date.
 
 ## How we are funded
 

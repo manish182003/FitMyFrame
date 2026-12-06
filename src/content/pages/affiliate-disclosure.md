@@ -42,4 +42,4 @@ This disclosure follows the US Federal Trade Commission’s guidance that materi
 
 ## Questions
 
-If you have a question about a link or a store, email [hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+If you have a question about a link or a store, email [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).

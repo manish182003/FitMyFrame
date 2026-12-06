@@ -26,9 +26,9 @@ updated: '2026-12-06'
 lang: es
 ---
 
-> **Aviso de marcador de posición:** antes del lanzamiento deben completarse el nombre legal y la dirección postal del titular, y un profesional cualificado debe revisar este texto. En caso de discrepancia, prevalece la versión en inglés.
+> En caso de discrepancia entre esta traducción y la versión en inglés, prevalece la versión en inglés.
 
-**Quiénes somos:** FitMyFrames (fitmyframes.com) lo gestiona **[nombre legal – por completar]**, **[dirección postal – por completar]**. Contacto: [hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+**Quiénes somos:** FitMyFrames (fitmyframes.com) lo gestiona **Manish Joshi**, una persona física residente en la India, que es responsable de tus datos personales en esta web. Contacto: [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).
 
 ## Resumen
 
@@ -79,7 +79,7 @@ La web se aloja en Cloudflare (Workers, archivos estáticos). Cloudflare trata d
 
 ## Correo, menores y tus derechos
 
-Si nos escribes, usamos tu dirección solo para responder. La web no está dirigida a menores; las medidas se quedan en el dispositivo usado. Según dónde vivas (por ejemplo, el RGPD en la UE), puedes acceder, rectificar, suprimir u oponerte al tratamiento de tus datos y retirar tu consentimiento: escríbenos a [hello@fitmyframes.com](mailto:hello@fitmyframes.com). También puedes reclamar ante tu autoridad de protección de datos (en España, la AEPD).
+Si nos escribes, usamos tu dirección solo para responder. La web no está dirigida a menores; las medidas se quedan en el dispositivo usado. Según dónde vivas (por ejemplo, el RGPD en la UE), puedes acceder, rectificar, suprimir u oponerte al tratamiento de tus datos y retirar tu consentimiento: escríbenos a [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com). También puedes reclamar ante tu autoridad de protección de datos (en España, la AEPD).
 
 ## Cambios
 

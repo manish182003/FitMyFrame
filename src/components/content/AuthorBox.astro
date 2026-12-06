@@ -16,27 +16,9 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   <span>
     {t('ab.by')}{' '}
     <a href={site.author.url} class="text-body underline underline-offset-4 hover:text-ink">
-      {lang === 'en' ? site.author.name : t('ab.team')}
+      {site.author.name}
     </a>
   </span>
-  {site.reviewer.name ? (
-    <span>
-      {t('ab.reviewed')}{' '}
-      {site.reviewer.url ? (
-        <a href={site.reviewer.url} class="text-body underline underline-offset-4">
-          {site.reviewer.name}
-          {site.reviewer.credentials && `, ${site.reviewer.credentials}`}
-        </a>
-      ) : (
-        <span class="text-body">
-          {site.reviewer.name}
-          {site.reviewer.credentials && `, ${site.reviewer.credentials}`}
-        </span>
-      )}
-    </span>
-  ) : (
-    <span title={t('ab.pendingTitle')}>{t('ab.pending')}</span>
-  )}
   <span>
     {t('ab.updated')} <time datetime={iso(updated)}>{fmt(updated)}</time>
   </span>

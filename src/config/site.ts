@@ -7,33 +7,23 @@ export const site = {
     'Find glasses that fit your face: face shape, PD and frame size in one free, private camera scan, then frames in your exact size from several stores.',
   locale: 'en_US',
   lang: 'en',
-  /** Contact address (set up Cloudflare Email Routing before launch, see docs/launch-checklist.md). */
-  email: 'hello@fitmyframes.com',
+  /** Public contact address (the owner's own inbox). */
+  email: 'gyaniexpert@gmail.com',
+  /** The person who runs the site (shown in the privacy policy, terms and about page). */
+  owner: { name: 'Manish Joshi', country: 'India' },
   /** Logo mark (made with logofa.st). After changing it, run node scripts/generate-icons.mjs. */
   logo: '/logo.svg',
   ogDefault: '/og-default.png',
   /** Social profiles for Organization schema "sameAs". Add when they exist. */
   sameAs: [] as string[],
-  /**
-   * Medical reviewer – PLACEHOLDER. Fill in a real, consenting, licensed optician/optometrist.
-   * While `name` is empty the site shows "Medical review: pending" and emits no reviewer schema.
-   */
-  reviewer: {
-    name: '',
-    credentials: '', // e.g. "OD" or "ABOC-certified optician"
-    url: '', // a page that verifies the person (license lookup / professional profile)
-  },
-  /** Author/organization shown on articles. */
-  author: { name: 'FitMyFrames Editorial Team', url: '/about/' },
-  /**
-   * Guide author – PLACEHOLDER. Fill in the real person who writes the guides (name, role, a
-   * one-sentence bio and a profile URL). While `name` is empty, guides show the editorial team.
-   */
+  /** Author shown on articles and tool pages. */
+  author: { name: 'Manish Joshi', url: '/about/' },
+  /** Guide author box at the end of each guide. */
   guideAuthor: {
-    name: '',
-    role: '',
-    bio: '',
-    url: '',
+    name: 'Manish Joshi',
+    role: 'Founder of FitMyFrames',
+    bio: 'Manish builds the FitMyFrames tools and writes the guides. Manish is not an optician or eye doctor, so every health figure in a guide links to its published source, and the guides are general information, not medical advice.',
+    url: '/about/',
   },
   /** Date the site's content was first published (update on launch day). */
   launched: '2026-12-05',

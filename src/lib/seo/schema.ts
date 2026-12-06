@@ -15,6 +15,7 @@ export function organization(): JsonLd {
     url: `${site.url}/`,
     logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-512.png'), width: 512, height: 512 },
     email: site.email,
+    founder: { '@type': 'Person', name: site.owner.name },
     ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   };
 }
@@ -109,16 +110,6 @@ export function howTo(opts: {
   };
 }
 
-export function reviewer(): JsonLd | null {
-  if (!site.reviewer.name) return null;
-  return {
-    '@type': 'Person',
-    name: site.reviewer.name,
-    ...(site.reviewer.credentials ? { honorificSuffix: site.reviewer.credentials } : {}),
-    ...(site.reviewer.url ? { url: site.reviewer.url } : {}),
-  };
-}
-
 export function article(opts: {
   headline: string;
   description: string;
@@ -130,7 +121,6 @@ export function article(opts: {
 }): JsonLd[] {
   const inLanguage = opts.inLanguage ?? 'en';
   const url = absoluteUrl(opts.path);
-  const rev = reviewer();
   return [
     {
       '@type': 'Article',
@@ -141,7 +131,7 @@ export function article(opts: {
       datePublished: opts.datePublished,
       dateModified: opts.dateModified,
       inLanguage,
-      author: { '@type': 'Organization', name: site.author.name, url: absoluteUrl(site.author.url) },
+      author: { '@type': 'Person', name: site.author.name, url: absoluteUrl(site.author.url) },
       publisher: { '@id': ORG_ID },
     },
     {
@@ -151,8 +141,6 @@ export function article(opts: {
       name: opts.headline,
       inLanguage,
       isPartOf: { '@id': SITE_ID },
-      lastReviewed: opts.dateModified,
-      ...(rev ? { reviewedBy: rev } : {}),
     },
   ];
 }

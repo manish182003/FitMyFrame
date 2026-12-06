@@ -27,8 +27,8 @@ and `src/content/face-shapes/*.mdx` (face shape guides).
    children to see an optician/optometrist.
 5. **Affiliate honesty.** Store links only via `/go/…` with `rel="sponsored nofollow noopener"`
    and a disclosure nearby. Never claim we tested a frame we have not tested.
-6. **Medical reviewer** stays a placeholder until a real, consenting, licensed person reviews the
-   page. Configure in `src/config/site.ts` → `reviewer`; never type a name into copy.
+6. **No medical reviewer.** The site is written by Manish Joshi, who is not an eye care
+   professional. Never claim or imply a medical review; cite a source for every health figure.
 7. **Face shape is styling, not science.** Say "styling guides suggest", not "research shows".
    Do not quote face shape prevalence figures – we have no reliable source.
 
@@ -113,10 +113,9 @@ AAO pages returned HTTP 403 to automated checks in December 2026; prefer sources
 - Every guide → 4–6 `related` pages; PD guides ↔ PD tools; prescription guides ↔ the two prescription tools.
 - Any accuracy claim → `/how-it-works/`.
 
-## 6a. Guide author and reviewer
+## 6a. Guide author
 
-`site.guideAuthor` and `site.reviewer` in `src/config/site.ts` are empty placeholders. Until a real, consenting
-person is added, guides are credited to the FitMyFrames Editorial Team and show "Medical review: pending".
+`site.guideAuthor` in `src/config/site.ts` is Manish Joshi. There is no reviewer (removed 2026-12-06).
 Never invent a name, credential or quote.
 
 ## 6b. Test reporting

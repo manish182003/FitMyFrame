@@ -9,9 +9,9 @@ updated: '2026-12-06'
 lang: es
 ---
 
-> **Aviso de marcador de posición:** antes del lanzamiento deben completarse el nombre legal y la dirección postal y la ley aplicable del titular, y un profesional cualificado debe revisar este texto. En caso de discrepancia, prevalece la versión en inglés.
+> En caso de discrepancia entre esta traducción y la versión en inglés, prevalece la versión en inglés.
 
-Estos términos se aplican al uso de fitmyframes.com («FitMyFrames», «nosotros»), gestionado por **[nombre legal – por completar]**, **[dirección postal – por completar]**. Al usar la web los aceptas.
+Estos términos se aplican al uso de fitmyframes.com («FitMyFrames», «nosotros»), gestionado por **Manish Joshi**, una persona física residente en la India. Al usar la web los aceptas.
 
 ## Resumen
 
@@ -52,8 +52,8 @@ En la medida permitida por la ley, no respondemos de pérdidas indirectas o deri
 
 ## 8. Cambios y ley aplicable
 
-Podemos actualizar estos términos; la fecha indica el último cambio. Se rigen por las leyes de **[jurisdicción – por completar]**, sin perjuicio de las normas imperativas de protección del consumidor de tu país.
+Podemos actualizar estos términos; la fecha indica el último cambio. Se rigen por las leyes de la **India**, y los tribunales de la India son competentes para cualquier controversia, sin perjuicio de las normas imperativas de protección del consumidor de tu país.
 
 ## 9. Contacto
 
-[hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+[gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).

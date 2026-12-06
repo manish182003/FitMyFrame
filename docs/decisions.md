@@ -176,7 +176,7 @@ Frame measurements follow the ISO 8624 boxing system: lens width (A), bridge (DB
 
 ## 4. Content & compliance decisions
 
-- No invented reviews, testimonials, counts, awards or experts. The medical reviewer is a visible placeholder
+- No invented reviews, testimonials, counts, awards or experts. (Update 2026-12-06: the reviewer feature was removed; the owner has no medical reviewer.) The medical reviewer was a visible placeholder
   (`src/config/site.ts → reviewer`) that the owner fills in. While it's empty, the UI shows
   "Medical review: pending".
 - Frames catalog entries are marked `sample: true` and shown with a "Sample listing" badge until real
@@ -208,17 +208,17 @@ Frame measurements follow the ISO 8624 boxing system: lens width (A), bridge (DB
 
 ## 6. Phase 3 decisions (2026-12-06)
 
-| Topic | Decision | Why |
-| --- | --- | --- |
-| Languages shipped | English + Spanish published; pt-BR, de, fr, ja have slugs and route ids but are off (`PUBLISHED_LOCALES`) | Owner asked to ship one extra language now to save effort; the rest can be switched on per language without code changes. |
-| i18n structure | Astro i18n (`prefixDefaultLocale: false`), typed JSON dictionaries, per-language content collections, shared views; one catch-all route for translated pages | One template per page type, so a fix lands in every language. |
-| Slugs | Localized ASCII slugs per language (`/es/medir-distancia-pupilar/`) | Native keywords in URLs; ASCII avoids encoding problems in shares and logs. |
-| English-only content | Guides and hairstyle/beard pages; marked "(English)" with `hreflang="en"` in other languages | Brief: translate tools, face shapes, best-glasses and legal pages only. |
-| Legal translations | Same meaning; Spanish legal pages state the English version prevails | Avoids two diverging legal texts before a professional review. |
-| Hosting | Cloudflare Workers static assets (`wrangler.jsonc`), not Pages | Cloudflare's recommended path; no `*.workers.dev`/preview hosts; free static requests. See docs/DEPLOY.md. |
-| CSP | Full CSP stays a per-page `<meta>` (hashes from Astro); `_headers` adds `frame-ancestors`, `object-src`, `base-uri`, `form-action`, `upgrade-insecure-requests` | A meta CSP cannot carry frame-ancestors; static headers cannot carry per-build hashes. |
-| Ads | Built and off: AdSlot only on article layouts, reserved height, loads after `ad_storage` consent; ads.txt generated empty | Brief: ads-ready but disabled; never near camera tools. |
-| Consent storage | `fmf.consent` = `{"analytics","ads"}`; legacy string still read | Separate analytics and ad choices (Consent Mode v2). |
-| 404 | Static page with client-side search over all titles in the visitor's language | Works on a static host with no search service and no third-party script. |
-| Error logging | Console by default; optional endpoint; reports scrubbed of queries, measurements, emails and data/blob URLs | Useful diagnostics without personal data. |
-| Sitemaps | One sitemap per language in `sitemap-index.xml`, each URL with hreflang alternates + x-default | Brief; easier per-language coverage checks in Search Console. |
+| Topic                | Decision                                                                                                                                                        | Why                                                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Languages shipped    | English + Spanish published; pt-BR, de, fr, ja have slugs and route ids but are off (`PUBLISHED_LOCALES`)                                                       | Owner asked to ship one extra language now to save effort; the rest can be switched on per language without code changes. |
+| i18n structure       | Astro i18n (`prefixDefaultLocale: false`), typed JSON dictionaries, per-language content collections, shared views; one catch-all route for translated pages    | One template per page type, so a fix lands in every language.                                                             |
+| Slugs                | Localized ASCII slugs per language (`/es/medir-distancia-pupilar/`)                                                                                             | Native keywords in URLs; ASCII avoids encoding problems in shares and logs.                                               |
+| English-only content | Guides and hairstyle/beard pages; marked "(English)" with `hreflang="en"` in other languages                                                                    | Brief: translate tools, face shapes, best-glasses and legal pages only.                                                   |
+| Legal translations   | Same meaning; Spanish legal pages state the English version prevails                                                                                            | Avoids two diverging legal texts before a professional review.                                                            |
+| Hosting              | Cloudflare Workers static assets (`wrangler.jsonc`), not Pages                                                                                                  | Cloudflare's recommended path; no `*.workers.dev`/preview hosts; free static requests. See docs/DEPLOY.md.                |
+| CSP                  | Full CSP stays a per-page `<meta>` (hashes from Astro); `_headers` adds `frame-ancestors`, `object-src`, `base-uri`, `form-action`, `upgrade-insecure-requests` | A meta CSP cannot carry frame-ancestors; static headers cannot carry per-build hashes.                                    |
+| Ads                  | Built and off: AdSlot only on article layouts, reserved height, loads after `ad_storage` consent; ads.txt generated empty                                       | Brief: ads-ready but disabled; never near camera tools.                                                                   |
+| Consent storage      | `fmf.consent` = `{"analytics","ads"}`; legacy string still read                                                                                                 | Separate analytics and ad choices (Consent Mode v2).                                                                      |
+| 404                  | Static page with client-side search over all titles in the visitor's language                                                                                   | Works on a static host with no search service and no third-party script.                                                  |
+| Error logging        | Console by default; optional endpoint; reports scrubbed of queries, measurements, emails and data/blob URLs                                                     | Useful diagnostics without personal data.                                                                                 |
+| Sitemaps             | One sitemap per language in `sitemap-index.xml`, each URL with hreflang alternates + x-default                                                                  | Brief; easier per-language coverage checks in Search Console.                                                             |

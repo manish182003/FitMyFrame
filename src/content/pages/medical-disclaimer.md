@@ -46,10 +46,10 @@ Get your measurements taken by an optician, optometrist or ophthalmologist – a
 
 Our tools cannot detect eye disease. Seek medical attention promptly for sudden vision loss, sudden double vision, flashes of light or a shower of new floaters, a curtain over part of your vision, eye pain, or a red, painful eye. These can be signs of conditions that need urgent treatment.
 
-## Medical review
+## Who writes our content
 
-Our editorial team writes the content on this site and checks health figures against the sources listed on each page. We are working to have our health content reviewed by a licensed eye care professional. Until then, pages show “Medical review: pending”. We will name the reviewer and their credentials on our [about page](/about/) once a review has taken place.
+The content on this site is written by Manish Joshi, who runs FitMyFrames and is not an eye care professional. Health content has not been reviewed by an optician, optometrist or ophthalmologist. Instead, every health figure is checked against the published source listed on its page, so you can verify it yourself. See our [about page](/about/) for how we work.
 
 ## Questions
 
-If you think something on this site is inaccurate, please tell us at [hello@fitmyframes.com](mailto:hello@fitmyframes.com). We correct errors promptly and note significant changes on the page.
+If you think something on this site is inaccurate, please tell us at [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com). We correct errors promptly and note significant changes on the page.

@@ -42,4 +42,4 @@ Esta divulgación sigue la guía de la Comisión Federal de Comercio de EE. UU. 
 
 ## Preguntas
 
-Escríbenos a [hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+Escríbenos a [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).

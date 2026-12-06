@@ -4,7 +4,7 @@
  */
 import type { TryOnAsset } from './assets';
 import type { Placement } from './placement';
-import { STYLE_DEFS, type FrameGeometry, type TryOnColor } from './styles';
+import { STYLE_DEFS, type FrameGeometry, type FramePart, type Pt, type TryOnColor } from './styles';
 
 let tortoise: CanvasPattern | null | undefined;
 
@@ -49,66 +49,223 @@ function rimPaint(ctx: CanvasRenderingContext2D, color: TryOnColor): string | Ca
   return color.rim;
 }
 
-function drawGeometry(ctx: CanvasRenderingContext2D, g: FrameGeometry, color: TryOnColor): void {
+/** Contact shadow on the face below the frame, sized in millimeters (device px offsets). */
+function setContactShadow(ctx: CanvasRenderingContext2D, pxPerMm: number, strength = 0.32): void {
+  ctx.shadowColor = `rgba(0,0,0,${strength})`;
+  ctx.shadowBlur = Math.max(2, 1.8 * pxPerMm);
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = Math.max(1, 2.2 * pxPerMm);
+}
+
+const noShadow = (ctx: CanvasRenderingContext2D) => {
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+};
+
+/** Glass: almost clear, slightly darker toward the edge, with one soft glare band. */
+function drawLenses(ctx: CanvasRenderingContext2D, g: FrameGeometry, color: TryOnColor): void {
+  const lenses = g.parts.filter((p) => p.role === 'lens');
+  lenses.forEach((p, i) => {
+    const c = g.lensCenters[i] ?? g.lensCenters[0];
+    const w = g.lensWidthMm;
+    const h = g.lensHeightMm;
+    const lens = path(p.d);
+    ctx.save();
+    ctx.clip(lens);
+    ctx.fillStyle = 'rgba(190, 210, 228, 0.06)';
+    ctx.fill(lens);
+    // Edge darkening: the lens edge is thicker and catches the rim's color.
+    ctx.strokeStyle = color.id === 'tortoise' ? 'rgba(60,30,10,0.16)' : 'rgba(20,28,36,0.14)';
+    ctx.lineWidth = 3.2;
+    ctx.stroke(lens);
+    // Diagonal glare band, top-left to bottom-right, on the upper half.
+    const glare = ctx.createLinearGradient(c.x - w * 0.5, c.y - h * 0.5, c.x + w * 0.15, c.y + h * 0.2);
+    glare.addColorStop(0, 'rgba(255,255,255,0)');
+    glare.addColorStop(0.32, 'rgba(255,255,255,0)');
+    glare.addColorStop(0.42, 'rgba(255,255,255,0.16)');
+    glare.addColorStop(0.5, 'rgba(255,255,255,0.05)');
+    glare.addColorStop(0.58, 'rgba(255,255,255,0.11)');
+    glare.addColorStop(0.66, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glare;
+    ctx.fill(lens);
+    // Faint sheen near the top edge.
+    const sheen = ctx.createLinearGradient(0, c.y - h / 2, 0, c.y);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.10)');
+    sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sheen;
+    ctx.fill(lens);
+    ctx.restore();
+  });
+}
+
+/** Light from above: lighter top edge, darker underside – applied on top of any paint. */
+function lightingGradient(ctx: CanvasRenderingContext2D, g: FrameGeometry, strong: boolean): CanvasGradient {
+  const top = -g.lensHeightMm / 2 - 3;
+  const bottom = g.lensHeightMm / 2 + 3;
+  const grad = ctx.createLinearGradient(0, top, 0, bottom);
+  grad.addColorStop(0, `rgba(255,255,255,${strong ? 0.38 : 0.24})`);
+  grad.addColorStop(0.3, 'rgba(255,255,255,0.04)');
+  grad.addColorStop(0.6, 'rgba(0,0,0,0.06)');
+  grad.addColorStop(1, `rgba(0,0,0,${strong ? 0.3 : 0.34})`);
+  return grad;
+}
+
+function drawGeometry(
+  ctx: CanvasRenderingContext2D,
+  g: FrameGeometry,
+  color: TryOnColor,
+  pxPerMm: number,
+): void {
   const acetate = g.kind === 'acetate';
+  const rimless = g.kind === 'rimless';
   const metal = color.id === 'crystal' ? '#9ba2a9' : rimPaint(ctx, color);
   const lowerRim = color.metal ? color.rim : '#9ba2a9';
+  const shiny = !acetate || color.metal;
 
-  // Lenses: faint tint plus a soft reflection.
-  g.parts
-    .filter((p) => p.role === 'lens')
-    .forEach((p, i) => {
-      const c = g.lensCenters[i] ?? g.lensCenters[0];
-      ctx.fillStyle = 'rgba(175, 200, 225, 0.10)';
-      ctx.fill(path(p.d));
-      const grad = ctx.createLinearGradient(
-        c.x - g.lensWidthMm / 2,
-        c.y - g.lensHeightMm / 2,
-        c.x + g.lensWidthMm * 0.1,
-        c.y + g.lensHeightMm * 0.1,
-      );
-      grad.addColorStop(0, 'rgba(255,255,255,0.22)');
-      grad.addColorStop(0.45, 'rgba(255,255,255,0.05)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = grad;
-      ctx.fill(path(p.d));
-    });
+  drawLenses(ctx, g, color);
 
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.shadowColor = 'rgba(0,0,0,0.3)';
-  ctx.shadowBlur = 6;
-  ctx.shadowOffsetY = 2;
-  for (const p of g.parts) {
-    if (p.role === 'lens') continue;
-    let paint: string | CanvasPattern;
-    if (p.role === 'brow') paint = color.metal ? '#1d1d1d' : rimPaint(ctx, color);
-    else if (g.kind === 'rimless' && p.role === 'rim') paint = 'rgba(120,130,140,0.55)';
-    else if (g.style === 'browline' && p.role === 'rim') paint = lowerRim;
-    else if (acetate) paint = rimPaint(ctx, color);
-    else paint = metal;
-    ctx.strokeStyle = paint;
+  const solid = g.parts.filter((p) => p.role !== 'lens');
+  const paintOf = (p: FramePart): string | CanvasPattern => {
+    if (p.role === 'brow') return color.metal ? '#1d1d1d' : rimPaint(ctx, color);
+    if (rimless && p.role === 'rim') return 'rgba(120,130,140,0.55)';
+    if (g.style === 'browline' && p.role === 'rim') return lowerRim;
+    if (acetate) return rimPaint(ctx, color);
+    return metal;
+  };
+
+  // 1. Groove: a thin dark line just inside each rim, where the lens sits in the frame.
+  if (!rimless) {
+    g.parts
+      .filter((p) => p.role === 'lens')
+      .forEach((p, i) => {
+        const rim = solid.filter((q) => q.role === 'rim')[i];
+        if (!rim) return;
+        ctx.save();
+        ctx.clip(path(p.d));
+        ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+        ctx.lineWidth = rim.width + 0.7;
+        ctx.stroke(path(p.d));
+        ctx.restore();
+      });
+  }
+
+  // 2. Base paint with a soft contact shadow on the face.
+  setContactShadow(ctx, pxPerMm, rimless ? 0.18 : color.id === 'crystal' ? 0.2 : 0.32);
+  for (const p of solid) {
+    ctx.strokeStyle = paintOf(p);
     ctx.lineWidth = p.width;
     ctx.stroke(path(p.d));
-    if (color.id === 'crystal' && acetate && p.role === 'rim') {
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = 'rgba(80,90,100,0.55)';
-      ctx.lineWidth = 0.3;
+  }
+  noShadow(ctx);
+
+  if (!rimless) {
+    // 3. Lighting over the paint (works for solid colors and the tortoise pattern).
+    ctx.strokeStyle = lightingGradient(ctx, g, shiny);
+    for (const p of solid) {
+      ctx.lineWidth = p.width;
       ctx.stroke(path(p.d));
-      ctx.shadowColor = 'rgba(0,0,0,0.3)';
+    }
+    // 4. Specular edge: a thin highlight on the upper half of each part.
+    const spec = ctx.createLinearGradient(0, -g.lensHeightMm / 2 - 2, 0, 0);
+    spec.addColorStop(0, `rgba(255,255,255,${shiny ? 0.7 : 0.45})`);
+    spec.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = spec;
+    for (const p of solid) {
+      const w = Math.max(0.18, p.width * (shiny ? 0.22 : 0.16));
+      ctx.save();
+      ctx.translate(0, -p.width * 0.22);
+      ctx.lineWidth = w;
+      ctx.stroke(path(p.d));
+      ctx.restore();
     }
   }
-  // Metal highlight
-  if (!acetate || color.metal) {
-    ctx.shadowColor = 'transparent';
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-    for (const p of g.parts)
-      if (p.role !== 'lens' && p.role !== 'brow' && g.kind !== 'rimless') {
-        ctx.lineWidth = Math.max(0.25, p.width * 0.3);
-        ctx.stroke(path(p.d));
-      }
+  if (color.id === 'crystal' && acetate) {
+    ctx.strokeStyle = 'rgba(80,90,100,0.5)';
+    ctx.lineWidth = 0.3;
+    for (const p of solid) if (p.role === 'rim') ctx.stroke(path(p.d));
   }
-  ctx.shadowColor = 'transparent';
+
+  // 5. Nose pads (metal and rimless frames rest on pads, not on the bridge).
+  if (!acetate) {
+    const B = g.bridgeMm;
+    const H = g.lensHeightMm;
+    for (const s of [-1, 1]) {
+      const px = s * (B / 2 - 0.6);
+      const py = H * 0.06;
+      ctx.strokeStyle = 'rgba(150,155,160,0.9)';
+      ctx.lineWidth = 0.45;
+      ctx.beginPath();
+      ctx.moveTo(s * (B / 2 + 0.8), -H * 0.2);
+      ctx.quadraticCurveTo(s * (B / 2 - 0.2), -H * 0.08, px, py - 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(235,238,240,0.55)';
+      ctx.strokeStyle = 'rgba(120,125,130,0.6)';
+      ctx.lineWidth = 0.25;
+      ctx.beginPath();
+      ctx.ellipse(px, py, 1.3, 2.6, s * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  // 6. Hinge rivets on acetate fronts.
+  if (acetate) {
+    for (const a of g.templeAnchors) {
+      const x = a.x - Math.sign(a.x) * 2.2;
+      const grad = ctx.createRadialGradient(x - 0.2, a.y - 0.25, 0.05, x, a.y, 0.75);
+      grad.addColorStop(0, '#f4f4f4');
+      grad.addColorStop(0.6, '#a9adb2');
+      grad.addColorStop(1, '#5d6166');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, a.y, 0.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+/** A temple arm: tapers from the hinge and fades out where it passes behind the ear. */
+function drawArm(
+  ctx: CanvasRenderingContext2D,
+  arm: [Pt, Pt],
+  color: string,
+  width: number,
+  pxPerMm: number,
+): void {
+  const [h, e] = arm;
+  const dx = e.x - h.x;
+  const dy = e.y - h.y;
+  const len = Math.hypot(dx, dy);
+  if (len < 1) return;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const at = (t: number) => ({ x: h.x + dx * t, y: h.y + dy * t, w: (width / 2) * (1 - 0.65 * t) });
+  const quad = (t0: number, t1: number) => {
+    const p0 = at(t0);
+    const p1 = at(t1);
+    ctx.beginPath();
+    ctx.moveTo(p0.x + nx * p0.w, p0.y + ny * p0.w);
+    ctx.lineTo(p1.x + nx * p1.w, p1.y + ny * p1.w);
+    ctx.lineTo(p1.x - nx * p1.w, p1.y - ny * p1.w);
+    ctx.lineTo(p0.x - nx * p0.w, p0.y - ny * p0.w);
+    ctx.closePath();
+    ctx.fill();
+  };
+  ctx.save();
+  ctx.fillStyle = color;
+  setContactShadow(ctx, pxPerMm, 0.22);
+  quad(0, 0.7);
+  noShadow(ctx);
+  // Fade out over the last 30% so the arm seems to pass behind the ear.
+  const steps = 6;
+  for (let i = 0; i < steps; i++) {
+    ctx.globalAlpha = 1 - (i + 1) / (steps + 1);
+    quad(0.7 + (0.3 * i) / steps, 0.7 + (0.3 * (i + 1)) / steps);
+  }
+  ctx.restore();
 }
 
 export interface SceneFrame {
@@ -161,28 +318,13 @@ export function drawScene(
     1.5,
     (asset.kind === 'drawn' ? Math.max(1.4, STYLE_DEFS[asset.geometry.style].rim) : 2.5) * pl.pxPerMm,
   );
-  ctx.save();
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = armColor;
-  ctx.lineWidth = armWidth;
-  ctx.shadowColor = 'rgba(0,0,0,0.25)';
-  ctx.shadowBlur = 4;
-  for (const arm of [pl.arms.left, pl.arms.right]) {
-    if (!arm) continue;
-    ctx.beginPath();
-    ctx.moveTo(arm[0].x, arm[0].y);
-    ctx.lineTo(arm[1].x, arm[1].y);
-    ctx.stroke();
-  }
-  ctx.restore();
+  for (const arm of [pl.arms.left, pl.arms.right]) if (arm) drawArm(ctx, arm, armColor, armWidth, pl.pxPerMm);
 
   ctx.save();
   ctx.transform(...pl.matrix);
-  if (asset.kind === 'drawn') drawGeometry(ctx, asset.geometry, color);
+  if (asset.kind === 'drawn') drawGeometry(ctx, asset.geometry, color, pl.pxPerMm);
   else if (opts.frame.image?.complete && opts.frame.image.naturalWidth) {
-    ctx.shadowColor = 'rgba(0,0,0,0.3)';
-    ctx.shadowBlur = 6;
-    ctx.shadowOffsetY = 2;
+    setContactShadow(ctx, pl.pxPerMm, 0.3);
     const r = asset.rect;
     ctx.drawImage(opts.frame.image, r.x, r.y, r.w, r.h);
   }

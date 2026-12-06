@@ -28,9 +28,7 @@ published: 2026-12-05
 updated: 2026-12-06
 ---
 
-> **Placeholder notice:** the operator’s legal name and postal address below must be completed before launch, and this policy should be reviewed by a qualified professional for your jurisdictions.
-
-**Who we are:** FitMyFrames (fitmyframes.com) is operated by **[legal name – to be completed]**, **[postal address – to be completed]**. Contact: [hello@fitmyframes.com](mailto:hello@fitmyframes.com).
+**Who we are:** FitMyFrames (fitmyframes.com) is run by **Manish Joshi**, an individual based in India, who is responsible for your personal information on this site. Contact: [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com).
 
 ## The short version
 
@@ -120,7 +118,7 @@ Our tools can be used to estimate a child’s PD with a parent or guardian prese
 
 ## Your rights
 
-Depending on where you live – for example under the GDPR in the EU and UK, or state privacy laws in the US such as California’s – you may have rights to access, correct, delete or object to the processing of personal information about you, and to withdraw consent. Because we do not hold your measurements, the main data we could have about you is analytics data held by Google and any emails you send us. Contact us at [hello@fitmyframes.com](mailto:hello@fitmyframes.com) and we will help. You may also complain to your local data protection authority.
+Depending on where you live – for example under the GDPR in the EU and UK, or state privacy laws in the US such as California’s – you may have rights to access, correct, delete or object to the processing of personal information about you, and to withdraw consent. Because we do not hold your measurements, the main data we could have about you is analytics data held by Google and any emails you send us. Contact us at [gyaniexpert@gmail.com](mailto:gyaniexpert@gmail.com) and we will help. You may also complain to your local data protection authority.
 
 ## Changes
 
