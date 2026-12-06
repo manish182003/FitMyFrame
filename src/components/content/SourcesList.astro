@@ -8,19 +8,22 @@ interface Source {
 interface Props {
   sources: Source[];
 }
+import { getLang, t } from '../../i18n';
 const { sources } = Astro.props;
+const lang = getLang(Astro);
 ---
 
 {sources.length > 0 && (
   <section aria-labelledby="sources-title" class="mt-16 border-t border-hairline pt-8">
     <h2 id="sources-title" class="text-heading-md">
-      Sources
+      {t('src.title', lang)}
     </h2>
     <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm text-body">
       {sources.map((s) => (
         <li>
           <a href={s.url} class="text-link underline underline-offset-4" rel="noopener" target="_blank">
             {s.title}
+            <span class="sr-only"> {t('c.newTab', lang)}</span>
           </a>
           {s.publisher && <span class="text-mute"> – {s.publisher}</span>}
           {s.note && <span class="block text-mute">{s.note}</span>}

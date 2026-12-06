@@ -1,5 +1,6 @@
 ---
-import { PROTOTYPES, SHAPE_LABELS, type FaceShape } from '../../lib/measure/faceShape';
+import { PROTOTYPES, type FaceShape } from '../../lib/measure/faceShape';
+import { getLang, useT, type UiKey } from '../../i18n';
 import { faceOutlineSvg } from '../../lib/art/faceOutline';
 interface Props {
   shape: FaceShape;
@@ -7,8 +8,9 @@ interface Props {
   class?: string;
 }
 const { shape, guides = false, class: cls = 'w-full h-auto text-ink' } = Astro.props;
+const t = useT(getLang(Astro));
 const svg = faceOutlineSvg(PROTOTYPES[shape], {
-  title: `${SHAPE_LABELS[shape]} face shape outline${guides ? ' with forehead (F), cheekbone (C), jaw (J) and length (L) guides' : ''}`,
+  title: t(guides ? 'sd.titleGuides' : 'sd.title', { shape: t(`shape.${shape}` as UiKey) }),
   guides,
   className: cls,
 });

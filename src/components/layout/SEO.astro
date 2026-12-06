@@ -3,6 +3,8 @@ import { Font } from 'astro:assets';
 import { site } from '../../config/site';
 import { absoluteUrl, ogImageFor, type PageMeta } from '../../lib/seo/meta';
 import { graph, type JsonLd } from '../../lib/seo/schema';
+import { LOCALE_META, getLang } from '../../i18n';
+import { alternatesFor } from '../../i18n/routes';
 
 interface Props extends PageMeta {
   jsonLd?: (JsonLd | null)[];
@@ -19,6 +21,10 @@ const {
   jsonLd = [],
 } = Astro.props;
 const canonical = absoluteUrl(path);
+const lang = getLang(Astro);
+// hreflang: every language version (only when the page is translated) plus x-default → English.
+const alts = noindex ? [] : alternatesFor(path);
+const xDefault = alts.find((a) => a.lang === 'en')?.path ?? path;
 const image = absoluteUrl(ogImage ?? ogImageFor(path));
 ---
 
@@ -36,15 +42,27 @@ const image = absoluteUrl(ogImage ?? ogImageFor(path));
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
-<link rel="alternate" hreflang="en" href={canonical} />
-<link rel="alternate" hreflang="x-default" href={canonical} />
+<link
+  rel="alternate"
+  type="text/plain"
+  href={lang === 'en' ? '/llms.txt' : `/${lang}/llms.txt`}
+  title="llms.txt"
+/>
+{alts.map((a) => (
+  <link rel="alternate" hreflang={LOCALE_META[a.lang].tag} href={absoluteUrl(a.path)} />
+))}
+{alts.length > 0 && <link rel="alternate" hreflang="x-default" href={absoluteUrl(xDefault)} />}
 <Font cssVariable="--font-geist" preload />
 <Font cssVariable="--font-geist-mono" />
 
 <meta property="og:site_name" content={site.name} />
 <meta property="og:type" content={ogType} />
-<meta property="og:locale" content={site.locale} />
+<meta property="og:locale" content={LOCALE_META[lang].og} />
+{alts
+  .filter((a) => a.lang !== lang)
+  .map((a) => (
+    <meta property="og:locale:alternate" content={LOCALE_META[a.lang].og} />
+  ))}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

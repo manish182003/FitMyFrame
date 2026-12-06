@@ -7,7 +7,11 @@ interface Props {
   heading?: string;
   showCta?: boolean;
 }
-const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
+import { getLang, useT } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
+const lang = getLang(Astro);
+const t = useT(lang);
+const { heading = t('fp.heading'), showCta = true } = Astro.props;
 ---
 
 <section
@@ -19,32 +23,28 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
     <h2 id="fp-title" class="text-heading-md">
       {heading}
     </h2>
-    <p class="text-xs text-mute">Saved only in this browser</p>
+    <p class="text-xs text-mute">{t('fp.local')}</p>
   </div>
   <div class="hidden print:mt-2 print:block print:text-sm">
     <p>
-      FitMyFrames · fitmyframes.com · printed <span data-fp-date></span>
+      FitMyFrames · fitmyframes.com · {t('fp.printed')} <span data-fp-date></span>
     </p>
-    <p>
-      Estimates from a camera measurement, not a prescription or medical exam. If you have a strong
-      prescription, progressives or prism, ask an optician to measure you.
-    </p>
+    <p>{t('fp.printNote')}</p>
   </div>
   <div data-fp-body class="mt-4">
     <p class="text-sm text-body" data-fp-empty>
-      No Fit Profile yet.{' '}
-      <a href="/" class="text-link underline underline-offset-4">
-        Run the free fit scan
+      {t('fp.empty')}{' '}
+      <a href={localizeHref('/', lang)} class="text-link underline underline-offset-4">
+        {t('fp.runScan')}
       </a>{' '}
-      or measure your
-      <a href="/pd-meter/" class="text-link underline underline-offset-4">
-        PD
+      ·{' '}
+      <a href={localizeHref('/pd-meter/', lang)} class="text-link underline underline-offset-4">
+        {t('fp.measurePd')}
       </a>{' '}
-      and{' '}
-      <a href="/face-shape-detector/" class="text-link underline underline-offset-4">
-        face shape
+      ·{' '}
+      <a href={localizeHref('/face-shape-detector/', lang)} class="text-link underline underline-offset-4">
+        {t('fp.detectShape')}
       </a>
-      .
     </p>
   </div>
   <div data-fp-actions hidden class="mt-5 flex flex-wrap gap-2 no-print">
@@ -53,35 +53,35 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
       data-fp-copy
       class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
     >
-      Copy
+      {t('fp.copy')}
     </button>
     <button
       type="button"
       data-fp-share
       class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
     >
-      Share my result
+      {t('fp.share')}
     </button>
     <button
       type="button"
       data-fp-print
       class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
     >
-      Print
+      {t('fp.print')}
     </button>
     <button
       type="button"
       data-fp-clear
       class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
     >
-      Delete from this device
+      {t('fp.delete')}
     </button>
     {showCta && (
       <a
-        href="/frames/"
+        href={localizeHref('/frames/', lang)}
         class="ml-auto inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
       >
-        See frames in your size →
+        {t('fp.seeFrames')} →
       </a>
     )}
   </div>
@@ -95,7 +95,19 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
     fitProfileShareText,
     fitProfileToText,
     loadFitProfile,
+    type ProfileText,
   } from '../../lib/storage/fitProfile';
+  import { pageLang, t } from '../../i18n/client';
+  import type { UiKey } from '../../i18n';
+  import { LOCALE_META } from '../../i18n/locales';
+  import { lhref } from '../../scripts/render';
+
+  const lang = pageLang();
+  const tx: ProfileText = {
+    t: (k, v) => t(k as UiKey, v),
+    shape: (s) => t(`shape.${s}` as UiKey).toLocaleLowerCase(LOCALE_META[lang].intl),
+    framesUrl: `https://fitmyframes.com${lhref('/frames/')}`,
+  };
   import { fitProfileHtml } from '../../scripts/render';
   import { track } from '../../lib/analytics';
 
@@ -124,22 +136,22 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
       const p = loadFitProfile();
       if (!p) return;
       try {
-        await navigator.clipboard.writeText(fitProfileToText(p));
-        status.textContent = 'Copied to your clipboard.';
+        await navigator.clipboard.writeText(fitProfileToText(p, tx));
+        status.textContent = t('c.copied');
         track('fit_profile_copied', { has_pd: !!p.pd, has_shape: !!p.faceShape });
       } catch {
-        status.textContent = 'Copy failed – select the values and copy them manually.';
+        status.textContent = t('c.copyFailed');
       }
     });
     card.querySelector('[data-fp-share]')?.addEventListener('click', async () => {
       const p = loadFitProfile();
       if (!p) return;
       // Text only – face shape and frame size; never PD, images or other measurements.
-      const text = fitProfileShareText(p);
-      const url = 'https://fitmyframes.com/';
+      const text = fitProfileShareText(p, tx);
+      const url = `https://fitmyframes.com${lhref('/')}`;
       if (navigator.share) {
         try {
-          await navigator.share({ title: 'My glasses fit', text, url });
+          await navigator.share({ title: t('c.shareTitle'), text, url });
           track('result_shared', { method: 'share' });
         } catch {
           /* cancelled */
@@ -148,16 +160,16 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
       }
       try {
         await navigator.clipboard.writeText(`${text} ${url}`);
-        status.textContent = 'Copied – paste it anywhere to share.';
+        status.textContent = t('c.copiedShare');
         track('result_shared', { method: 'copy' });
       } catch {
-        status.textContent = 'Sharing is not available in this browser.';
+        status.textContent = t('c.noShare');
       }
     });
     card.querySelector('[data-fp-print]')?.addEventListener('click', () => {
       card
         .querySelectorAll<HTMLElement>('[data-fp-date]')
-        .forEach((el) => (el.textContent = new Date().toLocaleDateString()));
+        .forEach((el) => (el.textContent = new Date().toLocaleDateString(LOCALE_META[lang].intl)));
       card.dataset.printTarget = '';
       document.body.dataset.printProfile = '';
       const done = () => {
@@ -170,7 +182,7 @@ const { heading = 'Your Fit Profile', showCta = true } = Astro.props;
     });
     card.querySelector('[data-fp-clear]')?.addEventListener('click', () => {
       clearFitProfile();
-      status.textContent = 'Deleted from this device.';
+      status.textContent = t('c.deleted');
     });
   });
   addEventListener(FIT_PROFILE_EVENT, renderAll);

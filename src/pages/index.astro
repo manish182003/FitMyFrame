@@ -1,37 +1,5 @@
 ---
-import ToolLayout from '../layouts/ToolLayout.astro';
-import FitScan from '../components/tools/FitScan.astro';
-import { pageEntry } from '../lib/content';
-
-const entry = await pageEntry('home');
-const steps = [
-  {
-    n: '01',
-    t: 'Scan once',
-    d: 'About 10 seconds in front of your webcam or phone camera. Nothing is uploaded.',
-  },
-  {
-    n: '02',
-    t: 'Get your Fit Profile',
-    d: 'Face shape, PD (single, dual, near) and your frame size range – saved on your device.',
-  },
-  {
-    n: '03',
-    t: 'Shop in your size',
-    d: 'Compare frames from several stores filtered by lens, bridge and total width.',
-  },
-];
+import ToolPage from '../views/ToolPage.astro';
 ---
 
-<ToolLayout entry={entry} path="/" crumbs={[]} toolName="FitMyFrames Fit Scan" camera hero>
-  <FitScan />
-  <ol class="mt-10 grid gap-4 sm:grid-cols-3">
-    {steps.map((s) => (
-      <li class="rounded-md border border-hairline bg-elevated p-5">
-        <span class="font-mono text-xs text-mute">{s.n}</span>
-        <h2 class="mt-2 text-heading-md">{s.t}</h2>
-        <p class="mt-1 text-sm text-body">{s.d}</p>
-      </li>
-    ))}
-  </ol>
-</ToolLayout>
+<ToolPage id="home" />

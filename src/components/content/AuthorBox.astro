@@ -1,25 +1,27 @@
 ---
 import { site } from '../../config/site';
+import { formatDate, getLang, useT } from '../../i18n';
 interface Props {
   updated: Date;
   published?: Date;
 }
 const { updated, published } = Astro.props;
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const lang = getLang(Astro);
+const t = useT(lang);
+const fmt = (d: Date) => formatDate(d, lang);
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-mute">
   <span>
-    By{' '}
+    {t('ab.by')}{' '}
     <a href={site.author.url} class="text-body underline underline-offset-4 hover:text-ink">
-      {site.author.name}
+      {lang === 'en' ? site.author.name : t('ab.team')}
     </a>
   </span>
   {site.reviewer.name ? (
     <span>
-      Medically reviewed by{' '}
+      {t('ab.reviewed')}{' '}
       {site.reviewer.url ? (
         <a href={site.reviewer.url} class="text-body underline underline-offset-4">
           {site.reviewer.name}
@@ -33,16 +35,14 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       )}
     </span>
   ) : (
-    <span title="We are recruiting a licensed eye-care professional to review this page.">
-      Medical review: pending
-    </span>
+    <span title={t('ab.pendingTitle')}>{t('ab.pending')}</span>
   )}
   <span>
-    Updated <time datetime={iso(updated)}>{fmt(updated)}</time>
+    {t('ab.updated')} <time datetime={iso(updated)}>{fmt(updated)}</time>
   </span>
   {published && (
     <span class="sr-only">
-      Published <time datetime={iso(published)}>{fmt(published)}</time>
+      {t('ab.published')} <time datetime={iso(published)}>{fmt(published)}</time>
     </span>
   )}
 </div>

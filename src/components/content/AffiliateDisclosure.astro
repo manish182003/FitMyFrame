@@ -2,13 +2,16 @@
 interface Props {
   compact?: boolean;
 }
+import { getLang, useT } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
 const { compact = false } = Astro.props;
+const lang = getLang(Astro);
+const t = useT(lang);
 ---
 
 <p class:list={['text-mute', compact ? 'text-xs' : 'text-sm']} data-affiliate-disclosure>
-  <strong class="font-medium text-body">Affiliate disclosure:</strong> some shop links may earn us a
-  commission at no extra cost to you. It never changes which frames we show or how we rank them.{' '}
-  <a href="/affiliate-disclosure/" class="text-link underline underline-offset-4">
-    How we earn money
+  <strong class="font-medium text-body">{t('aff.label')}</strong> {t('aff.text')}{' '}
+  <a href={localizeHref('/affiliate-disclosure/', lang)} class="text-link underline underline-offset-4">
+    {t('aff.link')}
   </a>
 </p>

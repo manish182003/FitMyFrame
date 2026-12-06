@@ -5,6 +5,11 @@
  * dashed girls line as secondary encoding, hover/focus tooltip, table view below.
  */
 import { CHILD_PD, ADULT_PD } from '../../data/pdData';
+import { getLang, useT } from '../../i18n';
+import { ageLabel } from '../../i18n/format';
+const lang = getLang(Astro);
+const t = useT(lang);
+const rows = CHILD_PD.map((d) => ({ ...d, label: ageLabel(d.age, lang) }));
 const W = 640;
 const H = 340;
 const m = { t: 20, r: 70, b: 44, l: 44 };
@@ -28,13 +33,13 @@ const men = ADULT_PD[1];
   data-pd-chart
 >
   <figcaption>
-    <p class="font-medium text-ink">Average pupillary distance in children by age (mm)</p>
-    <ul class="mt-2 flex flex-wrap gap-4 text-sm text-body" aria-label="Legend">
+    <p class="font-medium text-ink">{t('pdc.title')}</p>
+    <ul class="mt-2 flex flex-wrap gap-4 text-sm text-body" aria-label={t('pdc.legend')}>
       <li class="flex items-center gap-2">
         <svg width="22" height="8" aria-hidden="true">
           <line x1="0" y1="4" x2="22" y2="4" class="stroke-(--series-1)" stroke-width="2"></line>
         </svg>
-        Boys
+        {t('pdc.boys')}
       </li>
       <li class="flex items-center gap-2">
         <svg width="22" height="8" aria-hidden="true">
@@ -48,21 +53,16 @@ const men = ADULT_PD[1];
             stroke-dasharray="5 3"
           ></line>
         </svg>
-        Girls
+        {t('pdc.girls')}
       </li>
       <li class="flex items-center gap-2">
         <span class="inline-block h-3 w-5 rounded-sm bg-soft ring-1 ring-hairline" aria-hidden="true"></span>
-        Adult middle 90% (5th–95th percentile)
+        {t('pdc.band')}
       </li>
     </ul>
   </figcaption>
   <div class="relative mt-3">
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      class="h-auto w-full"
-      role="img"
-      aria-label="Line chart: average PD rises from about 46 mm at one month to about 62 mm (boys) and 61 mm (girls) at 14 years. Adult women average 61.7 mm, men 64.0 mm. Full values in the table below."
-    >
+    <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full" role="img" aria-label={t('pdc.alt')}>
       <rect
         x={m.l}
         y={Y(men.p95)}
@@ -84,10 +84,10 @@ const men = ADULT_PD[1];
         </text>
       ))}
       <text x={(m.l + W - m.r) / 2} y={H - 6} text-anchor="middle" class="fill-mute text-[11px]">
-        Age (years)
+        {t('pdc.age')}
       </text>
       <text x={W - m.r + 6} y={Y(men.p95) + 12} class="fill-mute text-[10px]">
-        Adults
+        {t('pdc.adults')}
       </text>
       <text x={W - m.r + 6} y={Y(men.p95) + 25} class="fill-mute text-[10px]">
         5th–95th
@@ -126,12 +126,12 @@ const men = ADULT_PD[1];
         />
       ))}
       <text x={X(last.age) + 8} y={Y(last.boys) - 2} class="fill-ink text-[11px]">
-        Boys {last.boys}
+        {t('pdc.boys')} {last.boys}
       </text>
       <text x={X(last.age) + 8} y={Y(last.girls) + 12} class="fill-ink text-[11px]">
-        Girls {last.girls}
+        {t('pdc.girls')} {last.girls}
       </text>
-      {CHILD_PD.map((d, i) => {
+      {rows.map((d, i) => {
         const prev = CHILD_PD[i - 1];
         const next = CHILD_PD[i + 1];
         const left = prev ? (X(prev.age) + X(d.age)) / 2 : m.l;
@@ -150,7 +150,8 @@ const men = ADULT_PD[1];
             data-boys={d.boys}
             data-girls={d.girls}
             data-x={X(d.age)}
-            aria-label={`${d.label}: boys ${d.boys} mm, girls ${d.girls} mm`}
+            aria-label={t('pdc.point', { age: d.label, b: d.boys, g: d.girls })}
+            data-tip-text={t('pdc.tip', { b: d.boys, g: d.girls })}
             class="cursor-crosshair outline-none"
           />
         );
@@ -172,10 +173,7 @@ const men = ADULT_PD[1];
       class="pointer-events-none absolute top-2 rounded-sm border border-hairline bg-elevated px-3 py-2 text-xs text-ink shadow-float"
     ></div>
   </div>
-  <p class="mt-2 text-xs text-mute">
-    Children: Bhalla et al. 2022 (Indian children, PD derived from eye-corner distances). Adults: US Army
-    ANSUR II 2012 survey. Not a growth standard for any individual child.
-  </p>
+  <p class="mt-2 text-xs text-mute">{t('pdc.note')}</p>
 </figure>
 
 <style>
@@ -199,7 +197,7 @@ const men = ADULT_PD[1];
       cross.setAttribute('x1', String(x));
       cross.setAttribute('x2', String(x));
       cross.setAttribute('visibility', 'visible');
-      tip.innerHTML = `<strong class="font-medium">${r.dataset.label}</strong><br>Boys: ${r.dataset.boys} mm<br>Girls: ${r.dataset.girls} mm`;
+      tip.innerHTML = `<strong class="font-medium">${r.dataset.label}</strong><br>${r.dataset.tipText}`;
       tip.hidden = false;
       const vb = svg.viewBox.baseVal.width;
       const px = (x / vb) * svg.clientWidth;

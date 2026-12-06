@@ -1,24 +1,27 @@
 ---
 import ShapeDiagram from './ShapeDiagram.astro';
 import { SHAPES } from '../../lib/measure/faceShape';
-import { SHAPE_ADVICE } from '../../data/shapeAdvice';
+import { getLang, useT, type UiKey } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
 interface Props {
   heading?: string;
 }
 const { heading } = Astro.props;
+const lang = getLang(Astro);
+const t = useT(lang);
 ---
 
-<section class="not-prose my-10" aria-label={heading ?? 'The 7 face shapes'}>
+<section class="not-prose my-10" aria-label={heading ?? t('sg.label')}>
   {heading && <h2 class="text-heading-lg">{heading}</h2>}
   <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
     {SHAPES.map((s) => (
       <li>
         <a
-          href={`/face-shapes/${s}/`}
+          href={localizeHref(`/face-shapes/${s}/`, lang)}
           class="block h-full rounded-md border border-hairline bg-elevated p-3 text-center transition-colors hover:border-hairline-strong"
         >
           <ShapeDiagram shape={s} class="mx-auto h-24 w-auto text-ink" />
-          <span class="mt-2 block text-sm font-medium text-ink">{SHAPE_ADVICE[s].label}</span>
+          <span class="mt-2 block text-sm font-medium text-ink">{t(`shape.${s}` as UiKey)}</span>
         </a>
       </li>
     ))}

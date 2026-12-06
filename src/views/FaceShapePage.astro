@@ -1,0 +1,132 @@
+---
+/** Face-shape guide page (all languages). English copy: src/content/face-shapes; translations in src/content/i18n/face-shapes. */
+import { render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ShapeDiagram from '../components/content/ShapeDiagram.astro';
+import PinIt from '../components/content/PinIt.astro';
+import { PROTOTYPES, type FaceShape } from '../lib/measure/faceShape';
+import { faceShapeEntry } from '../lib/content';
+import { LOCALE_META, getLang, useT, type UiKey } from '../i18n';
+import { localizeHref, routePath } from '../i18n/routes';
+
+interface Props {
+  shape: FaceShape;
+}
+const lang = getLang(Astro);
+const t = useT(lang);
+const en = lang === 'en';
+const entry = await faceShapeEntry(Astro.props.shape, lang);
+const d = entry.data;
+const { Content } = await render(entry);
+const path = routePath(`face-shape:${d.shape}`, lang);
+const p = PROTOTYPES[d.shape];
+const shapeLabel = (s: string) => t(`shape.${s}` as UiKey);
+const label = shapeLabel(d.shape);
+// Mid-sentence form: lower-case, except German, whose templates use the label as a name ("Gesichtsform Oval").
+const lower = lang === 'de' ? label : label.toLowerCase();
+const num = (n: number) =>
+  n.toLocaleString(LOCALE_META[lang].intl, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const related = [
+  {
+    href: localizeHref('/face-shape-detector/', lang),
+    title: t('fsp.relDetector', { shape: lower }),
+    text: t('fsp.relDetectorText'),
+  },
+  ...d.similar.map((s) => ({
+    href: localizeHref(`/face-shapes/${s}/`, lang),
+    title: t('c.shapeGuide', { shape: shapeLabel(s) }),
+    text: t(`shape.${s}.summary` as UiKey),
+  })),
+  { href: localizeHref('/face-shape-chart/', lang), title: t('rel.chart'), text: t('rel.chart.text') },
+  {
+    href: `${localizeHref('/frames/', lang)}?shape=${d.shape}`,
+    title: t('fsp.relFrames', { shape: lower }),
+    text: t('fsp.relFramesText'),
+  },
+];
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow ?? t('fsp.eyebrow')}
+  path={path}
+  crumbs={[
+    { name: t('crumb.face-shape-chart'), path: routePath('face-shape-chart', lang) },
+    { name: d.crumb ?? t('c.shapeGuide', { shape: label }), path },
+  ]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+  related={related}
+>
+  <figure
+    slot="top"
+    class="not-prose mb-10 grid items-center gap-6 rounded-lg border border-hairline bg-elevated p-6 sm:grid-cols-[12rem_1fr]"
+  >
+    <ShapeDiagram shape={d.shape} guides class="mx-auto h-56 w-auto text-ink" />
+    <figcaption>
+      <p class="eyebrow">{t('fsp.typical', { shape: lower })}</p>
+      <dl class="mt-3 grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <dt class="text-mute">{t('fsp.lenRatio')}</dt>
+          <dd class="font-mono text-ink">≈ {num(p.lengthRatio)}</dd>
+        </div>
+        <div>
+          <dt class="text-mute">{t('c.mFore')}</dt>
+          <dd class="font-mono text-ink">≈ {num(p.foreheadRatio)}</dd>
+        </div>
+        <div>
+          <dt class="text-mute">{t('c.mJaw')}</dt>
+          <dd class="font-mono text-ink">≈ {num(p.jawRatio)}</dd>
+        </div>
+        <div>
+          <dt class="text-mute">{t('c.mAngle')}</dt>
+          <dd class="font-mono text-ink">≈ {p.jawAngle}°</dd>
+        </div>
+      </dl>
+      <p class="mt-3 text-xs text-mute">{t('fsp.ratioNote')}</p>
+    </figcaption>
+  </figure>
+  <Content />
+  <div slot="bottom" class="not-prose mt-12">
+    <div class="rounded-lg border border-hairline bg-elevated p-6 text-center">
+      <p class="text-heading-md text-ink">{t('fsp.findOut', { shape: lower })}</p>
+      <p class="mx-auto mt-2 max-w-md text-sm text-body">{t('fsp.detectorText')}</p>
+      <a
+        href={localizeHref('/face-shape-detector/', lang)}
+        class="mt-4 inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        {t('fsp.check')}
+      </a>
+    </div>
+    <nav aria-label={t('fsp.more', { shape: lower })} class="mt-6 flex flex-wrap items-center gap-2">
+      <a
+        href={routePath(`best-glasses:${d.shape}`, lang)}
+        class="inline-flex h-11 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        {t('fsp.best', { shape: lower })}
+      </a>
+      <a
+        href={`/hairstyles-for-${d.shape}-face/`}
+        hreflang={en ? undefined : 'en'}
+        class="inline-flex h-11 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        {t('fsp.hair')}
+        {!en && ' (EN)'}
+      </a>
+      <a
+        href={`/beard-styles-for-${d.shape}-face/`}
+        hreflang={en ? undefined : 'en'}
+        class="inline-flex h-11 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+      >
+        {t('fsp.beard')}
+        {!en && ' (EN)'}
+      </a>
+      <PinIt path={path} description={d.description} />
+    </nav>
+  </div>
+</ArticleLayout>

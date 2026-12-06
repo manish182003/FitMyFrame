@@ -1,0 +1,26 @@
+---
+/** Loads the ad provider script after ad consent. Rendered only when ads are on. */
+---
+
+<script>
+  import { ads } from '../../config/ads';
+  import { CONSENT_EVENT, readConsent } from '../../lib/consent';
+
+  let loaded = false;
+  const load = () => {
+    if (loaded || readConsent()?.ads !== 'granted') return;
+    loaded = true;
+    if (ads.provider === 'adsense') {
+      const s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ads.publisherId}`;
+      document.head.appendChild(s);
+      const q = ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ??= []);
+      document.querySelectorAll('ins.adsbygoogle').forEach(() => q.push({}));
+    }
+    // Ezoic / Mediavine: add their site script here per their onboarding docs (README → Ads).
+  };
+  load();
+  addEventListener(CONSENT_EVENT, load);
+</script>

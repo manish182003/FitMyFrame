@@ -1,0 +1,46 @@
+---
+/**
+ * Every translated page (es, pt, de, fr, ja). URLs come from src/i18n/routes.ts; each route id
+ * renders the same view as its English page, which reads the language from Astro.currentLocale.
+ */
+import ToolPage from '../../views/ToolPage.astro';
+import AveragePd from '../../views/AveragePd.astro';
+import FaceShapeChart from '../../views/FaceShapeChart.astro';
+import FaceShapePage from '../../views/FaceShapePage.astro';
+import BestGlassesPage from '../../views/BestGlassesPage.astro';
+import LegalPage from '../../views/LegalPage.astro';
+import { localizedRoutes, type RouteId } from '../../i18n/routes';
+import type { FaceShape } from '../../lib/measure/faceShape';
+
+export function getStaticPaths() {
+  // TEMP(i18n): build only these languages while translations are written.
+  const only = (import.meta.env.FMF_LANGS ?? '').split(',').filter(Boolean);
+  return localizedRoutes()
+    .filter((r) => !only.length || only.includes(r.lang))
+    .map((r) => ({
+    params: { lang: r.lang, path: r.path.slice(r.lang.length + 2, -1) || undefined },
+    props: { id: r.id },
+  }));
+}
+const { id } = Astro.props as { id: RouteId };
+const TOOLS = [
+  'home',
+  'face-shape-detector',
+  'pd-meter',
+  'pd-ruler',
+  'glasses-size-calculator',
+  'frames',
+  'try-on',
+] as const;
+type ToolId = (typeof TOOLS)[number];
+const isTool = (x: string): x is ToolId => (TOOLS as readonly string[]).includes(x);
+---
+
+{isTool(id) && <ToolPage id={id} />}
+{id === 'average-pupillary-distance' && <AveragePd />}
+{id === 'face-shape-chart' && <FaceShapeChart />}
+{id.startsWith('face-shape:') && <FaceShapePage shape={id.slice(11) as FaceShape} />}
+{id.startsWith('best-glasses:') && <BestGlassesPage shape={id.slice(13) as FaceShape} />}
+{['privacy', 'terms', 'medical-disclaimer', 'affiliate-disclosure', 'cookie-settings'].includes(id) && (
+  <LegalPage id={id} />
+)}

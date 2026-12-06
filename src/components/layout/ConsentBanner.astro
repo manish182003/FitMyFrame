@@ -1,5 +1,15 @@
 ---
-/** Lightweight, accessible cookie consent. "Reject" is exactly as easy as "Accept". */
+/**
+ * Lightweight, accessible consent banner. "Reject all" is exactly as easy as "Accept all";
+ * "Choose" opens the cookie settings page with separate analytics and ads switches.
+ */
+import { getLang, useT } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
+import { adsActive } from '../../config/ads';
+
+const lang = getLang(Astro);
+const t = useT(lang);
+const settingsHref = localizeHref('/cookie-settings/', lang);
 ---
 
 <div
@@ -12,13 +22,12 @@
   class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-lg border border-hairline bg-elevated p-5 shadow-float sm:inset-x-6 sm:bottom-6 no-print"
 >
   <h2 id="consent-title" class="text-base font-semibold text-ink">
-    Cookies & analytics
+    {t('cb.title')}
   </h2>
   <p id="consent-desc" class="mt-2 text-sm text-body">
-    We’d like to use Google Analytics cookies to see which pages help people. We never send photos, camera
-    frames or exact measurements. Our tools work the same whatever you choose.{' '}
-    <a href="/privacy/#cookies" class="text-link underline underline-offset-4">
-      Privacy policy
+    {t(adsActive() ? 'cb.textAds' : 'cb.text')}{' '}
+    <a href={`${localizeHref('/privacy/', lang)}#cookies`} class="text-link underline underline-offset-4">
+      {t('ft.privacy')}
     </a>
   </p>
   <div class="mt-4 grid grid-cols-2 gap-3">
@@ -27,56 +36,49 @@
       data-consent-choice="denied"
       class="h-10 rounded-pill border border-hairline-strong bg-elevated px-4 text-sm font-medium text-ink hover:bg-soft"
     >
-      Reject
+      {t('cb.reject')}
     </button>
     <button
       type="button"
       data-consent-choice="granted"
       class="h-10 rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
     >
-      Accept
+      {t('cb.accept')}
     </button>
   </div>
+  <p class="mt-3 text-center text-sm">
+    <a href={settingsHref} class="inline-flex min-h-6 items-center text-link underline underline-offset-4">
+      {t('cb.choose')}
+    </a>
+  </p>
 </div>
 
 <script>
-  import { track } from '../../lib/analytics';
+  import { readConsent, writeConsent, type Choice } from '../../lib/consent';
 
-  const KEY = 'fmf.consent';
   const box = document.querySelector<HTMLElement>('[data-consent]');
-  const read = () => {
-    try {
-      return localStorage.getItem(KEY);
-    } catch {
-      return null;
-    }
-  };
+  const onSettingsPage = !!document.querySelector('[data-consent-settings]');
   const show = () => {
     if (!box) return;
     box.hidden = false;
     box.querySelector<HTMLButtonElement>('[data-consent-choice="denied"]')?.focus({ preventScroll: true });
   };
-  if (!read()) show();
+  if (!readConsent() && !onSettingsPage) show();
   box?.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
     b.addEventListener('click', () => {
-      const v = b.dataset.consentChoice === 'granted' ? 'granted' : 'denied';
-      try {
-        localStorage.setItem(KEY, v);
-      } catch {
-        /* ignore */
-      }
-      window.gtag?.('consent', 'update', {
-        ad_storage: v,
-        ad_user_data: v,
-        ad_personalization: v,
-        analytics_storage: v,
-      });
-      track('consent_choice', { choice: v });
+      const v: Choice = b.dataset.consentChoice === 'granted' ? 'granted' : 'denied';
+      writeConsent({ analytics: v, ads: v });
       box.hidden = true;
     }),
   );
-  document.querySelectorAll('[data-cookie-settings]').forEach((el) => el.addEventListener('click', show));
+  document.querySelectorAll('[data-cookie-settings]').forEach((el) =>
+    el.addEventListener('click', () => {
+      const panel = document.querySelector<HTMLElement>('[data-consent-settings]');
+      if (panel) panel.scrollIntoView({ block: 'center' });
+      else show();
+    }),
+  );
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && box && !box.hidden && read()) box.hidden = true;
+    if (e.key === 'Escape' && box && !box.hidden && readConsent()) box.hidden = true;
   });
 </script>

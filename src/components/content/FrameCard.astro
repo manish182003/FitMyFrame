@@ -5,16 +5,20 @@ import FrameArt from './FrameArt.astro';
 import Badge from '../ui/Badge.astro';
 import { storeById } from '../../config/affiliates';
 import { OUTBOUND_REL, goPath } from '../../lib/affiliate/links';
-import { FRAME_STYLE_LABELS } from '../../data/shapeAdvice';
+import { LOCALE_META, getLang, useT, type UiKey } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
 
 interface Props {
   frame: CollectionEntry<'frames'>['data'];
 }
 const { frame: f } = Astro.props;
+const lang = getLang(Astro);
+const t = useT(lang);
+const styleLabel = t(`style.${f.shape}` as UiKey);
 const store = storeById(f.store);
 const total = f.total_width ?? 2 * f.lens_width + f.bridge + 10;
 const remote = /^https?:\/\//.test(f.image);
-const price = new Intl.NumberFormat('en-US', {
+const price = new Intl.NumberFormat(LOCALE_META[lang].intl, {
   style: 'currency',
   currency: f.currency,
   maximumFractionDigits: 0,
@@ -57,34 +61,31 @@ const price = new Intl.NumberFormat('en-US', {
         />
       )
     ) : (
-      <FrameArt
-        style={f.shape}
-        class="h-16 w-full text-ink"
-        title={`${FRAME_STYLE_LABELS[f.shape]} frame drawing`}
-      />
+      <FrameArt style={f.shape} class="h-16 w-full text-ink" title={t('fc.drawing', { style: styleLabel })} />
     )}
     {f.sample && (
       <span class="absolute top-2 left-2">
-        <Badge tone="warning">Sample listing</Badge>
+        <Badge tone="warning">{t('c.sample')}</Badge>
       </span>
     )}
   </div>
   <h3 class="mt-3 font-medium text-ink">{f.name}</h3>
   <p class="text-sm text-mute">
-    {store?.name ?? f.store} · {FRAME_STYLE_LABELS[f.shape]} · {f.material}
+    {store?.name ?? f.store} · {styleLabel} · {t(`fc.mat.${f.material}` as UiKey)}
   </p>
   <p class="mt-2 font-mono text-sm text-ink">
-    {f.lens_width}-{f.bridge}-{f.temple} <span class="text-mute">· {total} mm wide</span>
+    {f.lens_width}-{f.bridge}-{f.temple} <span class="text-mute">· {t('c.to.wide', { mm: total })}</span>
   </p>
   <p data-why class="mt-2 min-h-10 text-sm text-body"></p>
   <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
     <span class="font-medium text-ink">{f.sample ? <span class="text-mute">~{price}</span> : price}</span>
     <span class="flex flex-wrap gap-2">
       <a
-        href={`/try-on/?frame=${f.id}`}
+        href={`${localizeHref('/try-on/', lang)}?frame=${f.id}`}
         class="inline-flex h-9 items-center rounded-pill border border-hairline-strong px-4 text-sm font-medium text-ink hover:bg-soft"
       >
-        Try on<span class="sr-only"> {f.name}</span>
+        {t('fc.tryOn')}
+        <span class="sr-only"> {f.name}</span>
       </a>
       <a
         href={goPath(f.store, f.id)}
@@ -95,8 +96,8 @@ const price = new Intl.NumberFormat('en-US', {
         data-frame-id={f.id}
         class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
       >
-        {f.sample ? `Visit ${store?.name ?? 'store'}` : 'View at store'}
-        <span class="sr-only"> (opens in a new tab)</span>
+        {f.sample ? t('c.to.visit', { store: store?.name ?? f.store }) : t('fc.viewAtStore')}
+        <span class="sr-only"> {t('c.newTab')}</span>
       </a>
     </span>
   </div>

@@ -3,42 +3,48 @@
  * Site header: logo, primary tools, a "Guides" disclosure menu (desktop) and a grouped
  * mobile menu. No JS framework – a small script toggles the two disclosures.
  */
-import { t } from '../../i18n';
+import { LOCALE_META, getLang, useT, type UiKey } from '../../i18n';
+import { alternatesFor, localizeHref } from '../../i18n/routes';
 import { site } from '../../config/site';
 
+const lang = getLang(Astro);
+const t = useT(lang);
+const L = (href: string) => localizeHref(href, lang);
+const en = lang === 'en';
+
 const nav = [
-  { href: '/', label: t('nav.scan') },
-  { href: '/face-shape-detector/', label: t('nav.faceShape') },
-  { href: '/pd-meter/', label: t('nav.pd') },
-  { href: '/glasses-size-calculator/', label: t('nav.size') },
-  { href: '/try-on/', label: t('nav.tryOn') },
-  { href: '/frames/', label: t('nav.frames') },
+  { href: L('/'), label: t('nav.scan') },
+  { href: L('/face-shape-detector/'), label: t('nav.faceShape') },
+  { href: L('/pd-meter/'), label: t('nav.pd') },
+  { href: L('/glasses-size-calculator/'), label: t('nav.size') },
+  { href: L('/try-on/'), label: t('nav.tryOn') },
+  { href: L('/frames/'), label: t('nav.frames') },
 ];
 const shapes = ['oval', 'round', 'square', 'oblong', 'heart', 'diamond', 'triangle'].map((s) => ({
-  href: `/face-shapes/${s}/`,
-  label: s[0]!.toUpperCase() + s.slice(1),
+  href: L(`/face-shapes/${s}/`),
+  label: t(`shape.${s}` as UiKey),
 }));
-const guides = [
-  { href: '/guides/', label: 'All guides', text: 'Fit, PD and prescription articles' },
-  { href: '/face-shape-chart/', label: 'Face shape chart', text: 'All 7 shapes side by side' },
-  { href: '/average-pupillary-distance/', label: 'Average PD', text: 'Tables for adults and children' },
-  {
-    href: '/how-to-read-glasses-prescription/',
-    label: 'Prescription reader',
-    text: 'What OD, SPH, CYL and AXIS mean',
-  },
-  {
-    href: '/glasses-to-contacts-calculator/',
-    label: 'Glasses to contacts',
-    text: 'Vertex distance calculator',
-  },
-  { href: '/pd-ruler/', label: 'Printable PD ruler', text: 'Measure without a camera' },
-  { href: '/how-it-works/', label: 'How it works', text: 'Our methods and testing' },
+const guideItems: { href: string; key: string; enOnly?: boolean }[] = [
+  { href: '/guides/', key: 'guides', enOnly: true },
+  { href: '/face-shape-chart/', key: 'chart' },
+  { href: '/average-pupillary-distance/', key: 'avg' },
+  { href: '/how-to-read-glasses-prescription/', key: 'rx', enOnly: true },
+  { href: '/glasses-to-contacts-calculator/', key: 'contacts', enOnly: true },
+  { href: '/pd-ruler/', key: 'ruler' },
+  { href: '/how-it-works/', key: 'how', enOnly: true },
 ];
+const guides = guideItems.map((g) => ({
+  href: L(g.href),
+  label: t(`hd.${g.key}` as UiKey) + (g.enOnly && !en ? ` (${t('hd.english')})` : ''),
+  text: t(`hd.${g.key}.text` as UiKey),
+  hreflang: g.enOnly && !en ? 'en' : undefined,
+}));
+const alternates = alternatesFor(Astro.url.pathname);
+const homeHref = L('/');
 const current = Astro.url.pathname;
-const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+const isCurrent = (href: string) => (href === homeHref ? current === homeHref : current.startsWith(href));
 const guidesActive = [...shapes, ...guides].some((g) => isCurrent(g.href));
-const isHome = current === '/';
+const isHome = current === homeHref;
 const linkBase =
   'whitespace-nowrap rounded-full px-2.5 py-2 text-body xl:px-3 transition-colors hover:bg-soft hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:font-medium aria-[current=page]:text-ink';
 ---
@@ -52,15 +58,15 @@ const linkBase =
 <header class="sticky top-0 z-40 border-b border-hairline bg-canvas/85 backdrop-blur-md no-print" data-header>
   <div class="container-page flex h-14 items-center gap-3">
     <a
-      href="/"
+      href={homeHref}
       class="flex shrink-0 items-center gap-2 font-semibold tracking-tight text-ink"
-      aria-label={`${site.name} home`}
+      aria-label={t('hd.home', { name: site.name })}
     >
       <img src={site.logo} alt="" width="28" height="28" class="size-7" />
       <span>{site.name}</span>
     </a>
 
-    <nav aria-label="Main" class="ml-4 hidden lg:block">
+    <nav aria-label={t('hd.main')} class="ml-4 hidden lg:block">
       <ul class="flex items-center gap-1 text-sm">
         {nav.map((n) => (
           <li>
@@ -80,7 +86,7 @@ const linkBase =
               guidesActive && 'bg-soft font-medium text-ink',
             ]}
           >
-            Guides
+            {t('hd.guidesMenu')}
             <svg
               class="size-3.5 transition-transform"
               data-chevron
@@ -101,7 +107,7 @@ const linkBase =
           >
             <div class="grid grid-cols-[1fr_1.3fr] gap-4">
               <div>
-                <p class="eyebrow px-2">Face shapes</p>
+                <p class="eyebrow px-2">{t('hd.faceShapes')}</p>
                 <ul class="mt-2 grid grid-cols-2 gap-0.5">
                   {shapes.map((s) => (
                     <li>
@@ -117,12 +123,13 @@ const linkBase =
                 </ul>
               </div>
               <div class="border-l border-hairline pl-4">
-                <p class="eyebrow px-2">Guides & tools</p>
+                <p class="eyebrow px-2">{t('hd.guidesTools')}</p>
                 <ul class="mt-2 grid gap-0.5">
                   {guides.map((g) => (
                     <li>
                       <a
                         href={g.href}
+                        hreflang={g.hreflang}
                         aria-current={isCurrent(g.href) ? 'page' : undefined}
                         class="block rounded-sm px-2 py-1.5 hover:bg-soft aria-[current=page]:bg-soft"
                       >
@@ -140,6 +147,52 @@ const linkBase =
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
+      {alternates.length > 1 && (
+        <div class="relative" data-lang-switch>
+          <button
+            type="button"
+            data-lang-button
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline bg-elevated px-3 text-sm text-ink hover:bg-soft"
+          >
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+            <span class="font-mono text-xs uppercase">{lang}</span>
+            <span class="sr-only">{t('hd.language')}</span>
+          </button>
+          <ul
+            id="lang-menu"
+            data-lang-menu
+            hidden
+            class="absolute top-full right-0 z-50 mt-2 w-52 rounded-lg border border-hairline bg-elevated p-1.5 shadow-float"
+          >
+            {alternates.map((a) => (
+              <li>
+                <a
+                  href={a.path}
+                  hreflang={LOCALE_META[a.lang].tag}
+                  lang={LOCALE_META[a.lang].tag}
+                  aria-current={a.lang === lang ? 'true' : undefined}
+                  class="flex min-h-10 items-center justify-between rounded-sm px-3 text-sm text-body hover:bg-soft hover:text-ink aria-[current=true]:font-medium aria-[current=true]:text-ink"
+                >
+                  {LOCALE_META[a.lang].name}
+                  <span class="font-mono text-xs uppercase text-mute">{a.lang}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <button
         type="button"
         data-theme-toggle
@@ -170,10 +223,10 @@ const linkBase =
       </button>
       {!isHome && (
         <a
-          href="/"
+          href={homeHref}
           class="hidden h-9 items-center whitespace-nowrap rounded-full bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
         >
-          Start free scan
+          {t('hd.cta')}
         </a>
       )}
       <button
@@ -181,7 +234,9 @@ const linkBase =
         data-menu-button
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label="Open menu"
+        aria-label={t('hd.open')}
+        data-label-open={t('hd.open')}
+        data-label-close={t('hd.close')}
         class="inline-flex size-9 items-center justify-center rounded-full border border-hairline bg-elevated text-ink hover:bg-soft lg:hidden"
       >
         <svg
@@ -212,14 +267,14 @@ const linkBase =
 
   <nav
     id="mobile-menu"
-    aria-label="Mobile"
+    aria-label={t('hd.mobile')}
     hidden
     class="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-hairline bg-canvas lg:hidden"
     data-menu
   >
     <div class="container-page grid gap-6 py-5">
       <div>
-        <p class="eyebrow px-3">Tools</p>
+        <p class="eyebrow px-3">{t('hd.tools')}</p>
         <ul class="mt-2 grid gap-0.5 text-base">
           {nav.map((n) => (
             <li>
@@ -235,7 +290,7 @@ const linkBase =
         </ul>
       </div>
       <div>
-        <p class="eyebrow px-3">Face shapes</p>
+        <p class="eyebrow px-3">{t('hd.faceShapes')}</p>
         <ul class="mt-2 flex flex-wrap gap-2 px-3">
           {shapes.map((s) => (
             <li>
@@ -251,12 +306,13 @@ const linkBase =
         </ul>
       </div>
       <div>
-        <p class="eyebrow px-3">Guides</p>
+        <p class="eyebrow px-3">{t('hd.guidesMenu')}</p>
         <ul class="mt-2 grid gap-0.5 text-base">
           {guides.map((g) => (
             <li>
               <a
                 href={g.href}
+                hreflang={g.hreflang}
                 aria-current={isCurrent(g.href) ? 'page' : undefined}
                 class="block rounded-sm px-3 py-2.5 text-body hover:bg-soft hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:font-medium aria-[current=page]:text-ink"
               >
@@ -268,10 +324,10 @@ const linkBase =
       </div>
       {!isHome && (
         <a
-          href="/"
+          href={homeHref}
           class="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 font-medium text-on-primary hover:opacity-90"
         >
-          Start free scan
+          {t('hd.cta')}
         </a>
       )}
     </div>
@@ -305,22 +361,32 @@ const linkBase =
   const closeMenu = disclosure(menuBtn, document.querySelector('[data-menu]'), (open) => {
     menuBtn?.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
     menuBtn?.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
-    menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn?.setAttribute(
+      'aria-label',
+      (open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen) ?? '',
+    );
   });
   const guidesBtn = document.querySelector<HTMLButtonElement>('[data-guides-button]');
   const closeGuides = disclosure(guidesBtn, document.querySelector('[data-guides-menu]'), (open) => {
     guidesBtn?.querySelector('[data-chevron]')?.classList.toggle('rotate-180', open);
   });
 
+  const langBtn = document.querySelector<HTMLButtonElement>('[data-lang-button]');
+  const closeLang = disclosure(langBtn, document.querySelector('[data-lang-menu]'));
+  langBtn?.parentElement?.addEventListener('focusout', (e) => {
+    if (!langBtn.parentElement?.contains(e.relatedTarget as Node | null)) closeLang();
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     closeMenu(true);
     closeGuides(true);
+    closeLang(true);
   });
   document.addEventListener('click', (e) => {
     if (!header?.contains(e.target as Node)) {
       closeMenu();
       closeGuides();
+      closeLang();
     }
   });
   // Close the desktop menu when focus leaves it (keyboard users tabbing past).

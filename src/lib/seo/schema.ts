@@ -26,7 +26,7 @@ export function website(): JsonLd {
     name: site.name,
     url: `${site.url}/`,
     description: site.description,
-    inLanguage: 'en-US',
+    inLanguage: ['en', 'es', 'pt-BR', 'de', 'fr', 'ja'],
     publisher: { '@id': ORG_ID },
   };
 }
@@ -53,6 +53,8 @@ export function webApplication(opts: {
   path: string;
   description: string;
   category?: string;
+  /** BCP 47 tag of the page language. */
+  inLanguage?: string;
 }): JsonLd {
   return {
     '@type': 'WebApplication',
@@ -63,6 +65,7 @@ export function webApplication(opts: {
     operatingSystem: 'Any (modern web browser)',
     browserRequirements: 'Requires JavaScript and, for camera tools, a webcam or phone camera.',
     isAccessibleForFree: true,
+    inLanguage: opts.inLanguage ?? 'en',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@id': ORG_ID },
   };
@@ -123,7 +126,9 @@ export function article(opts: {
   image: string;
   datePublished: string;
   dateModified: string;
+  inLanguage?: string;
 }): JsonLd[] {
+  const inLanguage = opts.inLanguage ?? 'en';
   const url = absoluteUrl(opts.path);
   const rev = reviewer();
   return [
@@ -135,7 +140,7 @@ export function article(opts: {
       image: absoluteUrl(opts.image),
       datePublished: opts.datePublished,
       dateModified: opts.dateModified,
-      inLanguage: 'en-US',
+      inLanguage,
       author: { '@type': 'Organization', name: site.author.name, url: absoluteUrl(site.author.url) },
       publisher: { '@id': ORG_ID },
     },
@@ -144,6 +149,7 @@ export function article(opts: {
       '@id': `${url}#webpage`,
       url,
       name: opts.headline,
+      inLanguage,
       isPartOf: { '@id': SITE_ID },
       lastReviewed: opts.dateModified,
       ...(rev ? { reviewedBy: rev } : {}),

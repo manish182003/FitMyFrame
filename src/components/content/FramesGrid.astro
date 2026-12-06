@@ -7,8 +7,11 @@ import { getCollection } from 'astro:content';
 import FrameCard from './FrameCard.astro';
 import AffiliateDisclosure from './AffiliateDisclosure.astro';
 import { affiliates } from '../../config/affiliates';
-import { FRAME_STYLE_LABELS, type FrameStyle } from '../../data/shapeAdvice';
-import { SHAPES, SHAPE_LABELS } from '../../lib/measure/faceShape';
+import type { FrameStyle } from '../../data/shapeAdvice';
+import { SHAPES } from '../../lib/measure/faceShape';
+import { getLang, useT, type UiKey } from '../../i18n';
+const lang = getLang(Astro);
+const t = useT(lang);
 
 const frames = (await getCollection('frames')).map((e) => e.data).sort((a, b) => a.price - b.price);
 const usedStores = affiliates.filter((s) => frames.some((f) => f.store === s.id));
@@ -19,24 +22,24 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
 <div data-finder data-max-price={maxPrice}>
   <div class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6">
     <div data-finder-profile class="text-sm text-body"></div>
-    <form data-finder-form class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Filter frames">
+    <form data-finder-form class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={t('fg.filter')}>
       <div>
         <label for="f-fit" class="text-sm font-medium text-ink">
-          Size match
+          {t('fg.sizeMatch')}
         </label>
         <select
           id="f-fit"
           name="fit"
           class="mt-1 h-10 w-full rounded-sm border border-hairline-strong bg-elevated px-2 text-ink"
         >
-          <option value="profile">My Fit Profile size</option>
-          <option value="current">Like my current glasses</option>
-          <option value="any">Any size</option>
+          <option value="profile">{t('fg.profile')}</option>
+          <option value="current">{t('fg.current')}</option>
+          <option value="any">{t('fg.any')}</option>
         </select>
       </div>
       <div>
         <label for="f-tol" class="text-sm font-medium text-ink">
-          Tolerance:{' '}
+          {t('fg.tol')}{' '}
           <output data-tol-out for="f-tol">
             ±2
           </output>{' '}
@@ -55,44 +58,44 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
       </div>
       <div>
         <label for="f-face" class="text-sm font-medium text-ink">
-          Suits face shape
+          {t('fg.suits')}
         </label>
         <select
           id="f-face"
           name="face"
           class="mt-1 h-10 w-full rounded-sm border border-hairline-strong bg-elevated px-2 text-ink"
         >
-          <option value="">Any face shape</option>
+          <option value="">{t('fg.anyFace')}</option>
           {SHAPES.map((s) => (
-            <option value={s}>{SHAPE_LABELS[s]}</option>
+            <option value={s}>{t(`shape.${s}` as UiKey)}</option>
           ))}
         </select>
       </div>
       <div>
         <label for="f-shape" class="text-sm font-medium text-ink">
-          Frame shape
+          {t('fg.frameShape')}
         </label>
         <select
           id="f-shape"
           name="shape"
           class="mt-1 h-10 w-full rounded-sm border border-hairline-strong bg-elevated px-2 text-ink"
         >
-          <option value="">Any frame shape</option>
+          <option value="">{t('fg.anyShape')}</option>
           {usedShapes.map((s) => (
-            <option value={s}>{FRAME_STYLE_LABELS[s]}</option>
+            <option value={s}>{t(`style.${s}` as UiKey)}</option>
           ))}
         </select>
       </div>
       <div>
         <label for="f-store" class="text-sm font-medium text-ink">
-          Store
+          {t('fg.store')}
         </label>
         <select
           id="f-store"
           name="store"
           class="mt-1 h-10 w-full rounded-sm border border-hairline-strong bg-elevated px-2 text-ink"
         >
-          <option value="">All stores</option>
+          <option value="">{t('fg.allStores')}</option>
           {usedStores.map((s) => (
             <option value={s.id}>{s.name}</option>
           ))}
@@ -100,7 +103,7 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
       </div>
       <div>
         <label for="f-price" class="text-sm font-medium text-ink">
-          Max price: $
+          {t('fg.maxPrice')} $
           <output data-price-out for="f-price">
             {maxPrice}
           </output>
@@ -118,21 +121,20 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
       </div>
     </form>
     <p data-finder-count role="status" aria-live="polite" class="mt-4 text-sm text-mute">
-      {frames.length} frames
+      {t('fg.count', { n: frames.length })}
     </p>
   </div>
   <div class="mt-4">
     <AffiliateDisclosure />
   </div>
-  <h2 class="sr-only">Matching frames</h2>
+  <h2 class="sr-only">{t('fg.matching')}</h2>
   <ul data-finder-list class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {frames.map((f) => (
       <FrameCard frame={f} />
     ))}
   </ul>
   <p data-finder-empty hidden class="mt-6 rounded-md border border-hairline bg-soft p-5 text-sm text-body">
-    No frames match these filters yet. Widen the tolerance, choose “Any size”, or check back – we add stores
-    as their programs approve us.
+    {t('fg.empty')}
   </p>
 </div>
 
@@ -145,7 +147,10 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
     type FrameSizeRecommendation,
   } from '../../lib/measure/frameSize';
   import { SHAPE_ADVICE, type FrameStyle } from '../../data/shapeAdvice';
-  import { SHAPE_LABELS, type FaceShape } from '../../lib/measure/faceShape';
+  import type { FaceShape } from '../../lib/measure/faceShape';
+  import type { UiKey } from '../../i18n';
+  import { t } from '../../i18n/client';
+  import { lhref } from '../../scripts/render';
   import { track } from '../../lib/analytics';
   import '../../scripts/affiliateClicks';
 
@@ -168,9 +173,9 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
     const profileBox = root.querySelector<HTMLElement>('[data-finder-profile]')!;
     if (profile?.frame) {
       const f = profile.frame;
-      profileBox.innerHTML = `Using your Fit Profile: <strong class="text-ink">${f.size}</strong> · total width <span class="font-mono">${f.total.min}–${f.total.max} mm</span> · lens <span class="font-mono">${f.lens.min}–${f.lens.max}</span> · bridge <span class="font-mono">${f.bridge.min}–${f.bridge.max}</span>${profile.faceShape ? ` · ${SHAPE_LABELS[profile.faceShape.top]} face` : ''}.`;
+      profileBox.innerHTML = `${t('c.fr.using')} <strong class="text-ink">${f.size}</strong> · ${t('c.totalWidth')} <span class="font-mono">${f.total.min}–${f.total.max} mm</span> · ${t('c.lensWidth')} <span class="font-mono">${f.lens.min}–${f.lens.max}</span> · ${t('c.bridge')} <span class="font-mono">${f.bridge.min}–${f.bridge.max}</span>${profile.faceShape ? ` · ${t(`shape.${profile.faceShape.top}` as UiKey)}` : ''}`;
     } else {
-      profileBox.innerHTML = `No Fit Profile on this device yet. <a class="text-link underline underline-offset-4" href="/">Take the free fit scan</a> or enter your current glasses’ numbers in the <a class="text-link underline underline-offset-4" href="/glasses-size-calculator/">size calculator</a> to filter by size.`;
+      profileBox.innerHTML = `${t('c.fr.none')} <a class="text-link underline underline-offset-4" href="${lhref('/')}">${t('c.fr.scan')}</a> · <a class="text-link underline underline-offset-4" href="${lhref('/glasses-size-calculator/')}">${t('c.fr.calc')}</a>`;
     }
 
     const currentRec = (): FrameSizeRecommendation | null => {
@@ -219,10 +224,16 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
         if (store && d.store !== store) show = false;
         if (Number(d.price) > price) show = false;
         const why: string[] = [];
-        if (check?.fits) why.push(check.reasons[0] ?? 'Matches your size');
+        if (check?.fits && rec)
+          why.push(t('c.fr.sizeOk', { w: dims.total_width, min: rec.total.min, max: rec.total.max }));
         if (face && goodStyles.includes(d.shape as FrameStyle))
-          why.push(`${d.shape} frames suit a ${face} face`);
-        c.querySelector('[data-why]')!.textContent = why.length ? `Why it fits you: ${why.join('; ')}.` : '';
+          why.push(
+            t('c.fr.suits', {
+              style: t(`style.${d.shape}` as UiKey),
+              shape: t(`shape.${face}` as UiKey).toLowerCase(),
+            }),
+          );
+        c.querySelector('[data-why]')!.textContent = why.length ? `${t('c.fr.why')} ${why.join('; ')}.` : '';
         c.hidden = !show;
         return { c, score: check?.score ?? 0 };
       });
@@ -230,7 +241,7 @@ const maxPrice = Math.ceil(Math.max(...frames.map((f) => f.price)) / 10) * 10;
         .sort((a, b) => b.score - a.score || Number(a.c.dataset.price) - Number(b.c.dataset.price))
         .forEach((s) => list.appendChild(s.c));
       const n = scored.filter((s) => !s.c.hidden).length;
-      root.querySelector('[data-finder-count]')!.textContent = `${n} of ${cards.length} frames match`;
+      root.querySelector('[data-finder-count]')!.textContent = t('c.fr.count', { n, total: cards.length });
       root.querySelector<HTMLElement>('[data-finder-empty]')!.hidden = n > 0;
       if (interacted)
         track('frames_filter_used', {

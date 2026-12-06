@@ -83,6 +83,6 @@ describe('aggregateFace / explainRatios', () => {
   });
 
   it('explains a triangle face', () => {
-    expect(explainRatios(PROTOTYPES.triangle).join(' ')).toMatch(/jaw is wider/);
+    expect(explainRatios(PROTOTYPES.triangle).join(' ')).toMatch(/jawWider/);
   });
 });

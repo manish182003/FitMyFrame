@@ -150,19 +150,22 @@ export function classifyFace(m: FaceRatios): ShapeScore[] {
 }
 
 /** Short, human explanation of the strongest signals behind a result. */
+/**
+ * Plain-language observations behind a result, as dictionary keys (c.why.*) so the browser can
+ * show them in the page's language.
+ */
 export function explainRatios(m: FaceRatios): string[] {
   const out: string[] = [];
-  if (m.lengthRatio >= 1.38) out.push('Your face is clearly longer than it is wide.');
-  else if (m.lengthRatio <= 1.18) out.push('Your face is almost as wide as it is long.');
-  else out.push('Your face is a little longer than it is wide.');
+  if (m.lengthRatio >= 1.38) out.push('c.why.longer');
+  else if (m.lengthRatio <= 1.18) out.push('c.why.wide');
+  else out.push('c.why.littleLonger');
   const fj = m.foreheadRatio - m.jawRatio;
-  if (fj >= 0.12) out.push('Your forehead is noticeably wider than your jaw.');
-  else if (fj <= -0.08) out.push('Your jaw is wider than your forehead.');
-  else out.push('Your forehead and jaw are close in width.');
-  if (m.foreheadRatio <= 0.75 && m.jawRatio <= 0.72)
-    out.push('Your cheekbones are the widest part of your face.');
-  if (m.jawAngle <= 124) out.push('Your jawline is fairly angular.');
-  else if (m.jawAngle >= 138) out.push('Your jawline is soft and rounded.');
-  if (m.chinRatio <= 0.38) out.push('Your chin is narrow or pointed.');
+  if (fj >= 0.12) out.push('c.why.foreheadWider');
+  else if (fj <= -0.08) out.push('c.why.jawWider');
+  else out.push('c.why.similar');
+  if (m.foreheadRatio <= 0.75 && m.jawRatio <= 0.72) out.push('c.why.cheekbones');
+  if (m.jawAngle <= 124) out.push('c.why.angular');
+  else if (m.jawAngle >= 138) out.push('c.why.soft');
+  if (m.chinRatio <= 0.38) out.push('c.why.chin');
   return out;
 }

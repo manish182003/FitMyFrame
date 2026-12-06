@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
+import { alternatesFor } from './src/i18n/routes.ts';
+import { LOCALES, LOCALE_META } from './src/i18n/locales.ts';
 
 const SITE = 'https://fitmyframes.com';
 
@@ -23,7 +25,7 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'], // Phase 3: add 'es', 'pt', 'de', 'fr', 'ja'
+    locales: [...LOCALES],
     routing: { prefixDefaultLocale: false },
   },
   // Content-Security-Policy as a per-page <meta>, with hashes for Astro's scripts/styles.
@@ -111,6 +113,29 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !/\/(go|500|404|og|pins)\//.test(page) && !page.includes('/embed/pd-meter/'),
+      // hreflang alternates for translated pages (slugs differ per language, so we map them).
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        const alts = alternatesFor(path);
+        if (alts.length > 1)
+          item.links = [
+            ...alts.map((a) => ({ url: SITE + a.path, lang: LOCALE_META[a.lang].tag })),
+            { url: SITE + (alts.find((a) => a.lang === 'en')?.path ?? path), lang: 'x-default' },
+          ];
+        return item;
+      },
+      // One sitemap file per language, listed in /sitemap-index.xml.
+      chunks: Object.fromEntries(
+        LOCALES.map((lang) => [
+          lang,
+          (item) => {
+            const m = /^\/([a-z]{2})\//.exec(new URL(item.url).pathname);
+            const itemLang =
+              m && /** @type {readonly string[]} */ (LOCALES).includes(m[1] ?? '') ? m[1] : 'en';
+            return itemLang === lang ? item : undefined;
+          },
+        ]),
+      ),
     }),
     mdx(),
   ],

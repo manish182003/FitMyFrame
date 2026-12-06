@@ -1,19 +1,5 @@
 ---
-import ToolLayout from '../layouts/ToolLayout.astro';
-import FaceShapeTool from '../components/tools/FaceShapeTool.astro';
-import ShapeGrid from '../components/content/ShapeGrid.astro';
-import { pageEntry } from '../lib/content';
-const entry = await pageEntry('face-shape-detector');
+import ToolPage from '../views/ToolPage.astro';
 ---
 
-<ToolLayout
-  entry={entry}
-  path="/face-shape-detector/"
-  crumbs={[{ name: 'Face shape detector', path: '/face-shape-detector/' }]}
-  toolName="Face Shape Detector"
-  camera
-  disclaimerRange="face shape is a styling guide, not a measurement standard – borderline faces often fit two shapes"
->
-  <FaceShapeTool />
-  <ShapeGrid heading="The 7 face shapes" />
-</ToolLayout>
+<ToolPage id="face-shape-detector" />

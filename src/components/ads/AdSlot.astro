@@ -1,0 +1,58 @@
+---
+/**
+ * Ad placement for content pages. Renders NOTHING while ads are off (src/config/ads.ts).
+ * When on: reserves the slot's height up front (no layout shift) and the provider script loads
+ * only after the visitor grants ad consent. Never place this on camera/tool pages, above a tool
+ * or in the try-on (ToolLayout has no ad slots on purpose).
+ */
+import { AD_MIN_HEIGHT, ads, adsActive, type AdPlacement } from '../../config/ads';
+import { getLang, t } from '../../i18n';
+import AdLoader from './AdLoader.astro';
+
+interface Props {
+  placement: AdPlacement;
+}
+const { placement } = Astro.props;
+const active = adsActive();
+const h = AD_MIN_HEIGHT[placement];
+const slotId = ads.slots[placement];
+const label = t('ad.label', getLang(Astro));
+---
+
+{active && (
+  <aside
+    class:list={[
+      'ad-slot not-prose no-print my-8 flex flex-col items-center',
+      placement === 'sidebar' && 'hidden xl:flex',
+    ]}
+    aria-label={label}
+    data-ad-slot={placement}
+    style={`--ad-h-m:${h.mobile}px;--ad-h-d:${h.desktop}px`}
+  >
+    <span class="mb-1 text-[11px] uppercase tracking-wide text-mute">{label}</span>
+    {ads.provider === 'adsense' ? (
+      <ins
+        class="adsbygoogle block w-full"
+        data-ad-client={`ca-${ads.publisherId}`}
+        data-ad-slot={slotId}
+        data-ad-format={placement === 'sidebar' ? 'vertical' : 'auto'}
+        data-full-width-responsive="true"
+      />
+    ) : (
+      <div class="w-full" data-ad-provider={ads.provider} />
+    )}
+  </aside>
+)}
+
+<style>
+  .ad-slot {
+    min-height: var(--ad-h-m);
+  }
+  @media (min-width: 1024px) {
+    .ad-slot {
+      min-height: var(--ad-h-d);
+    }
+  }
+</style>
+
+{active && <AdLoader />}

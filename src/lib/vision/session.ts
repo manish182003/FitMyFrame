@@ -3,7 +3,7 @@
  * and hands accepted frames to the caller. Frames are analysed in memory and discarded.
  */
 import type { FaceLandmarker, FaceLandmarkerResult } from '@mediapipe/tasks-vision';
-import type { UiKey } from '../../i18n/en';
+import type { UiKey } from '../../i18n';
 import { LM, dist, toPixels, type Point } from '../measure/geometry';
 import { checkPose, poseFromLandmarks, poseFromMatrix, type HeadPose } from '../measure/pose';
 import { estimateDistanceMm } from '../measure/convergence';

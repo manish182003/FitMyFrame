@@ -3,8 +3,8 @@
  * photo fallback. Tools pass `needs` and receive the collected samples in `onComplete`.
  * Frames are processed in memory and dropped; nothing leaves the browser.
  */
-import { t } from '../i18n';
-import type { UiKey } from '../i18n/en';
+import { t } from '../i18n/client';
+import type { UiKey } from '../i18n';
 import { CameraError, mapCameraError, startCamera, stopCamera } from '../lib/vision/camera';
 import { detectStill, ensureVideoMode, loadLandmarker } from '../lib/vision/landmarker';
 import { ScanSession, type FrameInfo } from '../lib/vision/session';
@@ -141,7 +141,9 @@ export class ScanController {
     this.q<HTMLElement>('[data-progress]')?.setAttribute('aria-valuenow', String(pct));
     const txt = this.q<HTMLElement>('[data-progress-text]');
     if (txt)
-      txt.textContent = this.collecting ? `${Math.min(n, this.target)} of ${this.target} good frames` : '';
+      txt.textContent = this.collecting
+        ? t('c.goodFramesN', { n: Math.min(n, this.target), total: this.target })
+        : '';
   }
 
   fail(err: unknown): void {
@@ -240,9 +242,7 @@ export class ScanController {
     const timedOut = performance.now() - this.startedAt > TIMEOUT_MS;
     if (n >= this.target || (timedOut && n >= MIN_FRAMES)) void this.finish('camera');
     else if (timedOut) {
-      this.failWith(
-        'We couldn’t get enough steady, front-facing frames. Try brighter, even light, hold the camera at eye level, and keep your head still.',
-      );
+      this.failWith(t('c.notEnough'));
     }
   }
 
@@ -314,12 +314,8 @@ export class ScanController {
       const bitmap = await createImageBitmap(file);
       const result = await detectStill(lm, bitmap);
       const faces = result.faceLandmarks ?? [];
-      if (faces.length === 0)
-        return this.failWith(
-          'We couldn’t find a face in that photo. Use a clear, front-facing photo with your whole face visible and no glasses.',
-        );
-      if (faces.length > 1)
-        return this.failWith('That photo has more than one face. Please use a photo of just you.');
+      if (faces.length === 0) return this.failWith(t('c.photoNoFace'));
+      if (faces.length > 1) return this.failWith(t('c.photoMulti'));
       const px = toPixels(faces[0]!, bitmap.width, bitmap.height);
       bitmap.close();
       this.faces = [measureFace(px)];

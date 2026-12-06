@@ -1,50 +1,37 @@
 ---
 /** Related-links block with descriptive anchor text – on every page. */
+import { getLang, useT, type UiKey } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
+
 export interface RelatedLink {
   href: string;
   title: string;
   text: string;
 }
-const ALL: RelatedLink[] = [
-  { href: '/', title: 'Free fit scan', text: 'Face shape, PD and frame size in one camera scan.' },
-  {
-    href: '/face-shape-detector/',
-    title: 'Face shape detector',
-    text: 'Find your face shape with the measurements behind it.',
-  },
-  {
-    href: '/pd-meter/',
-    title: 'Measure your PD online',
-    text: 'Single, dual and near PD from your webcam or phone.',
-  },
-  { href: '/pd-ruler/', title: 'Printable PD ruler', text: 'A true-size ruler with a print-scale check.' },
-  {
-    href: '/glasses-size-calculator/',
-    title: 'Glasses size calculator',
-    text: 'Decode 52-18-140 and find your frame size.',
-  },
-  {
-    href: '/frames/',
-    title: 'Frames in your size',
-    text: 'Compare frames from several stores by exact size.',
-  },
-  {
-    href: '/face-shape-chart/',
-    title: 'Face shape chart',
-    text: 'All 7 face shapes side by side, printable.',
-  },
-  {
-    href: '/average-pupillary-distance/',
-    title: 'Average pupillary distance',
-    text: 'Sourced PD data for adults and children.',
-  },
+const lang = getLang(Astro);
+const t = useT(lang);
+const DEFAULTS: [string, string][] = [
+  ['/', 'scan'],
+  ['/face-shape-detector/', 'detector'],
+  ['/pd-meter/', 'pd'],
+  ['/pd-ruler/', 'ruler'],
+  ['/glasses-size-calculator/', 'size'],
+  ['/frames/', 'frames'],
+  ['/try-on/', 'tryon'],
+  ['/face-shape-chart/', 'chart'],
+  ['/average-pupillary-distance/', 'avg'],
 ];
+const ALL: RelatedLink[] = DEFAULTS.map(([href, k]) => ({
+  href: localizeHref(href, lang),
+  title: t(`rel.${k}` as UiKey),
+  text: t(`rel.${k}.text` as UiKey),
+}));
 interface Props {
   exclude?: string;
   links?: RelatedLink[];
   title?: string;
 }
-const { exclude, links, title = 'Related tools and guides' } = Astro.props;
+const { exclude, links, title = t('rel.title') } = Astro.props;
 const list = (links ?? ALL).filter((l) => l.href !== exclude).slice(0, 6);
 ---
 

@@ -65,18 +65,20 @@ const gaId = import.meta.env.PUBLIC_GA_ID ?? '';
     analytics_storage: 'granted',
   });
   try {
-    const c = localStorage.getItem('fmf.consent');
-    if (c) {
-      const g = c === 'granted' ? 'granted' : 'denied';
+    // Saved choice: {"analytics":"granted|denied","ads":"granted|denied"} (or a legacy plain string).
+    const raw = localStorage.getItem('fmf.consent');
+    if (raw) {
+      const c = raw === 'granted' || raw === 'denied' ? { analytics: raw, ads: raw } : JSON.parse(raw);
+      const g = (v) => (v === 'granted' ? 'granted' : 'denied');
       gtag('consent', 'update', {
-        ad_storage: g,
-        ad_user_data: g,
-        ad_personalization: g,
-        analytics_storage: g,
+        ad_storage: g(c.ads),
+        ad_user_data: g(c.ads),
+        ad_personalization: g(c.ads),
+        analytics_storage: g(c.analytics),
       });
     }
   } catch {
-    /* storage blocked – keep the defaults */
+    /* storage blocked or unreadable – keep the defaults */
   }
   if (gaId) {
     const load = () => {

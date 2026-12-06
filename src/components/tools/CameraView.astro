@@ -5,7 +5,7 @@
  * src/scripts/scanController.ts; each tool supplies its own options/results markup via slots.
  * Fixed aspect-ratio stage = no layout shift when the camera starts.
  */
-import { t } from '../../i18n';
+import { getLang, useT } from '../../i18n';
 interface Props {
   id: string;
   title: string;
@@ -13,6 +13,7 @@ interface Props {
   uploadNote?: string;
 }
 const { id, title, allowUpload = false, uploadNote } = Astro.props;
+const t = useT(getLang(Astro));
 const steps = [
   { key: 'prepare', label: t('step.prepare') },
   { key: 'scan', label: t('step.scan') },
@@ -29,7 +30,7 @@ const steps = [
   <h2 id={`${id}-title`} class="sr-only">
     {title}
   </h2>
-  <ol class="flex border-b border-hairline text-sm" aria-label="Progress">
+  <ol class="flex border-b border-hairline text-sm" aria-label={t('cv.progress')}>
     {steps.map((s, i) => (
       <li
         data-step={s.key}
@@ -51,7 +52,7 @@ const steps = [
         <span aria-hidden="true" class="text-ink">
           ☀
         </span>{' '}
-        Face a window or lamp – even light, no strong backlight.
+        {t('cv.tipLight')}
       </li>
       <li class="flex gap-3">
         <span aria-hidden="true" class="text-ink">
@@ -63,13 +64,13 @@ const steps = [
         <span aria-hidden="true" class="text-ink">
           ↔
         </span>{' '}
-        Hold your phone or sit about an arm’s length (40–60 cm) away, camera at eye level.
+        {t('cv.tipDistance')}
       </li>
       <li class="flex gap-3">
         <span aria-hidden="true" class="text-ink">
           ◎
         </span>{' '}
-        Look straight into the camera lens and keep your head level.
+        {t('cv.tipLook')}
       </li>
     </ul>
     <slot name="options" />
@@ -100,8 +101,8 @@ const steps = [
       )}
     </div>
     <p class="mt-4 text-xs text-mute">
-      The face model (about 4 MB) loads only when you start. Your camera image is analyzed in this browser tab
-      and never uploaded, recorded or stored.{uploadNote && ` ${uploadNote}`}
+      {t('cv.modelNote')}
+      {uploadNote && ` ${uploadNote}`}
     </p>
   </div>
 
@@ -116,7 +117,7 @@ const steps = [
         playsinline
         muted
         class="absolute inset-0 size-full -scale-x-100 object-cover"
-        aria-label="Your camera preview (mirrored)"
+        aria-label={t('cv.preview')}
       ></video>
       <canvas
         data-overlay
@@ -148,7 +149,7 @@ const steps = [
       <div
         class="h-2 overflow-hidden rounded-full bg-soft"
         role="progressbar"
-        aria-label="Good frames collected"
+        aria-label={t('cv.goodFrames')}
         aria-valuemin="0"
         aria-valuemax="100"
         aria-valuenow="0"
@@ -167,7 +168,7 @@ const steps = [
           data-action="cancel"
           class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
         >
-          Cancel
+          {t('cv.cancel')}
         </button>
       </div>
     </div>
@@ -182,7 +183,7 @@ const steps = [
         data-action="restart"
         class="h-9 rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
       >
-        Scan again
+        {t('cv.again')}
       </button>
       <slot name="results-actions" />
     </div>
@@ -191,7 +192,7 @@ const steps = [
   <!-- Error -->
   <div data-panel="error" hidden class="p-5 sm:p-8">
     <div role="alert" class="rounded-md border border-error/30 bg-error-soft p-4 text-sm text-ink">
-      <p class="font-medium">We couldn’t complete the scan</p>
+      <p class="font-medium">{t('cv.failed')}</p>
       <p class="mt-1 text-body" data-error-text></p>
     </div>
     <div class="mt-5 flex flex-wrap gap-3">
@@ -200,7 +201,7 @@ const steps = [
         data-action="retry"
         class="inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
       >
-        Try again
+        {t('cv.retry')}
       </button>
       {allowUpload && (
         <label class="inline-flex h-11 cursor-pointer items-center rounded-pill border border-hairline-strong px-6 font-medium text-ink hover:bg-soft focus-within:outline-2 focus-within:outline-accent">

@@ -5,19 +5,22 @@ interface Props {
   /** Replaces the "Typical accuracy" sentence (for tools that do not measure). */
   text?: string;
 }
-const { range = '±2.5 mm for PD (±1 mm with card calibration)', text } = Astro.props;
+import { getLang, useT } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
+const lang = getLang(Astro);
+const t = useT(lang);
+const { range = t('dis.defaultRange'), text } = Astro.props;
 ---
 
 <aside
   class="rounded-md border border-warning/30 bg-warning-soft p-4 text-sm text-ink"
-  aria-label="Accuracy and medical disclaimer"
+  aria-label={t('dis.label')}
 >
-  <p class="font-medium">Measurements are estimates, not a medical exam.</p>
+  <p class="font-medium">{t('dis.title')}</p>
   <p class="mt-1 text-body">
-    {text ?? `Typical accuracy: ${range}.`} If you have a strong prescription (about ±4.00 D or more), need
-    progressives, bifocals or prism, or are buying for a child, get measured by an optician or optometrist.{' '}
-    <a href="/medical-disclaimer/" class="text-link underline underline-offset-4">
-      Medical disclaimer
+    {text ?? t('dis.accuracy', { range })} {t('dis.refer')}{' '}
+    <a href={localizeHref('/medical-disclaimer/', lang)} class="text-link underline underline-offset-4">
+      {t('dis.link')}
     </a>
   </p>
 </aside>

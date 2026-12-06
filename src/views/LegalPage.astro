@@ -1,0 +1,57 @@
+---
+/** Static pages (legal, about, contact…) from the pages collection, in any language that has them. */
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorBox from '../components/content/AuthorBox.astro';
+import FaqBlock from '../components/content/FaqBlock.astro';
+import SourcesList from '../components/content/SourcesList.astro';
+import RelatedLinks from '../components/content/RelatedLinks.astro';
+import ConsentSettings from '../components/layout/ConsentSettings.astro';
+import { faqPage } from '../lib/seo/schema';
+import { pageEntry } from '../lib/content';
+import { getLang } from '../i18n';
+import { routeForPath, routePath, type PageId } from '../i18n/routes';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const lang = getLang(Astro);
+const entry = await pageEntry(id, lang);
+const d = entry.data;
+const { Content } = await render(entry);
+const translated = routeForPath(`/${id}/`) !== null;
+const path = translated ? routePath(id as PageId, lang) : `/${id}/`;
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={path}
+  crumbs={[{ name: d.crumb ?? d.h1, path }]}
+  noindex={d.noindex}
+  jsonLd={[d.faq.length ? faqPage(d.faq) : null]}
+  modifiedTime={d.updated.toISOString()}
+>
+  <article class="container-page">
+    <header class="mx-auto max-w-3xl pt-8 sm:pt-12">
+      {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
+      <h1 class="mt-3 text-display-sm">{d.h1}</h1>
+      <p class="mt-5 text-lg text-ink" data-answer>
+        {d.answer}
+      </p>
+      <div class="mt-5">
+        <AuthorBox updated={d.updated} />
+      </div>
+    </header>
+    <div class="mx-auto mt-8 max-w-3xl">
+      {id === 'cookie-settings' && <ConsentSettings />}
+      <div class="prose prose-fmf max-w-none prose-headings:font-semibold prose-h2:text-heading-lg prose-h3:text-heading-md">
+        <Content />
+      </div>
+      <FaqBlock faq={d.faq} />
+      <SourcesList sources={d.sources} />
+      <RelatedLinks />
+    </div>
+  </article>
+</BaseLayout>

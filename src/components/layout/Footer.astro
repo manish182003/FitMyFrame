@@ -1,52 +1,59 @@
 ---
 import { site } from '../../config/site';
-const groups = [
+import { getLang, useT, type UiKey } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
+
+const lang = getLang(Astro);
+const t = useT(lang);
+const en = lang === 'en';
+interface Item {
+  href: string;
+  key: string;
+  enOnly?: boolean;
+}
+const shapeIds = ['oval', 'round', 'square', 'oblong', 'heart', 'diamond', 'triangle'];
+const groups: { title: string; links: Item[] }[] = [
   {
-    title: 'Tools',
+    title: 'hd.tools',
     links: [
-      { href: '/', label: 'Fit scan' },
-      { href: '/face-shape-detector/', label: 'Face shape detector' },
-      { href: '/pd-meter/', label: 'PD meter' },
-      { href: '/pd-ruler/', label: 'Printable PD ruler' },
-      { href: '/glasses-size-calculator/', label: 'Glasses size calculator' },
-      { href: '/frames/', label: 'Frames in your size' },
-      { href: '/try-on/', label: 'Virtual try-on' },
-      { href: '/how-to-read-glasses-prescription/', label: 'Prescription reader' },
-      { href: '/glasses-to-contacts-calculator/', label: 'Glasses to contacts' },
+      { href: '/', key: 'ft.scan' },
+      { href: '/face-shape-detector/', key: 'rel.detector' },
+      { href: '/pd-meter/', key: 'nav.pd' },
+      { href: '/pd-ruler/', key: 'hd.ruler' },
+      { href: '/glasses-size-calculator/', key: 'rel.size' },
+      { href: '/frames/', key: 'rel.frames' },
+      { href: '/try-on/', key: 'rel.tryon' },
+      { href: '/how-to-read-glasses-prescription/', key: 'hd.rx', enOnly: true },
+      { href: '/glasses-to-contacts-calculator/', key: 'hd.contacts', enOnly: true },
     ],
   },
   {
-    title: 'Face shapes',
+    title: 'hd.faceShapes',
     links: [
-      { href: '/face-shape-chart/', label: 'Face shape chart' },
-      { href: '/face-shapes/oval/', label: 'Oval' },
-      { href: '/face-shapes/round/', label: 'Round' },
-      { href: '/face-shapes/square/', label: 'Square' },
-      { href: '/face-shapes/oblong/', label: 'Oblong' },
-      { href: '/face-shapes/heart/', label: 'Heart' },
-      { href: '/face-shapes/diamond/', label: 'Diamond' },
-      { href: '/face-shapes/triangle/', label: 'Triangle' },
+      { href: '/face-shape-chart/', key: 'hd.chart' },
+      ...shapeIds.map((s) => ({ href: `/face-shapes/${s}/`, key: `shape.${s}` })),
     ],
   },
   {
-    title: 'Learn',
+    title: 'ft.learn',
     links: [
-      { href: '/guides/', label: 'All guides' },
-      { href: '/average-pupillary-distance/', label: 'Average pupillary distance' },
-      { href: '/how-to-measure-pd-at-home/', label: 'Measure PD at home' },
-      { href: '/embed/', label: 'Embed our PD meter' },
-      { href: '/about/', label: 'About us' },
-      { href: '/how-it-works/', label: 'How it works' },
-      { href: '/contact/', label: 'Contact' },
+      { href: '/guides/', key: 'hd.guides', enOnly: true },
+      { href: '/average-pupillary-distance/', key: 'rel.avg' },
+      { href: '/how-to-measure-pd-at-home/', key: 'ft.measureHome', enOnly: true },
+      { href: '/embed/', key: 'ft.embed', enOnly: true },
+      { href: '/about/', key: 'ft.about', enOnly: true },
+      { href: '/how-it-works/', key: 'hd.how', enOnly: true },
+      { href: '/contact/', key: 'ft.contact', enOnly: true },
     ],
   },
   {
-    title: 'Legal',
+    title: 'ft.legal',
     links: [
-      { href: '/privacy/', label: 'Privacy policy' },
-      { href: '/terms/', label: 'Terms of use' },
-      { href: '/medical-disclaimer/', label: 'Medical disclaimer' },
-      { href: '/affiliate-disclosure/', label: 'Affiliate disclosure' },
+      { href: '/privacy/', key: 'ft.privacy' },
+      { href: '/terms/', key: 'ft.terms' },
+      { href: '/medical-disclaimer/', key: 'dis.link' },
+      { href: '/affiliate-disclosure/', key: 'ft.affiliate' },
+      { href: '/cookie-settings/', key: 'ft.cookies' },
     ],
   },
 ];
@@ -56,22 +63,25 @@ const year = new Date().getFullYear();
 <footer class="mt-24 border-t border-hairline bg-canvas no-print">
   <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
     <div class="lg:col-span-1">
-      <a href="/" class="flex items-center gap-2 font-semibold text-ink">
+      <a href={localizeHref('/', lang)} class="flex items-center gap-2 font-semibold text-ink">
         <img src={site.logo} alt="" width="24" height="24" class="size-6" loading="lazy" />
         {site.name}
       </a>
-      <p class="mt-3 text-sm text-body">
-        Free, private tools to find glasses that fit your face. Everything runs on your device.
-      </p>
+      <p class="mt-3 text-sm text-body">{t('ft.tagline')}</p>
     </div>
     {groups.map((g) => (
       <div>
-        <h2 class="eyebrow">{g.title}</h2>
+        <h2 class="eyebrow">{t(g.title as UiKey)}</h2>
         <ul class="mt-3 space-y-2 text-sm">
           {g.links.map((l) => (
             <li>
-              <a href={l.href} class="text-body hover:text-ink hover:underline underline-offset-4">
-                {l.label}
+              <a
+                href={localizeHref(l.href, lang)}
+                hreflang={l.enOnly && !en ? 'en' : undefined}
+                class="inline-flex min-h-6 items-center text-body hover:text-ink hover:underline underline-offset-4"
+              >
+                {t(l.key as UiKey)}
+                {l.enOnly && !en && <span class="ml-1 text-xs text-mute">(EN)</span>}
               </a>
             </li>
           ))}
@@ -83,14 +93,14 @@ const year = new Date().getFullYear();
     <div class="container-page flex flex-col gap-3 py-6 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {year}
-        {site.name}. Measurements are estimates and not medical advice. Some shop links are affiliate links.
+        {site.name}. {t('ft.legalLine')}
       </p>
       <button
         type="button"
         data-cookie-settings
         class="inline-flex min-h-6 items-center self-start text-left underline underline-offset-4 hover:text-ink sm:self-auto"
       >
-        Cookie settings
+        {t('ft.cookies')}
       </button>
     </div>
   </div>

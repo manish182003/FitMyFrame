@@ -26,7 +26,19 @@ const seo = {
   updated: z.coerce.date(),
   lang: z.string().default('en'),
   noindex: z.boolean().default(false),
+  /** Short breadcrumb label (defaults to the H1). */
+  crumb: z.string().optional(),
 };
+
+const howto = z
+  .object({
+    name: z.string(),
+    description: z.string(),
+    totalTime: z.string().optional(),
+    tools: z.array(z.string()).default([]),
+    steps: z.array(z.object({ name: z.string(), text: z.string() })),
+  })
+  .optional();
 
 /** Copy for every tool, data and static page (rendered below the tool). */
 const pages = defineCollection({
@@ -184,4 +196,44 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { pages, faceShapes, frames, bestGlasses, styleGuides, guides };
+/*
+ * Translations (es, pt, de, fr, ja). One folder per kind and language, file names match the
+ * English ids: src/content/i18n/pages/es/pd-meter.md → id "es/pd-meter". Same fields as English.
+ */
+const pagesI18n = defineCollection({
+  loader: glob({ base: './src/content/i18n/pages', pattern: '*/*.{md,mdx}' }),
+  schema: z.object({ ...seo, howto }),
+});
+const faceShapesI18n = defineCollection({
+  loader: glob({ base: './src/content/i18n/face-shapes', pattern: '*/*.{md,mdx}' }),
+  schema: z.object({
+    ...seo,
+    shape: z.enum(SHAPE_IDS),
+    order: z.number(),
+    similar: z.array(z.enum(SHAPE_IDS)).default([]),
+  }),
+});
+const bestGlassesI18n = defineCollection({
+  loader: glob({ base: './src/content/i18n/best-glasses', pattern: '*/*.{md,mdx}' }),
+  schema: z.object({
+    ...seo,
+    shape: z.enum(SHAPE_IDS),
+    styles: z
+      .array(z.object({ style: z.enum(TRYON_STYLES), why: z.string(), size: z.string() }))
+      .min(5)
+      .max(7),
+    avoid: z.object({ style: z.enum(TRYON_STYLES), why: z.string(), widthFactor: z.number().default(1) }),
+  }),
+});
+
+export const collections = {
+  pages,
+  faceShapes,
+  frames,
+  bestGlasses,
+  styleGuides,
+  guides,
+  pagesI18n,
+  faceShapesI18n,
+  bestGlassesI18n,
+};

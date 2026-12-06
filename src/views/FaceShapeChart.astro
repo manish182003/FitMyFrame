@@ -1,0 +1,139 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ShapeDiagram from '../components/content/ShapeDiagram.astro';
+import { SHAPES, PROTOTYPES } from '../lib/measure/faceShape';
+import { SHAPE_ADVICE } from '../data/shapeAdvice';
+import { pageEntry } from '../lib/content';
+import { site } from '../config/site';
+import { getLang, useT, type UiKey } from '../i18n';
+import { localizeHref, routePath } from '../i18n/routes';
+
+const lang = getLang(Astro);
+const t = useT(lang);
+const entry = await pageEntry('face-shape-chart', lang);
+const d = entry.data;
+const { Content } = await render(entry);
+const path = routePath('face-shape-chart', lang);
+const label = (s: string) => t(`shape.${s}` as UiKey);
+const embed = `<a href="${site.url}${path}"><img src="${site.url}/face-shape-chart.svg" alt="${t('ch.embedAlt')}" width="800" height="470" loading="lazy"></a>
+<p>${t('ch.embedCredit')} <a href="${site.url}${path}">FitMyFrames</a></p>`;
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow}
+  path={path}
+  crumbs={[{ name: t('crumb.face-shape-chart'), path }]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+  wide
+>
+  <div slot="top" class="not-prose">
+    <figure class="rounded-lg border border-hairline bg-elevated p-4 sm:p-6" id="chart">
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {SHAPES.map((s) => (
+          <li class="rounded-md border border-hairline p-3">
+            <a href={localizeHref(`/face-shapes/${s}/`, lang)} class="block text-center">
+              <ShapeDiagram shape={s} guides class="mx-auto h-40 w-auto text-ink" />
+              <span class="mt-2 block font-medium text-ink">{label(s)}</span>
+            </a>
+            <p class="mt-1 text-xs text-body">{t(`shape.${s}.summary` as UiKey)}</p>
+            <p class="mt-2 font-mono text-[11px] text-mute">
+              L/C {PROTOTYPES[s].lengthRatio.toFixed(2)} · F {PROTOTYPES[s].foreheadRatio.toFixed(2)} · J{' '}
+              {PROTOTYPES[s].jawRatio.toFixed(2)}
+            </p>
+            <p class="mt-1 text-xs text-body">
+              <span class="text-mute">{t('ch.frames')}</span>{' '}
+              {SHAPE_ADVICE[s].best
+                .slice(0, 3)
+                .map((f) => t(`style.${f}` as UiKey))
+                .join(', ')}
+            </p>
+          </li>
+        ))}
+        <li class="grid place-items-center rounded-md border border-dashed border-hairline-strong p-4 text-center">
+          <div>
+            <p class="font-medium text-ink">{t('ch.notSure')}</p>
+            <a
+              href={localizeHref('/face-shape-detector/', lang)}
+              class="mt-3 inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90"
+            >
+              {t('ch.useDetector')}
+            </a>
+          </div>
+        </li>
+      </ul>
+      <figcaption class="mt-4 text-xs text-mute">{t('ch.caption')}</figcaption>
+    </figure>
+    <div class="mt-4 flex flex-wrap gap-3 no-print">
+      <button
+        type="button"
+        data-print
+        class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+      >
+        {t('ch.print')}
+      </button>
+      <a
+        href="/face-shape-chart.svg"
+        download="face-shape-chart.svg"
+        class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
+      >
+        {t('ch.download')}
+      </a>
+    </div>
+    <section
+      class="mt-8 rounded-lg border border-hairline bg-elevated p-5 no-print"
+      aria-labelledby="embed-title"
+    >
+      <h2 id="embed-title" class="text-heading-md">
+        {t('ch.embedTitle')}
+      </h2>
+      <p class="mt-1 text-sm text-body">{t('ch.embedText')}</p>
+      <label for="embed-code" class="sr-only">
+        {t('ch.embedCode')}
+      </label>
+      <textarea
+        id="embed-code"
+        readonly
+        rows="4"
+        class="mt-3 w-full rounded-sm border border-hairline-strong bg-soft p-3 font-mono text-xs text-ink"
+      >{embed}</textarea>
+      <div class="mt-2 flex items-center gap-3">
+        <button
+          type="button"
+          data-copy-embed
+          class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+        >
+          {t('ch.copy')}
+        </button>
+        <span data-embed-status role="status" aria-live="polite" class="text-sm text-mute"></span>
+      </div>
+    </section>
+    <div class="mt-12"></div>
+  </div>
+  <Content />
+</ArticleLayout>
+
+<script>
+  import { track } from '../lib/analytics';
+  import { t } from '../i18n/client';
+  document.querySelector('[data-print]')?.addEventListener('click', () => print());
+  document.querySelector('[data-copy-embed]')?.addEventListener('click', async () => {
+    const ta = document.querySelector<HTMLTextAreaElement>('#embed-code')!;
+    const status = document.querySelector<HTMLElement>('[data-embed-status]')!;
+    try {
+      await navigator.clipboard.writeText(ta.value);
+      status.textContent = t('c.copiedShort');
+    } catch {
+      ta.select();
+      status.textContent = t('c.pressCopy');
+    }
+    track('embed_code_copied', { asset: 'face_shape_chart' });
+  });
+</script>

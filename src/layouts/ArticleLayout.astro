@@ -8,8 +8,11 @@ import AuthorBox from '../components/content/AuthorBox.astro';
 import FaqBlock from '../components/content/FaqBlock.astro';
 import SourcesList from '../components/content/SourcesList.astro';
 import RelatedLinks, { type RelatedLink } from '../components/content/RelatedLinks.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
+import { adsActive } from '../config/ads';
 import { article, faqPage, type Crumb, type Faq, type JsonLd } from '../lib/seo/schema';
 import { ogImageFor } from '../lib/seo/meta';
+import { LOCALE_META, getLang } from '../i18n';
 
 interface Props {
   title: string;
@@ -51,6 +54,7 @@ const jsonLd = [
     image: ogImageFor(path),
     datePublished: published.toISOString(),
     dateModified: updated.toISOString(),
+    inLanguage: LOCALE_META[getLang(Astro)].tag,
   }),
   faq.length ? faqPage(faq) : null,
   ...extraJsonLd,
@@ -78,15 +82,34 @@ const jsonLd = [
         <AuthorBox updated={updated} published={published} />
       </div>
     </header>
-    <div class:list={['mx-auto mt-8', wide ? 'max-w-5xl' : 'max-w-3xl']}>
-      <slot name="top" />
-      <div class="prose prose-fmf max-w-none prose-headings:font-semibold prose-h2:text-heading-lg prose-h3:text-heading-md">
-        <slot />
+    <div
+      class:list={[
+        'mx-auto mt-8',
+        wide ? 'max-w-5xl' : 'max-w-3xl',
+        // A desktop ad column only exists when ads are switched on.
+        adsActive() && 'xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-10',
+      ]}
+    >
+      <div class="min-w-0">
+        <AdSlot placement="after-intro" />
+        <slot name="top" />
+        <AdSlot placement="mid-article" />
+        <div class="prose prose-fmf max-w-none prose-headings:font-semibold prose-h2:text-heading-lg prose-h3:text-heading-md">
+          <slot />
+        </div>
+        <slot name="bottom" />
+        <AdSlot placement="end-article" />
+        <FaqBlock faq={faq} />
+        <SourcesList sources={sources} />
+        <RelatedLinks exclude={path} links={related} />
       </div>
-      <slot name="bottom" />
-      <FaqBlock faq={faq} />
-      <SourcesList sources={sources} />
-      <RelatedLinks exclude={path} links={related} />
+      {adsActive() && (
+        <div class="hidden xl:block">
+          <div class="sticky top-20">
+            <AdSlot placement="sidebar" />
+          </div>
+        </div>
+      )}
     </div>
   </article>
 </BaseLayout>

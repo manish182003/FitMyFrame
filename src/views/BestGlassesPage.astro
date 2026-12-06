@@ -1,0 +1,220 @@
+---
+/**
+ * Best glasses for a face shape (all languages). English copy: src/content/best-glasses/<shape>.mdx;
+ * translations: src/content/i18n/best-glasses/{lang}/<shape>.md (styles, FAQ, sources in front-matter).
+ */
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import FaceFrameFigure from '../components/content/FaceFrameFigure.astro';
+import FrameCard from '../components/content/FrameCard.astro';
+import AffiliateDisclosure from '../components/content/AffiliateDisclosure.astro';
+import PinIt from '../components/content/PinIt.astro';
+import { STYLE_DEFS, buildFrame, colorById, frameGeometrySvg } from '../lib/tryon/styles';
+import type { FaceShape } from '../lib/measure/faceShape';
+import { bestGlassesEntry } from '../lib/content';
+import { getLang, useT, type UiKey } from '../i18n';
+import { localizeHref, routePath } from '../i18n/routes';
+
+interface Props {
+  shape: FaceShape;
+}
+const lang = getLang(Astro);
+const t = useT(lang);
+const en = lang === 'en';
+const entry = await bestGlassesEntry(Astro.props.shape, lang);
+const d = entry.data;
+const { Content } = await render(entry);
+const path = routePath(`best-glasses:${d.shape}`, lang);
+const label = t(`shape.${d.shape}` as UiKey);
+const lower = lang === 'de' ? label : label.toLowerCase();
+const styleLabel = (s: string) => t(`style.${s}` as UiKey);
+const styleLower = (s: string) => (lang === 'de' ? styleLabel(s) : styleLabel(s).toLowerCase());
+const frames = (await getCollection('frames')).map((e) => e.data);
+const styles = d.styles.map((s) => {
+  const def = STYLE_DEFS[s.style];
+  return {
+    ...s,
+    label: styleLabel(s.style),
+    svg: frameGeometrySvg(buildFrame(s.style), colorById(def.defaultColor), { className: 'h-14 w-full' }),
+    frames: frames.filter((f) => f.shape === def.catalogShape).slice(0, 2),
+  };
+});
+const best = styles[0]!;
+const tryOn = localizeHref('/try-on/', lang);
+const related = [
+  {
+    href: routePath(`face-shape:${d.shape}`, lang),
+    title: t('c.shapeGuide', { shape: label }),
+    text: t(`shape.${d.shape}.summary` as UiKey),
+  },
+  {
+    href: localizeHref('/face-shape-detector/', lang),
+    title: t('rel.detector'),
+    text: t('bg.relDetector', { shape: lower }),
+  },
+  { href: tryOn, title: t('rel.tryon'), text: t('bg.relTryOn') },
+  { href: localizeHref('/glasses-size-calculator/', lang), title: t('rel.size'), text: t('rel.size.text') },
+  { href: localizeHref('/pd-meter/', lang), title: t('rel.pd'), text: t('bg.relPd') },
+  en
+    ? {
+        href: `/hairstyles-for-${d.shape}-face/`,
+        title: `Hairstyles for a ${lower} face`,
+        text: 'Cuts that work with your face shape and your glasses.',
+      }
+    : { href: localizeHref('/frames/', lang), title: t('rel.frames'), text: t('rel.frames.text') },
+];
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  answer={d.answer}
+  eyebrow={d.eyebrow ?? t('bg.eyebrow')}
+  path={path}
+  crumbs={[
+    { name: t('c.shapeGuide', { shape: label }), path: routePath(`face-shape:${d.shape}`, lang) },
+    { name: d.crumb ?? t('fsp.best', { shape: lower }), path },
+  ]}
+  faq={d.faq}
+  sources={d.sources}
+  published={d.published}
+  updated={d.updated}
+  related={related}
+>
+  <div slot="top" class="not-prose">
+    <section aria-labelledby="why-title">
+      <h2 id="why-title" class="text-heading-lg">
+        {t('bg.whyTitle')}
+      </h2>
+      <p class="mt-3 text-body">{t(`shape.${d.shape}.why` as UiKey)}</p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <figure class="rounded-lg border border-hairline bg-elevated p-5 text-center">
+          <FaceFrameFigure
+            shape={d.shape}
+            style={best.style}
+            title={t('bg.figTitle', { shape: lower, style: styleLower(best.style) })}
+            class="mx-auto h-56 w-auto text-ink"
+          />
+          <figcaption class="mt-3 text-sm text-body">
+            <span class="font-medium text-ink">{t('bg.works')}</span>
+            {t('bg.worksText', { style: best.label, shape: lower })}
+          </figcaption>
+        </figure>
+        <figure class="rounded-lg border border-hairline bg-elevated p-5 text-center">
+          <FaceFrameFigure
+            shape={d.shape}
+            style={d.avoid.style}
+            widthFactor={d.avoid.widthFactor}
+            title={t('bg.figTitle', { shape: lower, style: styleLower(d.avoid.style) })}
+            class="mx-auto h-56 w-auto text-ink opacity-80"
+          />
+          <figcaption class="mt-3 text-sm text-body">
+            <span class="font-medium text-ink">{t('bg.less')}</span>
+            {d.avoid.why}
+          </figcaption>
+        </figure>
+      </div>
+      <p class="mt-3 text-xs text-mute">{t('bg.drawNote')}</p>
+    </section>
+
+    <section aria-labelledby="styles-title" class="mt-12">
+      <h2 id="styles-title" class="text-heading-lg">
+        {t('bg.stylesTitle', { n: styles.length, shape: lower })}
+      </h2>
+      <p class="mt-3 text-body" data-your-size-summary>
+        {t('bg.sizeIntro')}{' '}
+        <a href={localizeHref('/', lang)} class="text-link underline underline-offset-4">
+          {t('bg.sizeLink')}
+        </a>
+      </p>
+      <div class="mt-4">
+        <AffiliateDisclosure compact />
+      </div>
+      <ol class="mt-6 grid gap-6">
+        {styles.map((s, i) => (
+          <li id={`style-${s.style}`} class="rounded-lg border border-hairline bg-elevated p-5 sm:p-6">
+            <div class="grid gap-5 sm:grid-cols-[10rem_1fr]">
+              <div
+                class="grid place-items-center rounded-md bg-soft p-3"
+                set:html={s.svg}
+                aria-hidden="true"
+              />
+              <div>
+                <h3 class="text-heading-md">
+                  <span class="mr-1 font-mono text-mute">{i + 1}.</span> {t('c.framesOf', { style: s.label })}
+                </h3>
+                <p class="mt-2 text-body">{s.why}</p>
+                <p class="mt-3 text-sm text-body">
+                  <span class="font-medium text-ink">{t('bg.idealSize')}</span> {s.size}
+                  <span data-your-size class="block text-ink" />
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <a
+                    href={`${tryOn}?style=${s.style}&shape=${d.shape}`}
+                    class="inline-flex h-10 items-center rounded-pill bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90"
+                  >
+                    {t('bg.tryStyle', { style: styleLower(s.style) })}
+                  </a>
+                  <a
+                    href={`${localizeHref('/frames/', lang)}?shape=${d.shape}`}
+                    class="inline-flex h-10 items-center rounded-pill border border-hairline-strong px-5 text-sm font-medium text-ink hover:bg-soft"
+                  >
+                    {t('bg.framesMySize')}
+                  </a>
+                </div>
+              </div>
+            </div>
+            {s.frames.length > 0 ? (
+              <ul class="mt-5 grid gap-4 sm:grid-cols-2" aria-label={t('bg.fromStores', { style: s.label })}>
+                {s.frames.map((f) => (
+                  <FrameCard frame={f} />
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-4 text-sm text-mute">{t('bg.noFrames', { style: styleLower(s.style) })}</p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <Content />
+
+  <div slot="bottom" class="not-prose mt-12 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+    <div class="rounded-lg border border-hairline bg-elevated p-6">
+      <p class="text-heading-md text-ink">{t('bg.seeTitle')}</p>
+      <p class="mt-2 text-sm text-body">{t('bg.seeText')}</p>
+      <a
+        href={`${tryOn}?shape=${d.shape}`}
+        class="mt-4 inline-flex h-11 items-center rounded-pill bg-primary px-6 font-medium text-on-primary hover:opacity-90"
+      >
+        {t('bg.open')}
+      </a>
+    </div>
+    <PinIt path={path} description={d.description} />
+  </div>
+</ArticleLayout>
+
+<script>
+  import { loadFitProfile } from '../lib/storage/fitProfile';
+  import '../scripts/affiliateClicks';
+  import { t } from '../i18n/client';
+  const p = loadFitProfile();
+  if (p?.frame) {
+    const f = p.frame;
+    document.querySelectorAll<HTMLElement>('[data-your-size]').forEach((el) => {
+      el.textContent = t('c.bg.yourSize', {
+        t1: f.total.min,
+        t2: f.total.max,
+        l1: f.lens.min,
+        l2: f.lens.max,
+        b1: f.bridge.min,
+        b2: f.bridge.max,
+      });
+    });
+    const sum = document.querySelector<HTMLElement>('[data-your-size-summary]');
+    if (sum) sum.textContent = t('c.bg.summary', { size: f.size, t1: f.total.min, t2: f.total.max });
+  }
+</script>

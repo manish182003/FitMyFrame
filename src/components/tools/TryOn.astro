@@ -6,7 +6,8 @@
  * The stage has a fixed aspect ratio, so starting the camera causes no layout shift.
  */
 import { getCollection } from 'astro:content';
-import { t } from '../../i18n';
+import { getLang, useT, type UiKey } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
 import {
   TRYON_COLORS,
   TRYON_STYLES,
@@ -17,9 +18,11 @@ import {
 } from '../../lib/tryon/styles';
 import { storeById } from '../../config/affiliates';
 import { goPath } from '../../lib/affiliate/links';
-import { SHAPES, SHAPE_LABELS } from '../../lib/measure/faceShape';
+import { SHAPES } from '../../lib/measure/faceShape';
 import AffiliateDisclosure from '../content/AffiliateDisclosure.astro';
 
+const lang = getLang(Astro);
+const t = useT(lang);
 const frames = (await getCollection('frames')).map((e) => e.data);
 const catalog = frames.map((f) => ({
   id: f.id,
@@ -37,7 +40,7 @@ const catalog = frames.map((f) => ({
 }));
 const thumbs = TRYON_STYLES.map((s) => ({
   id: s,
-  label: STYLE_DEFS[s].label,
+  label: t(`style.${s}` as UiKey),
   svg: frameGeometrySvg(buildFrame(s), colorById(STYLE_DEFS[s].defaultColor), {
     className: 'h-8 w-full',
   }),
@@ -52,7 +55,7 @@ const btn =
   aria-labelledby="tryon-title"
 >
   <h2 id="tryon-title" class="sr-only">
-    Virtual glasses try-on
+    {t('to.title')}
   </h2>
   <script
     type="application/json"
@@ -67,8 +70,8 @@ const btn =
       data-stage
       tabindex="0"
       role="group"
-      aria-roledescription="try-on preview"
-      aria-label="Try-on preview. Use the left and right arrow keys to change frames."
+      aria-roledescription={t('to.roledesc')}
+      aria-label={t('to.stageLabel')}
       class="relative mx-auto aspect-[3/4] w-full touch-pan-y overflow-hidden bg-neutral-950 select-none sm:aspect-[4/3]"
     >
       <!-- Idle -->
@@ -82,7 +85,7 @@ const btn =
               <div class="rounded-sm bg-white p-2" set:html={th.svg} />
             ))}
           </div>
-          <p class="mt-6 text-lg font-medium">See 12 frame styles on your face – live or from a photo.</p>
+          <p class="mt-6 text-lg font-medium">{t('to.idle')}</p>
           <div class="mt-5 flex flex-wrap justify-center gap-3">
             <button
               type="button"
@@ -107,10 +110,7 @@ const btn =
               <input type="file" accept="image/*" data-upload class="sr-only" />
             </label>
           </div>
-          <p class="mt-4 text-xs text-white/75">
-            The face model (about 4 MB) loads only when you start. Your camera image and photos stay in this
-            browser tab – never uploaded, recorded or stored.
-          </p>
+          <p class="mt-4 text-xs text-white/75">{t('to.modelNote')}</p>
         </div>
       </div>
 
@@ -171,7 +171,7 @@ const btn =
         data-action="prev"
         hidden
         class="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75"
-        aria-label="Previous frame"
+        aria-label={t('to.prev')}
       >
         <svg
           class="size-5"
@@ -189,7 +189,7 @@ const btn =
         data-action="next"
         hidden
         class="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75"
-        aria-label="Next frame"
+        aria-label={t('to.next')}
       >
         <svg
           class="size-5"
@@ -216,7 +216,7 @@ const btn =
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <p class="font-medium text-ink" data-current-name>
-          Rectangle
+          {t('style.rectangle')}
         </p>
         <p class="font-mono text-sm text-mute" data-current-size></p>
       </div>
@@ -224,14 +224,14 @@ const btn =
     </div>
 
     <fieldset class="min-w-0">
-      <legend class="text-sm font-medium text-ink">Frame style</legend>
+      <legend class="text-sm font-medium text-ink">{t('to.frameStyle')}</legend>
       <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <label class="inline-flex min-h-6 items-center gap-2 text-body">
           <input type="checkbox" data-suits class="size-4 accent-current" />
-          Only styles that suit
+          {t('to.onlySuit')}
         </label>
         <label class="sr-only" for="tryon-face">
-          Face shape
+          {t('c.faceShape')}
         </label>
         <select
           id="tryon-face"
@@ -239,27 +239,27 @@ const btn =
           class="h-9 rounded-sm border border-hairline-strong bg-elevated px-2 text-sm text-ink"
         >
           {SHAPES.map((s) => (
-            <option value={s}>{SHAPE_LABELS[s]} face</option>
+            <option value={s}>{t('to.shapeFace', { shape: t(`shape.${s}` as UiKey) })}</option>
           ))}
         </select>
         <a
-          href="/face-shape-detector/"
+          href={localizeHref('/face-shape-detector/', lang)}
           class="inline-flex min-h-6 items-center text-link underline underline-offset-4"
         >
-          Not sure? Check your face shape
+          {t('to.notSure')}
         </a>
       </div>
       <div
         data-strip
         class="mt-3 flex snap-x gap-2 overflow-x-auto pb-2"
         role="radiogroup"
-        aria-label="Frame style"
+        aria-label={t('to.frameStyle')}
       >
         <label data-strip-item="product" hidden class="relative w-24 shrink-0 snap-start">
           <input type="radio" name="tryon-frame" value="product" class="peer sr-only" />
           <span class="block rounded-md border-2 border-hairline bg-soft p-2 text-center text-xs text-body peer-checked:border-ink peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
             <span class="block h-8 leading-8 font-mono">★</span>
-            <span class="mt-1 block truncate">This frame</span>
+            <span class="mt-1 block truncate">{t('to.thisFrame')}</span>
           </span>
         </label>
         {thumbs.map((th, i) => (
@@ -276,10 +276,10 @@ const btn =
 
     <div class="grid gap-5 sm:grid-cols-2">
       <fieldset data-colors class="min-w-0">
-        <legend class="text-sm font-medium text-ink">Color</legend>
+        <legend class="text-sm font-medium text-ink">{t('to.color')}</legend>
         <div class="mt-2 flex flex-wrap gap-2">
           {TRYON_COLORS.map((c) => (
-            <label class="relative" title={c.label}>
+            <label class="relative" title={t(`style.color.${c.id}` as UiKey)}>
               <input type="radio" name="tryon-color" value={c.id} class="peer sr-only" />
               <span
                 class:list={[
@@ -290,19 +290,19 @@ const btn =
                 ]}
                 style={c.id === 'tortoise' || c.id === 'crystal' ? undefined : `background:${c.rim}`}
               ></span>
-              <span class="sr-only">{c.label}</span>
+              <span class="sr-only">{t(`style.color.${c.id}` as UiKey)}</span>
             </label>
           ))}
         </div>
       </fieldset>
       <fieldset data-sizes class="min-w-0">
-        <legend class="text-sm font-medium text-ink">Size</legend>
+        <legend class="text-sm font-medium text-ink">{t('c.size')}</legend>
         <div class="mt-2 inline-flex rounded-pill border border-hairline-strong p-0.5 text-sm">
           {[
-            ['S', 'Small'],
-            ['M', 'Medium'],
-            ['L', 'Large'],
-            ['mine', 'My size'],
+            ['S', t('c.size.S')],
+            ['M', t('c.size.M')],
+            ['L', t('c.size.L')],
+            ['mine', t('to.mySize')],
           ].map(([v, l]) => (
             <label class="relative">
               <input
@@ -320,18 +320,17 @@ const btn =
           ))}
         </div>
         <p data-size-note class="mt-1 text-xs text-mute">
-          My size needs a Fit Profile –{' '}
-          <a href="/" class="text-link underline underline-offset-4">
-            take the free fit scan
+          {t('to.mySizeNeeds')}{' '}
+          <a href={localizeHref('/', lang)} class="text-link underline underline-offset-4">
+            {t('to.takeScan')}
           </a>
-          .
         </p>
       </fieldset>
     </div>
 
     <div class="flex flex-wrap gap-2 border-t border-hairline pt-4">
       <button type="button" data-action="compare" class={btn} aria-pressed="false" disabled>
-        Compare 2 frames
+        {t('c.to.compare')}
       </button>
       <button type="button" data-action="snapshot" class={btn} disabled>
         <svg
@@ -345,27 +344,25 @@ const btn =
           <path d="M4 8h3l2-3h6l2 3h3v11H4z"></path>
           <circle cx="12" cy="13" r="3.5"></circle>
         </svg>
-        Snapshot
+        {t('to.snapshot')}
       </button>
       <label class={`${btn} cursor-pointer focus-within:outline-2 focus-within:outline-accent`}>
         {t('cam.upload')}
         <input type="file" accept="image/*" data-upload class="sr-only" />
       </label>
       <button type="button" data-action="stop" class={btn} hidden>
-        Stop camera
+        {t('to.stop')}
       </button>
       <button type="button" data-action="start" data-restart class={btn} hidden>
-        Use live camera
+        {t('to.live')}
       </button>
     </div>
     <p data-status role="status" aria-live="polite" class="-mt-2 min-h-5 text-sm text-mute"></p>
 
     <div data-snapshot hidden class="rounded-md border border-hairline bg-soft p-4">
-      <p class="text-sm font-medium text-ink">Your snapshot</p>
-      <img data-snapshot-img alt="Snapshot of your try-on" class="mt-3 max-h-72 w-auto rounded-sm" />
-      <p class="mt-2 text-xs text-mute">
-        Saved only on this device until you close the page. Nothing is uploaded.
-      </p>
+      <p class="text-sm font-medium text-ink">{t('to.yourSnap')}</p>
+      <img data-snapshot-img alt={t('to.snapAlt')} class="mt-3 max-h-72 w-auto rounded-sm" />
+      <p class="mt-2 text-xs text-mute">{t('to.snapNote')}</p>
       <div class="mt-3 flex flex-wrap gap-2">
         <!-- Added by the script only when a snapshot exists, so the page never has a link without a URL. -->
         <template data-snapshot-download-tpl>
@@ -374,7 +371,7 @@ const btn =
             download="fitmyframes-try-on.jpg"
             class="inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90"
           >
-            Download
+            {t('to.download')}
           </a>
         </template>
         <button
@@ -382,7 +379,7 @@ const btn =
           data-action="discard"
           class="h-9 rounded-pill border border-hairline-strong px-4 text-sm font-medium text-ink hover:bg-soft"
         >
-          Delete
+          {t('to.delete')}
         </button>
       </div>
     </div>

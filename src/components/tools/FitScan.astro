@@ -2,35 +2,34 @@
 /** Home page: one camera session → face shape + PD + face width → Fit Profile. */
 import CameraView from './CameraView.astro';
 import FitProfileCard from './FitProfileCard.astro';
+import { getLang, useT } from '../../i18n';
+import { localizeHref } from '../../i18n/routes';
+const lang = getLang(Astro);
+const t = useT(lang);
 ---
 
 <div data-fit-scan>
-  <CameraView
-    id="fit-scan"
-    title="Fit scan: face shape, PD and frame size"
-    allowUpload
-    uploadNote="A photo gives face shape and frame size; PD needs the live camera."
-  >
+  <CameraView id="fit-scan" title={t('fs.title')} allowUpload uploadNote={t('fs.uploadNote')}>
     <div slot="results">
       <div data-fs-results></div>
       <div class="mt-8">
-        <FitProfileCard heading="Saved to your Fit Profile" />
+        <FitProfileCard heading={t('fs.saved')} />
       </div>
     </div>
     <a
       slot="results-actions"
-      href="/pd-meter/"
+      href={localizeHref('/pd-meter/', lang)}
       class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
     >
-      Refine PD with a card
+      {t('fs.refine')}
     </a>
     <a
       slot="results-actions"
-      href="/try-on/"
+      href={localizeHref('/try-on/', lang)}
       data-tryon-link
       class="inline-flex h-9 items-center rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
     >
-      Try on frames
+      {t('fs.tryOn')}
     </a>
   </CameraView>
 </div>
@@ -42,6 +41,8 @@ import FitProfileCard from './FitProfileCard.astro';
   import { saveFitProfile } from '../../lib/storage/fitProfile';
   import { pdBucket } from '../../lib/measure/pd';
   import { track } from '../../lib/analytics';
+  import { t } from '../../i18n/client';
+  import { lhref } from '../../scripts/render';
 
   const root = document.querySelector<HTMLElement>('#fit-scan');
   const out = document.querySelector<HTMLElement>('[data-fs-results]');
@@ -52,8 +53,7 @@ import FitProfileCard from './FitProfileCard.astro';
       onReset: () => (out.innerHTML = ''),
       onComplete: (o) => {
         const r = computeFit(o);
-        if (!r.face || !r.scores.length)
-          throw new Error('We could not measure your face. Please try again in better light.');
+        if (!r.face || !r.scores.length) throw new Error(t('c.noFace'));
         const parts: string[] = [];
         parts.push(
           faceShapeResultHtml(r.scores, r.face, landmarkOutlineSvg(o.lastPx, r.face), {
@@ -63,11 +63,11 @@ import FitProfileCard from './FitProfileCard.astro';
         if (r.pd) parts.push(`<div class="mt-10 border-t border-hairline pt-8">${pdResultHtml(r.pd)}</div>`);
         else if (o.source === 'photo')
           parts.push(
-            `<p class="mt-8 rounded-md border border-hairline bg-soft p-4 text-sm text-body">PD needs the live camera (it averages many frames and corrects for camera distance). <a class="text-link underline underline-offset-4" href="/pd-meter/">Measure your PD</a>.</p>`,
+            `<p class="mt-8 rounded-md border border-hairline bg-soft p-4 text-sm text-body">${t('c.pdNeedsLive')} <a class="text-link underline underline-offset-4" href="${lhref('/pd-meter/')}">${t('c.measurePd')}</a>.</p>`,
           );
         if (r.rec)
           parts.push(
-            `<div class="mt-10 border-t border-hairline pt-8"><p class="eyebrow">Your frame size</p><p class="mt-2 text-sm text-body">From a face width of about ${Math.round(r.faceWidthMm!)} mm${r.pd ? ` and a PD of ${r.pd.pd} mm` : ''}. Compare these with the numbers printed inside a frame’s arm.</p><div class="mt-4">${frameRecHtml(r.rec)}</div></div>`,
+            `<div class="mt-10 border-t border-hairline pt-8"><p class="eyebrow">${t('c.yourFrameSize')}</p><p class="mt-2 text-sm text-body">${r.pd ? t('c.fromWidthPd', { w: Math.round(r.faceWidthMm!), pd: r.pd.pd }) : t('c.fromWidth', { w: Math.round(r.faceWidthMm!) })} ${t('c.compareArm')}</p><div class="mt-4">${frameRecHtml(r.rec)}</div></div>`,
           );
         out.innerHTML = parts.join('');
         const top = r.scores[0]!;
@@ -98,7 +98,7 @@ import FitProfileCard from './FitProfileCard.astro';
         });
         root
           .querySelector<HTMLAnchorElement>('[data-tryon-link]')
-          ?.setAttribute('href', `/try-on/?shape=${top.shape}`);
+          ?.setAttribute('href', `${lhref('/try-on/')}?shape=${top.shape}`);
         track('scan_completed', {
           tool: 'fit_scan',
           source: o.source,

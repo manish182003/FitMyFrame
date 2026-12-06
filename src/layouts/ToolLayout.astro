@@ -3,7 +3,6 @@
  * Tool pages: H1 + direct answer → tool (slot) → disclaimer → editable Markdown copy → FAQ →
  * sources → related links. Emits WebApplication, FAQPage and (optional) HowTo JSON-LD.
  */
-import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import AuthorBox from '../components/content/AuthorBox.astro';
@@ -13,9 +12,11 @@ import SourcesList from '../components/content/SourcesList.astro';
 import RelatedLinks from '../components/content/RelatedLinks.astro';
 import PrivacyBadge from '../components/ui/PrivacyBadge.astro';
 import { faqPage, howTo, webApplication, type Crumb } from '../lib/seo/schema';
+import type { PageEntry } from '../lib/content';
+import { LOCALE_META, getLang } from '../i18n';
 
 interface Props {
-  entry: CollectionEntry<'pages'>;
+  entry: PageEntry;
   path: string;
   crumbs: Crumb[];
   toolName: string;
@@ -39,7 +40,12 @@ const {
 const d = entry.data;
 const { Content } = await render(entry);
 const jsonLd = [
-  webApplication({ name: toolName, path, description: d.description }),
+  webApplication({
+    name: toolName,
+    path,
+    description: d.description,
+    inLanguage: LOCALE_META[getLang(Astro)].tag,
+  }),
   d.faq.length ? faqPage(d.faq) : null,
   d.howto ? howTo(d.howto) : null,
 ];

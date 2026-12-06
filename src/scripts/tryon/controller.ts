@@ -3,14 +3,14 @@
  * Everything runs in this tab. Camera frames and photos are never uploaded or stored; a
  * snapshot is a local blob URL that disappears when the page closes.
  */
-import { t } from '../../i18n';
-import type { UiKey } from '../../i18n/en';
+import { t } from '../../i18n/client';
+import type { UiKey } from '../../i18n';
 import { CameraError, mapCameraError, startCamera, stopCamera } from '../../lib/vision/camera';
 import { detectStill, ensureVideoMode, loadLandmarker } from '../../lib/vision/landmarker';
 import { ScanSession, type FrameInfo } from '../../lib/vision/session';
 import { toPixels, type Point } from '../../lib/measure/geometry';
 import { recommendFrameSize, type Range } from '../../lib/measure/frameSize';
-import { SHAPE_ADVICE, FRAME_STYLE_LABELS } from '../../data/shapeAdvice';
+import { SHAPE_ADVICE } from '../../data/shapeAdvice';
 import type { FaceShape } from '../../lib/measure/faceShape';
 import { loadFitProfile } from '../../lib/storage/fitProfile';
 import { track } from '../../lib/analytics';
@@ -96,7 +96,7 @@ export function initTryOn(root: HTMLElement): void {
       productImage.src = product.asset.image;
     }
     const box = $('[data-tryon-product]')!;
-    const style = STYLE_DEFS[product.style].label.toLowerCase();
+    const style = t(`style.${product.style}` as UiKey).toLowerCase();
     const link = document.createElement('a');
     link.href = productItem.go;
     link.rel = 'sponsored nofollow noopener';
@@ -107,11 +107,9 @@ export function initTryOn(root: HTMLElement): void {
     link.dataset.from = 'try-on';
     link.className =
       'inline-flex h-9 items-center rounded-pill bg-primary px-4 text-sm font-medium text-on-primary hover:opacity-90';
-    link.innerHTML = `${productItem.sample ? 'Visit' : 'View at'} ${escapeHtml(productItem.storeName)}<span class="sr-only"> (opens in a new tab)</span>`;
-    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-medium text-ink">${escapeHtml(productItem.name)}${productItem.sample ? ' <span class="ml-1 rounded-sm bg-warning-soft px-1.5 py-0.5 text-xs text-warning">Sample listing</span>' : ''}</p><p class="text-mute"><span class="font-mono">${productItem.lens_width}-${productItem.bridge}</span> · ${Math.round(product.totalWidthMm)} mm wide · ${escapeHtml(productItem.storeName)}</p><p class="mt-1 text-body">${
-      product.exact
-        ? 'Shown with the store’s own front-view image.'
-        : `No try-on image for this frame yet, so you’re seeing a similar style – our ${escapeHtml(style)} drawing at the same size.`
+    link.innerHTML = `${t(productItem.sample ? 'c.to.visit' : 'c.to.viewAt', { store: escapeHtml(productItem.storeName) })}<span class="sr-only"> ${t('c.newTab')}</span>`;
+    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-medium text-ink">${escapeHtml(productItem.name)}${productItem.sample ? ` <span class="ml-1 rounded-sm bg-warning-soft px-1.5 py-0.5 text-xs text-warning">${t('c.sample')}</span>` : ''}</p><p class="text-mute"><span class="font-mono">${productItem.lens_width}-${productItem.bridge}</span> · ${t('c.to.wide', { mm: Math.round(product.totalWidthMm) })} · ${escapeHtml(productItem.storeName)}</p><p class="mt-1 text-body">${
+      product.exact ? t('c.to.exact') : t('c.to.similar', { style: escapeHtml(style) })
     }</p></div></div>`;
     box.firstElementChild?.appendChild(link);
     box.hidden = false;
@@ -141,8 +139,10 @@ export function initTryOn(root: HTMLElement): void {
   const rec = profile?.frame ?? null;
   if (rec) {
     mineInput.disabled = false;
-    $('[data-size-note]')!.textContent =
-      `My size: lens ${rec.lens.target}, bridge ${rec.bridge.target} (from your Fit Profile).`;
+    $('[data-size-note]')!.textContent = t('c.to.mySize', {
+      lens: rec.lens.target,
+      bridge: rec.bridge.target,
+    });
   }
 
   // ---- Geometry for a choice ----
@@ -157,7 +157,7 @@ export function initTryOn(root: HTMLElement): void {
     if (c.sel === 'product' && product && productItem) {
       return {
         asset: product.asset,
-        label: product.exact ? productItem.name : `${productItem.name} (similar style)`,
+        label: product.exact ? productItem.name : `${productItem.name} (${t('c.to.similarShort')})`,
         total: product.totalWidthMm,
         numbers: `${productItem.lens_width}-${productItem.bridge}`,
       };
@@ -166,7 +166,7 @@ export function initTryOn(root: HTMLElement): void {
     const g = buildFrame(style, sizeFor(style, c.size));
     return {
       asset: { kind: 'drawn', geometry: g },
-      label: STYLE_DEFS[style].label,
+      label: t(`style.${style}` as UiKey),
       total: g.totalWidthMm,
       numbers: `${g.lensWidthMm}-${g.bridgeMm}`,
     };
@@ -287,7 +287,7 @@ export function initTryOn(root: HTMLElement): void {
   const updateInfo = (force = false) => {
     const s = sceneFor(current);
     $('[data-current-name]')!.textContent = s.label;
-    $('[data-current-size]')!.textContent = `${s.numbers} · ${Math.round(s.total)} mm wide`;
+    $('[data-current-size]')!.textContent = `${s.numbers} · ${t('c.to.wide', { mm: Math.round(s.total) })}`;
     const label = $('[data-stage-label-text]');
     if (label) label.textContent = s.label;
     if (compareA) {
@@ -306,9 +306,11 @@ export function initTryOn(root: HTMLElement): void {
       }
     }
     const hint = fitHint(s.total, ideal);
-    const text = hint.text
-      ? `${hint.text}${estimated ? ' Estimated from this view – a fit scan is more accurate.' : ''}`
-      : 'Take the free fit scan to see how each frame’s width compares with your ideal size.';
+    const range = ideal ? `${ideal.min}–${ideal.max} mm` : '';
+    const text =
+      hint.status === 'unknown'
+        ? t('c.to.noProfile')
+        : `${t(`c.to.fit.${hint.status}` as UiKey, { mm: hint.diffMm, range })}${estimated ? ` ${t('c.to.estimated')}` : ''}`;
     const now = performance.now();
     if (text !== lastHint && (force || now - lastHintAt > 2000)) {
       hintEl.textContent = text;
@@ -380,7 +382,12 @@ export function initTryOn(root: HTMLElement): void {
       el.hidden = suits.checked && !best.includes(STYLE_DEFS[s].catalogShape);
     }
     if (suits.checked) {
-      status.textContent = `Showing ${best.length ? best.map((b) => FRAME_STYLE_LABELS[b].toLowerCase()).join(', ') : 'all'} styles for a ${shape} face.`;
+      status.textContent = t('c.to.showing', {
+        styles: best.length
+          ? best.map((b) => t(`style.${b}` as UiKey).toLowerCase()).join(', ')
+          : t('c.to.all'),
+        shape: t(`shape.${shape}` as UiKey).toLowerCase(),
+      });
       if (
         current.sel !== 'product' &&
         strip.querySelector<HTMLElement>(`[data-strip-item="${current.sel}"]`)?.hidden
@@ -470,16 +477,16 @@ export function initTryOn(root: HTMLElement): void {
       compareWrap.hidden = true;
       views.main.hidden = false;
       compareBtn.setAttribute('aria-pressed', 'false');
-      compareBtn.textContent = 'Compare 2 frames';
-      status.textContent = 'Compare off.';
+      compareBtn.textContent = t('c.to.compare');
+      status.textContent = t('c.to.compareOff');
     } else {
       compareA = { ...current };
       compareWrap.hidden = false;
       views.main.hidden = true;
       compareBtn.setAttribute('aria-pressed', 'true');
-      compareBtn.textContent = 'Stop comparing';
+      compareBtn.textContent = t('c.to.stopCompare');
       step(1);
-      status.textContent = `Comparing. A is ${sceneFor(compareA).label}; pick another frame for B.`;
+      status.textContent = t('c.to.comparing', { a: sceneFor(compareA).label });
     }
     updateInfo(true);
     if (source.kind === 'still') render();
@@ -503,7 +510,7 @@ export function initTryOn(root: HTMLElement): void {
   };
   $('[data-action="discard"]')!.addEventListener('click', () => {
     discard();
-    status.textContent = 'Snapshot deleted.';
+    status.textContent = t('c.to.snapDeleted');
   });
   $('[data-action="snapshot"]')!.addEventListener('click', () => {
     let out: HTMLCanvasElement = views.main;
@@ -531,7 +538,7 @@ export function initTryOn(root: HTMLElement): void {
         a.href = snapshotUrl;
         a.download = `fitmyframes-try-on-${current.sel}.jpg`;
         snapBox.hidden = false;
-        status.textContent = 'Snapshot ready. It stays on this device – download it or delete it.';
+        status.textContent = t('c.to.snapReady');
         track('tryon_snapshot', { compare: !!compareA, source: source.kind });
       },
       'image/jpeg',
@@ -606,10 +613,7 @@ export function initTryOn(root: HTMLElement): void {
     if (now - startedAt > 4000 && frameTimes.length > 1) {
       const fps = (frameTimes.length - 1) / ((now - frameTimes[0]!) / 1000);
       if (fps < MIN_FPS) {
-        if (++slowChecks > 45)
-          void toStill(
-            'Live try-on was running slowly on this device, so we switched to photo mode using a still from your camera (kept on this device only). Tap “Use live camera” to try again.',
-          );
+        if (++slowChecks > 45) void toStill(t('c.to.slow'));
       } else slowChecks = 0;
     }
   };
@@ -668,7 +672,7 @@ export function initTryOn(root: HTMLElement): void {
       showViews();
       $('[data-action="stop"]')!.hidden = false;
       $('[data-restart]')!.hidden = true;
-      status.textContent = 'Camera on. Use the arrows, swipe, or the list below to change frames.';
+      status.textContent = t('c.to.cameraOn');
       updateInfo(true);
     } catch (e) {
       fail(e);
@@ -696,13 +700,8 @@ export function initTryOn(root: HTMLElement): void {
       widths.length = 0;
       showViews();
       $('[data-restart]')!.hidden = false;
-      if (!px)
-        showMsg(
-          faces.length > 1
-            ? 'That photo has more than one face. Please use a photo of just you.'
-            : 'We couldn’t find a face in that photo. Use a clear, front-facing photo with your whole face visible.',
-        );
-      else status.textContent = 'Photo loaded. It stays in this browser tab and is never uploaded.';
+      if (!px) showMsg(faces.length > 1 ? t('c.photoMulti') : t('c.to.photoNoFace'));
+      else status.textContent = t('c.to.photoLoaded');
       render();
       updateInfo(true);
     } catch (e) {
@@ -713,10 +712,7 @@ export function initTryOn(root: HTMLElement): void {
   root
     .querySelectorAll('[data-action="start"]')
     .forEach((b) => b.addEventListener('click', () => void start()));
-  $('[data-action="stop"]')!.addEventListener(
-    'click',
-    () => void toStill('Camera stopped. You can keep trying frames on this still image.'),
-  );
+  $('[data-action="stop"]')!.addEventListener('click', () => void toStill(t('c.to.stopped')));
   root.querySelectorAll<HTMLInputElement>('[data-upload]').forEach((input) =>
     input.addEventListener('change', () => {
       const f = input.files?.[0];

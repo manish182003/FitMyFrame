@@ -1,6 +1,11 @@
 ---
 /** Printable true-size ruler + on-screen ruler after card calibration. */
 import { pdRulerSvg } from '../../lib/art/rulerSvg';
+import { getLang, useT } from '../../i18n';
+import { rulerLabels } from '../../i18n/ruler';
+const lang = getLang(Astro);
+const t = useT(lang);
+const svgHref = lang === 'en' ? '/pd-ruler.svg' : `/pd-ruler-${lang}.svg`;
 ---
 
 <div class="grid gap-6 [&>*]:min-w-0">
@@ -9,14 +14,12 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
     aria-labelledby="print-ruler-title"
   >
     <h2 id="print-ruler-title" class="text-heading-md">
-      1. Printable PD ruler
+      {t('ru.printTitle')}
     </h2>
-    <p class="mt-1 text-sm text-body">
-      Print at 100% (“Actual size”), then check the 50 mm line with any ruler before you measure.
-    </p>
+    <p class="mt-1 text-sm text-body">{t('ru.printText')}</p>
     <div data-ruler-print class="mt-4 overflow-x-auto rounded-sm border border-hairline bg-white p-2">
       <Fragment
-        set:html={pdRulerSvg({ forScreen: true }).replace(
+        set:html={pdRulerSvg({ forScreen: true, labels: rulerLabels(lang) }).replace(
           '<svg ',
           '<svg class="h-auto w-full min-w-[32rem] max-w-3xl" ',
         )}
@@ -28,19 +31,17 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
         data-print-ruler
         class="h-9 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
       >
-        Print ruler
+        {t('ru.print')}
       </button>
       <a
-        href="/pd-ruler.svg"
+        href={svgHref}
         download="fitmyframes-pd-ruler.svg"
         class="inline-flex h-9 items-center rounded-sm border border-hairline bg-elevated px-3 text-sm font-medium text-ink hover:bg-soft"
       >
-        Download true-size SVG
+        {t('ru.download')}
       </a>
     </div>
-    <p class="mt-2 text-xs text-mute">
-      To save a PDF, choose “Save as PDF” in the print dialog – keep the scale at 100%.
-    </p>
+    <p class="mt-2 text-xs text-mute">{t('ru.pdf')}</p>
   </section>
 
   <section
@@ -48,12 +49,9 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
     aria-labelledby="screen-ruler-title"
   >
     <h2 id="screen-ruler-title" class="text-heading-md">
-      2. On-screen ruler (no printer needed)
+      {t('ru.screenTitle')}
     </h2>
-    <p class="mt-1 text-sm text-body">
-      Screens show sizes differently, so calibrate first: hold a bank-sized card against the screen and adjust
-      the slider until the gray box exactly matches the card’s width.
-    </p>
+    <p class="mt-1 text-sm text-body">{t('ru.screenText')}</p>
     <div class="mt-4">
       <div
         data-card-box
@@ -61,7 +59,7 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
         style="width: 85.6mm"
       ></div>
       <label class="mt-3 block text-sm text-body">
-        Card width on screen
+        {t('ru.cardWidth')}
         <input
           type="range"
           data-card-slider
@@ -73,11 +71,11 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
         />
       </label>
       <p id="card-slider-help" class="text-xs text-mute">
-        Use arrow keys for fine steps. Your calibration is saved on this device.
+        {t('ru.sliderHelp')}
       </p>
     </div>
     <div class="mt-6 overflow-x-auto">
-      <svg data-screen-ruler class="block" height="70" aria-label="On-screen millimeter ruler"></svg>
+      <svg data-screen-ruler class="block" height="70" aria-label={t('ru.screenRuler')}></svg>
     </div>
     <p data-ruler-status role="status" aria-live="polite" class="mt-2 text-xs text-mute"></p>
   </section>
@@ -85,6 +83,7 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
 
 <script>
   import { track } from '../../lib/analytics';
+  import { t } from '../../i18n/client';
   const KEY = 'fmf.screenPxPerMm';
   const box = document.querySelector<HTMLElement>('[data-card-box]');
   const slider = document.querySelector<HTMLInputElement>('[data-card-slider]');
@@ -124,7 +123,7 @@ import { pdRulerSvg } from '../../lib/art/rulerSvg';
         } catch {
           /* ignore */
         }
-        if (status) status.textContent = 'Calibration saved on this device.';
+        if (status) status.textContent = t('c.calSaved');
       }
     };
     slider.addEventListener('input', () => apply(false));

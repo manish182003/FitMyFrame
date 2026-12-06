@@ -1,10 +1,11 @@
 ---
 import type { Faq } from '../../lib/seo/schema';
+import { getLang, t } from '../../i18n';
 interface Props {
   faq: Faq[];
   title?: string;
 }
-const { faq, title = 'Frequently asked questions' } = Astro.props;
+const { faq, title = t('faq.title', getLang(Astro)) } = Astro.props;
 ---
 
 {faq.length > 0 && (
