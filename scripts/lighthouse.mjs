@@ -11,22 +11,18 @@ import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 const PORT = 4322;
 const BASE = `http://localhost:${PORT}`;
 const OUT = 'docs/lighthouse';
+// 10 key pages, each in English and Spanish, mobile and desktop (40 runs).
 const PAGES = [
-  { path: '/', name: 'home' },
-  { path: '/face-shape-detector/', name: 'face-shape-detector' },
-  { path: '/pd-meter/', name: 'pd-meter' },
-  { path: '/face-shapes/oval/', name: 'face-shape-oval' },
-  { path: '/average-pupillary-distance/', name: 'average-pd' },
-  { path: '/glasses-size-calculator/', name: 'size-calculator' },
-  { path: '/frames/', name: 'frames' },
-  { path: '/try-on/', name: 'try-on' },
-  { path: '/how-to-read-glasses-prescription/', name: 'rx-reader' },
-  { path: '/glasses-to-contacts-calculator/', name: 'contacts-calculator' },
-  { path: '/best-glasses-for-round-face/', name: 'best-glasses-round' },
-  { path: '/hairstyles-for-oval-face/', name: 'hairstyles-oval' },
-  { path: '/guides/', name: 'guides' },
-  { path: '/guides/how-to-tell-if-glasses-fit/', name: 'guide-fit-checklist' },
-  { path: '/how-it-works/', name: 'how-it-works' },
+  { path: '/', es: '/es/', name: 'home' },
+  { path: '/face-shape-detector/', es: '/es/detector-forma-de-cara/', name: 'face-shape-detector' },
+  { path: '/pd-meter/', es: '/es/medir-distancia-pupilar/', name: 'pd-meter' },
+  { path: '/try-on/', es: '/es/probador-gafas-virtual/', name: 'try-on' },
+  { path: '/glasses-size-calculator/', es: '/es/calculadora-talla-gafas/', name: 'size-calculator' },
+  { path: '/frames/', es: '/es/monturas-a-tu-medida/', name: 'frames' },
+  { path: '/average-pupillary-distance/', es: '/es/distancia-pupilar-media/', name: 'average-pd' },
+  { path: '/face-shape-chart/', es: '/es/tabla-formas-de-cara/', name: 'face-shape-chart' },
+  { path: '/face-shapes/oval/', es: '/es/forma-de-la-cara/ovalada/', name: 'face-shape-oval' },
+  { path: '/best-glasses-for-round-face/', es: '/es/gafas-para-cara-redonda/', name: 'best-glasses-round' },
 ];
 
 if (!fs.existsSync('dist/index.html')) {
@@ -81,7 +77,12 @@ try {
   });
   fs.mkdirSync(OUT, { recursive: true });
 
-  const runs = [...PAGES.map((p) => ({ ...p, form: 'mobile' })), { ...PAGES[0], form: 'desktop' }];
+  const runs = PAGES.flatMap((p) =>
+    ['en', 'es'].flatMap((lang) =>
+      ['mobile', 'desktop'].map((form) => ({ path: lang === 'en' ? p.path : p.es, name: `${p.name}-${lang}`, form })),
+    ),
+  );
+  fs.mkdirSync(path.join(OUT, 'reports'), { recursive: true });
   const rows = [];
   for (const run of runs) {
     const flags = { port: chrome.port, output: ['html', 'json'], logLevel: 'error' };
@@ -93,8 +94,8 @@ try {
     if (!result) throw new Error(`No result for ${run.path}`);
     const [html, json] = result.report;
     const file = `${run.name}-${run.form}`;
-    fs.writeFileSync(path.join(OUT, `${file}.html`), html);
-    fs.writeFileSync(path.join(OUT, `${file}.json`), json);
+    fs.writeFileSync(path.join(OUT, 'reports', `${file}.html`), html);
+    fs.writeFileSync(path.join(OUT, 'reports', `${file}.json`), json);
     const c = result.lhr.categories;
     const score = (k) => Math.round((c[k]?.score ?? 0) * 100);
     const a = result.lhr.audits;
@@ -121,8 +122,9 @@ try {
     '',
     `Lighthouse ${JSON.parse(fs.readFileSync('node_modules/lighthouse/package.json', 'utf8')).version}, headless Chromium, local \`astro preview\` of the production build`,
     '(no CDN, no HTTP/2 or Brotli – live Cloudflare numbers should be equal or better). Mobile runs use',
-    "Lighthouse's default throttling (slow 4G, 4× CPU). Only the home and PD meter HTML reports are committed;",
-    'run `npm run build && npm run lighthouse` to regenerate all of them locally.',
+    "Lighthouse's default throttling (slow 4G, 4× CPU); desktop runs use the desktop preset. Full HTML/JSON",
+    'reports are written to `docs/lighthouse/reports/` (git-ignored); run `npm run build && npm run lighthouse` to regenerate.',
+    'Targets: performance ≥ 95, accessibility ≥ 95, best practices 100, SEO 100.',
     '',
     'SEO scores on localhost can differ from production because canonical URLs point to https://fitmyframes.com.',
     '',
@@ -130,7 +132,7 @@ try {
     '| --- | --- | --: | --: | --: | --: | --: | --: | --: | --- |',
     ...rows.map(
       (r) =>
-        `| \`${r.page}\` | ${r.form} | ${r.perf} | ${r.a11y} | ${r.bp} | ${r.seo} | ${r.lcp} | ${r.cls} | ${r.tbt} | [html](./${r.file}.html) |`,
+        `| \`${r.page}\` | ${r.form} | ${r.perf} | ${r.a11y} | ${r.bp} | ${r.seo} | ${r.lcp} | ${r.cls} | ${r.tbt} | ${r.file} |`,
     ),
     '',
   ].join('\n');

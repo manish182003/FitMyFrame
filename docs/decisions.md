@@ -205,3 +205,20 @@ Frame measurements follow the ISO 8624 boxing system: lens width (A), bridge (DB
 | Dual PD split          | Midline = midpoint of the inner eye corners (133/362), not the nose-bridge landmark 168                                                                                                                                                            | Measured live: the bridge point moves ~1% of PD per degree of head turn (±5 mm within the 8° pose limit); the eye corners move under 0.2% per degree. MediaPipe's iris depth is too flat for a 3D correction. |
 | Face shape percentages | Scores use a temperature of 4 on the Gaussian distances                                                                                                                                                                                            | Borderline faces showed 97/2; percentages now reflect real overlap between shapes. Ranking is unchanged.                                                                                                      |
 | Try-on pose            | 3D head axes from landmark depth; frame hidden beyond ~43° turn or ~32° nod                                                                                                                                                                        | Verified on a real face: frame stays on the eyes when turning, tilting and nodding.                                                                                                                           |
+
+## 6. Phase 3 decisions (2026-12-06)
+
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Languages shipped | English + Spanish published; pt-BR, de, fr, ja have slugs and route ids but are off (`PUBLISHED_LOCALES`) | Owner asked to ship one extra language now to save effort; the rest can be switched on per language without code changes. |
+| i18n structure | Astro i18n (`prefixDefaultLocale: false`), typed JSON dictionaries, per-language content collections, shared views; one catch-all route for translated pages | One template per page type, so a fix lands in every language. |
+| Slugs | Localized ASCII slugs per language (`/es/medir-distancia-pupilar/`) | Native keywords in URLs; ASCII avoids encoding problems in shares and logs. |
+| English-only content | Guides and hairstyle/beard pages; marked "(English)" with `hreflang="en"` in other languages | Brief: translate tools, face shapes, best-glasses and legal pages only. |
+| Legal translations | Same meaning; Spanish legal pages state the English version prevails | Avoids two diverging legal texts before a professional review. |
+| Hosting | Cloudflare Workers static assets (`wrangler.jsonc`), not Pages | Cloudflare's recommended path; no `*.workers.dev`/preview hosts; free static requests. See docs/DEPLOY.md. |
+| CSP | Full CSP stays a per-page `<meta>` (hashes from Astro); `_headers` adds `frame-ancestors`, `object-src`, `base-uri`, `form-action`, `upgrade-insecure-requests` | A meta CSP cannot carry frame-ancestors; static headers cannot carry per-build hashes. |
+| Ads | Built and off: AdSlot only on article layouts, reserved height, loads after `ad_storage` consent; ads.txt generated empty | Brief: ads-ready but disabled; never near camera tools. |
+| Consent storage | `fmf.consent` = `{"analytics","ads"}`; legacy string still read | Separate analytics and ad choices (Consent Mode v2). |
+| 404 | Static page with client-side search over all titles in the visitor's language | Works on a static host with no search service and no third-party script. |
+| Error logging | Console by default; optional endpoint; reports scrubbed of queries, measurements, emails and data/blob URLs | Useful diagnostics without personal data. |
+| Sitemaps | One sitemap per language in `sitemap-index.xml`, each URL with hreflang alternates + x-default | Brief; easier per-language coverage checks in Search Console. |

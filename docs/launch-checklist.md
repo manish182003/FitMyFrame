@@ -26,66 +26,24 @@ decisions are yours.
 - [ ] Test the camera tools on a real iPhone (Safari) and Android phone (Chrome) over HTTPS,
       using a preview deploy.
 
-## 1. Hosting: Cloudflare Pages **(account, free tier)**
+## 1–4. Hosting, email, search engines, analytics
 
-- [ ] Create a Cloudflare account and add `fitmyframes.com`. Move the nameservers from your
-      registrar to Cloudflare.
-- [ ] Create a Pages project named `fitmyframes`, either with `npx wrangler login` and then
-      `npm run deploy`, or by connecting the Git repo.
-- [ ] Add the custom domains `fitmyframes.com` and `www.fitmyframes.com`, with a redirect rule
-      from www to the apex.
-- [ ] Turn on "Always Use HTTPS". Leave Cloudflare's own analytics/beacon off, or update the
-      privacy policy if you turn it on.
-- [ ] Check that response headers on a live page match `public/_headers`, and that
-      `https://fitmyframes.pages.dev/` returns `X-Robots-Tag: noindex`.
-- [ ] Check that `/sitemap-index.xml`, `/robots.txt`, `/llms.txt` and `/ads.txt` load.
+All of these steps are in [`docs/DEPLOY.md`](DEPLOY.md):
 
-## 2. Email: Cloudflare Email Routing **(free)**
+- Cloudflare Workers
+- the www redirect
+- Email Routing for contact@ and hello@
+- Search Console with the top 20 URLs
+- Bing and IndexNow
+- GA4 and DebugView
 
-- [ ] In Cloudflare, open Email → Email Routing and enable it. This adds the MX and TXT records.
-- [ ] Route `hello@fitmyframes.com` to your personal inbox and verify the destination address.
-- [ ] Send a test email from another account.
-- [ ] Optional: set up "Send mail as" in Gmail so replies come from hello@. This needs an SMTP
-      provider.
+Tick the items off there.
 
-## 3. Search engines
+AI answer engines:
 
-### Google Search Console **(account)**
-
-- [ ] Add a **Domain** property for `fitmyframes.com` and verify it with the DNS TXT record in
-      Cloudflare.
-- [ ] Submit `https://fitmyframes.com/sitemap-index.xml`.
-- [ ] Use URL Inspection → "Request indexing" for `/`, `/face-shape-detector/`, `/pd-meter/`,
-      `/glasses-size-calculator/`, `/average-pupillary-distance/` and `/face-shape-chart/`.
-- [ ] After a few days, check Pages (indexing), Enhancements (FAQ, Breadcrumbs) and Core Web
-      Vitals.
-
-### Bing Webmaster Tools **(account)**
-
-- [ ] Sign in and use **Import from Google Search Console**. This also covers DuckDuckGo and
-      Yahoo results, which use Bing's index.
-- [ ] Submit the sitemap and check the robots.txt tester.
-- [ ] Optional: enable IndexNow. This needs a key file in `public/` and a ping on deploy.
-
-### AI answer engines
-
-- [ ] `robots.txt` already allows GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot,
-      PerplexityBot and Google-Extended. Keep it that way unless you decide otherwise.
-- [ ] Check that `/llms.txt` lists the key pages. Update it when you add pages.
-
-## 4. Analytics: GA4 **(account, free)**
-
-- [ ] Create a GA4 property in the US time zone and currency, and a Web stream for
-      `https://fitmyframes.com`. Turn **off** Enhanced measurement → "Form interactions".
-- [ ] Set data retention to 14 months and turn off Google Signals. Signals would require a
-      privacy policy update.
-- [ ] Add `PUBLIC_GA_ID` in Cloudflare Pages environment variables (Production), then redeploy.
-- [ ] Verify with DebugView (README → "GA4 and DebugView"). Check every custom event fires once
-      and that no event contains exact measurements.
-- [ ] Register the custom dimensions and mark `scan_completed` and `affiliate_click` as key
-      events.
-- [ ] Link Search Console to GA4 (Admin → Product links).
-- [ ] From an EU VPN, check that no GA cookies are set before you click Accept.
+- [ ] `robots.txt` allows GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot and
+      Google-Extended.
+- [ ] `/llms.txt`, `/es/llms.txt` and `/llms-full.txt` load on the live site.
 
 ## 5. Affiliate programs **(accounts; approval needs the live site)**
 
@@ -110,9 +68,9 @@ For each approval:
 - [ ] Update `/affiliate-disclosure/` with the programs you belong to.
 - [ ] Click-test one `/go/` link per store and confirm the network records it.
 
-Ads (AdSense, Ezoic and similar) are **not** planned for Phase 1. If added later, never place them
-on camera tool pages. Put the network's line in `public/ads.txt` and update the privacy policy
-and consent banner, because ad cookies are currently always denied.
+Ads are built but switched off (`src/config/ads.ts`). Turn them on only after the site has
+traffic and you have decided to. Follow README → "Enabling ads": CSP domains, a certified CMP for
+the EEA/UK, and privacy policy updates in every language.
 
 ## 6. Backlinks plan (first 90 days)
 
@@ -139,10 +97,101 @@ Honest, low-cost tactics that fit the site's linkable assets:
 
 Track referring domains in Search Console → Links each month.
 
-## 7. After launch: week 1
+## 7. Launch schedule
 
-- [ ] Watch Search Console coverage and Core Web Vitals.
-- [ ] Check GA4 for `scan_started` without a matching `scan_completed`. A gap points to camera
-      problems on some device.
-- [ ] Re-run Lighthouse on the live URL.
-- [ ] Check the email inbox for bug reports.
+### Day 1 (launch day)
+
+- [ ] Deploy (DEPLOY.md §3). Run the post-deploy `curl` checks and test the camera on a real
+      iPhone and Android phone.
+- [ ] Search Console: verify the property, submit the sitemap, request indexing for the top 20 URLs.
+- [ ] Bing: import from Search Console, then run `npm run indexnow`.
+- [ ] GA4: check DebugView. Then check that no GA cookie is set before Accept, using an EU VPN.
+- [ ] Send a test email to hello@ and contact@.
+- [ ] Publish the site's Pinterest business profile **(account)** with the 7 face-shape pins
+      from `/pins/` (one pin per board: "Glasses for your face shape").
+- [ ] Post once on your own social profiles. Do not post in communities yet.
+
+### Week 1
+
+- [ ] **Directories (free, one per day; do not mass-submit):**
+
+  | Directory | URL | Angle |
+  | --- | --- | --- |
+  | AlternativeTo | alternativeto.net | Alternative to store-locked try-ons |
+  | Toolify | toolify.ai | AI face analysis that runs in the browser |
+  | There's An AI For That | theresanaiforthat.com | Face shape detector |
+  | Futurepedia | futurepedia.io | Try-on and PD meter |
+  | SaaSHub | saashub.com | Free glasses tools |
+  | Uneed | uneed.best | Launch listing |
+  | Indie Hackers | indiehackers.com/products | Product page and build story |
+
+- [ ] **Product Hunt (account), aim for a Tuesday–Thursday about 2 weeks after launch:**
+  - Tagline: "Measure your face for glasses – privately, in your browser".
+  - Gallery: try-on, Fit Profile and face shape chart (use screenshots, never real faces
+    without consent).
+  - First comment: why it exists, the privacy model, what is not tested yet (no accuracy study).
+  - Prepare the listing in week 1 and schedule it. Do not ask for upvotes.
+- [ ] Watch Search Console coverage, hreflang errors and Core Web Vitals.
+- [ ] Check GA4 for `scan_started` without a matching `scan_completed`. A gap points to a camera
+      problem on some device.
+- [ ] Re-run Lighthouse on the live URL (`npm run lighthouse` against production, or PageSpeed
+      Insights).
+- [ ] Ask a native Spanish speaker to review the legal and medical pages (docs/i18n-keywords.md).
+
+### Reddit plan (week 1 onwards, slow and helpful)
+
+| Community | What to do | What not to do |
+| --- | --- | --- |
+| r/glasses, r/eyeglasses | Answer "what's my PD / what size do I need" with a full answer; link the PD ruler or calculator only when it helps | No launch post, no repeated links |
+| r/SideProject, r/webdev | One build post: on-device MediaPipe, privacy, Astro static site | No affiliate links |
+| r/privacy (read the rules first) | Only if the rules allow it: how camera tools can work without uploads | No marketing tone |
+| r/OculusQuest, r/virtualreality | Answer IPD questions with the ANSUR II average PD data page | No tool spam |
+
+Rules:
+
+- Read each subreddit's self-promotion rules first.
+- Keep it to at most 1 link per 10 helpful comments.
+- Always disclose that you built the site.
+
+### Pinterest schedule (weeks 1–8)
+
+- [ ] Week 1: 7 face-shape pins (already generated in `/pins/`).
+- [ ] Weeks 2–3:
+  - the face shape chart as one pin;
+  - the PD ruler ("printable PD ruler");
+  - the average PD infographic.
+- [ ] Weeks 4–8:
+  - 2 pins a week: best-glasses pages (7) and hairstyle pages (7);
+  - Spanish versions of the face-shape pins on a separate board ("Gafas según tu forma de cara"),
+    if Spanish traffic appears.
+- [ ] Every pin links to its page; no affiliate links on Pinterest.
+
+### Embed outreach list (weeks 2–6)
+
+Offer the face shape chart (`/face-shape-chart/`, embed code with credit link) and the
+embeddable PD meter (`/embed/`). Find targets with these searches. Contact each one personally,
+with no templates in bulk:
+
+| Target type | Search to find them | Offer |
+| --- | --- | --- |
+| Hair stylists and salon blogs | "face shape haircut guide" blog | Face shape chart embed |
+| Men's grooming blogs | "beard styles for face shape" | Chart plus beard pages |
+| Independent opticians' blogs | "glasses for your face shape" optician blog | Chart; PD meter embed for their customers |
+| Budget-glasses and frugal-living blogs | "how to buy glasses online cheap" | Printable PD ruler, PD meter embed |
+| VR/AR forums and wikis | "IPD setting" guide | Average PD data page |
+| School nurse and low-vision resources | "children's glasses resources" | PD ruler (with the "child: see an optician" note) |
+
+Track contacts in a simple sheet: site, contact, date, reply, link (yes/no). Follow up once.
+
+### Month 1
+
+- [ ] Search Console: check queries per page. Rewrite titles and descriptions only where CTR is
+      clearly low for a page ranking in the top 10.
+- [ ] Apply to affiliate programs (§5) now that the site has been live for a few weeks.
+- [ ] Check Ahrefs volumes for the keywords in docs/i18n-keywords.md and decide whether
+      Portuguese is the next language.
+- [ ] Run `npm run seo:audit` and `node scripts/check-sources.mjs` again after any content change.
+- [ ] Look for unlinked mentions of FitMyFrames and ask for a link.
+- [ ] Review the error console reports (or an endpoint, if one has been set up) for camera
+      failures by browser.
+- [ ] Start the accuracy study with an optician (§0). Publish results only once they exist.

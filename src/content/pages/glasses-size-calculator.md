@@ -35,7 +35,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-Glasses sizes look cryptic, but they are just three measurements in millimeters. Once you know your numbers, you can shop for frames from any store with confidence that they will be about the right size. This calculator decodes the numbers, estimates what they mean for the whole frame and compares them with your face.
+Glasses sizes look cryptic, but they are just three measurements in millimeters (frames are sized in millimeters in the US too: 140 mm is about 5.5 in). Once you know your numbers, you can shop for frames from any store with confidence that they will be about the right size. This calculator decodes the numbers, estimates what they mean for the whole frame and compares them with your face.
 
 ## The three numbers on your glasses
 

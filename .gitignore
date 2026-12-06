@@ -41,3 +41,4 @@ docs/lighthouse/*
 scripts/_*.mjs
 scripts/_*.ts
 scripts/_*.py
+docs/lighthouse/reports/

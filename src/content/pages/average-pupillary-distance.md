@@ -63,6 +63,8 @@ Measure your own PD with:
 
 ## Distance PD, near PD and dual PD
 
+**In inches:** PD is always given in millimeters on order forms. For reference, 63 mm is about 2.48 in, and 1 mm is about 0.04 in.
+
 The figures on this page are **distance PD**: the pupils’ separation when looking at something far away. Two related measurements appear on order forms:
 
 - **Near PD** is used for reading glasses. Your eyes turn inward to focus on close objects, so near PD is a few millimeters smaller. Our PD meter calculates it for a 40 cm reading distance.
