@@ -13,7 +13,7 @@ faq:
     a: "No. Frames are filtered and ordered by how well they fit your measurements, then by price. Stores cannot pay for placement."
 sources: []
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 ## How we make money
@@ -22,7 +22,7 @@ FitMyFrames is free to use and shows no ads. To pay for the site, we join affili
 
 **Programs we belong to:**
 
-- **Amazon Associates (US).** As an Amazon Associate I earn from qualifying purchases. Some pages have a short "Useful things to buy" list with links to Amazon.com search results – for example PD rulers, reading glasses, cases and nose pads. These links go straight to Amazon.
+- **Amazon Associates (US).** As an Amazon Associate I earn from qualifying purchases. Some pages have a short "Useful things to buy" list with links to Amazon.com search results – for example PD rulers, reading glasses, cases and nose pads. The [frames page](/frames/) also lists a few specific Amazon glasses as cards. The pictures on those cards are our own drawings, not product photos, and we show no prices: check photos, sizes and prices on Amazon. We picked these products from Amazon search results and have not tested them. All Amazon links go straight to Amazon.
 - **Glasses stores:** our applications are pending, so store links in the [frames finder](/frames/) go to store home pages without affiliate tracking, and the frames there are clearly marked sample listings. We will list each program here when it approves us.
 
 ## Our promises

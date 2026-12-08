@@ -12,7 +12,7 @@ faq:
 - q: ¿Las tiendas pagan por salir más arriba?
   a: No. Las monturas se filtran y ordenan por ajuste a tus medidas y después por precio.
 published: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-08'
 lang: es
 ---
 
@@ -22,7 +22,7 @@ FitMyFrames es gratuito. Para financiarlo nos unimos a programas de afiliados de
 
 **Programas de los que formamos parte:**
 
-- **Amazon Associates (EE. UU.).** Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Algunas páginas en inglés enlazan a resultados de búsqueda de Amazon.com (por ejemplo, reglas de distancia pupilar o gafas de lectura). Esos enlaces van directamente a Amazon.
+- **Amazon Associates (EE. UU.).** Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Algunas páginas en inglés enlazan a resultados de búsqueda de Amazon.com (por ejemplo, reglas de distancia pupilar o gafas de lectura). La [página de monturas en inglés](/frames/) también muestra algunas gafas concretas de Amazon en tarjetas. Las imágenes de esas tarjetas son dibujos nuestros, no fotos del producto, y no mostramos precios: consulta fotos, tallas y precios en Amazon. Elegimos esos productos entre los resultados de búsqueda de Amazon y no los hemos probado. Todos los enlaces de Amazon van directamente a Amazon.
 - **Ópticas:** nuestras solicitudes están pendientes, así que los enlaces del [buscador](/es/monturas-a-tu-medida/) van a la página principal de cada tienda sin seguimiento de afiliado, y las monturas son ejemplos claramente marcados.
 
 ## Nuestros compromisos
