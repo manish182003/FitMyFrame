@@ -1,6 +1,6 @@
 ---
-title: "Face Shape Chart: All 7 Face Shapes Compared"
-description: "A free face shape chart comparing oval, round, square, oblong, heart, diamond and triangle faces, with the glasses that suit each. Print or embed it."
+title: "Face Shape Chart: How to Tell Your Face Shape (7 Types)"
+description: "See all 7 face shapes side by side: oval, round, square, oblong, heart, diamond and triangle. Find yours in a minute and the glasses that suit it."
 h1: "Face shape chart"
 answer: "There are seven common face shapes: oval, round, square, oblong, heart, diamond and triangle. They differ in two things – how long the face is compared with its width, and whether the forehead, cheekbones or jaw is widest. The chart below shows each shape, its typical proportions and the frames that usually suit it."
 eyebrow: "All 7 face shapes"

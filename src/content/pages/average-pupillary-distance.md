@@ -1,6 +1,6 @@
 ---
-title: "Average Pupillary Distance by Age and Sex (Tables)"
-description: "Average PD is about 63 mm for adults: 61.7 mm for women and 64.0 mm for men in the ANSUR II survey. Tables for adults and children, with sources."
+title: "Average Pupillary Distance by Age: Adult and Child PD"
+description: "Average adult PD is about 63 mm: 61.7 mm for women, 64.0 mm for men (ANSUR II). See PD by age for kids and adults in tables, then measure your own free."
 h1: "Average pupillary distance: adults and children"
 answer: "The average adult pupillary distance is about 63 mm, and most adults fall between about 50 and 70 mm (Cleveland Clinic). In a 2012 survey of over 6,000 US Army personnel, the mean was 61.7 mm for women and 64.0 mm for men. Children’s PD is smaller and grows steadily with age."
 eyebrow: "PD data"

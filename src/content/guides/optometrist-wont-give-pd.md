@@ -1,6 +1,6 @@
 ---
-title: "My Optometrist Won’t Give Me My PD: What Are My Options?"
-description: "In the US you have a right to your glasses prescription, but most states don’t require PD on it. What FTC rules say and other ways to get your PD."
+title: "Optometrist Won’t Give You Your PD? 4 Ways to Get It"
+description: "Most US states don’t require PD on your prescription, so eye doctors can say no. What the FTC rule covers, how to ask, and 4 other ways to get your PD."
 h1: "My optometrist won’t give me my PD"
 answer: "In the US, the FTC Eyeglass Rule says your eye doctor must give you your glasses prescription after an eye exam, free – but the federal rule does not require the PD to be on it, and only a few states do. Some practices will give it if you ask, some charge for it, and some decline. You can also measure it yourself or have any optician measure it."
 category: pd-prescription
