@@ -115,6 +115,7 @@ docs/                     see §7
   application submitted, in review** (Google sign-in manishjoshi182003@gmail.com). Terms and
   log in `docs/affiliates.md`.
 - **2026-12-06, Amazon frames:** 12 owner-picked Amazon products as cards on /frames/ (`AMAZON_PRODUCTS` in `src/config/amazon.ts`, `AmazonFrames.astro`): direct `/dp/ASIN?tag=` links, our line drawings, no copied photos or prices (Amazon's ad widget host is gone; Creators API needs 3 sales). Google and Bing both show the homepage indexed; deployed as b497f678.
+- **2026-12-08:** ruler card box fits narrow screens, phone tables scroll, `favicon.ico`, new titles/descriptions for average PD, face shape chart and optometrist-PD pages; deployed as 16c59c5f. Search Console is linked to GA4 (Admin → Search Console links). First real data: 91 impressions / 31 pages by Dec 6, ~13 real users Dec 7–8, Ahrefs DR 0.
 - **2026-12-06, repo:** this file, SETUP.md, `scripts/setup.mjs`, a wider `.gitignore`, pushed
   to GitHub.
 
