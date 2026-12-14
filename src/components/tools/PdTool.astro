@@ -352,7 +352,7 @@ const t = useT(lang);
         });
         track('scan_completed', {
           tool: 'pd_meter',
-          source: r.pd.source,
+          input_method: r.pd.source,
           pd_bucket: pdBucket(r.pd.pd),
           mode: r.pd.mode,
           confidence: r.pd.confidence,

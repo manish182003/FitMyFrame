@@ -56,7 +56,7 @@ const t = useT(lang);
           ...(r.faceWidthMm ? { faceWidthMm: Math.round(r.faceWidthMm) } : {}),
           ...(r.rec ? { frame: r.rec } : {}),
         });
-        track('scan_completed', { tool: 'face_shape', source: o.source, face_shape: top.shape });
+        track('scan_completed', { tool: 'face_shape', input_method: o.source, face_shape: top.shape });
       },
     });
   }

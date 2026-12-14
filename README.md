@@ -168,16 +168,16 @@ then delete `src/pages/ads.txt.ts`.
 4. In GA4, open **Admin → DebugView**. You should see `page_view`, then the custom events as
    you use the site:
 
-| Event                | When                        | Parameters                                                                                  |
-| -------------------- | --------------------------- | ------------------------------------------------------------------------------------------- |
-| `consent_choice`     | Banner button clicked       | `choice`                                                                                    |
-| `scan_started`       | Camera or photo scan starts | `tool`, `source`                                                                            |
-| `scan_completed`     | Scan finished               | `tool`, `source`, `face_shape`, `pd_bucket` (3 mm band), `frame_size`, `mode`, `confidence` |
-| `tool_used`          | Non-camera tool used        | `tool` (`size_calculator`, `pd_ruler_print`, `pd_ruler_screen`) and flags                   |
-| `fit_profile_copied` | Fit Profile copied          | `has_pd`, `has_shape`                                                                       |
-| `frames_filter_used` | Finder filter changed       | `fit`, `tolerance`, `face_shape`, `frame_shape`, `store`, `results`                         |
-| `affiliate_click`    | Store link clicked          | `store`, `frame_id`, `page`                                                                 |
-| `embed_code_copied`  | Chart embed code copied     | `asset`                                                                                     |
+| Event                | When                        | Parameters                                                                                                                                                                          |
+| -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `consent_choice`     | Banner button clicked       | `choice`                                                                                                                                                                            |
+| `scan_started`       | Camera or photo scan starts | `tool`, `source`                                                                                                                                                                    |
+| `scan_completed`     | Scan finished               | `tool`, `input_method` (camera, photo, iris, card; never `source`, which GA reads as the traffic source), `face_shape`, `pd_bucket` (3 mm band), `frame_size`, `mode`, `confidence` |
+| `tool_used`          | Non-camera tool used        | `tool` (`size_calculator`, `pd_ruler_print`, `pd_ruler_screen`) and flags                                                                                                           |
+| `fit_profile_copied` | Fit Profile copied          | `has_pd`, `has_shape`                                                                                                                                                               |
+| `frames_filter_used` | Finder filter changed       | `fit`, `tolerance`, `face_shape`, `frame_shape`, `store`, `results`                                                                                                                 |
+| `affiliate_click`    | Store link clicked          | `store`, `frame_id`, `page`                                                                                                                                                         |
+| `embed_code_copied`  | Chart embed code copied     | `asset`                                                                                                                                                                             |
 
 5. In GA4, go to **Admin → Custom definitions** and register `face_shape`, `pd_bucket`, `tool`,
    `store`, `frame_id` and `page` as event-scoped dimensions. Mark `scan_completed` and

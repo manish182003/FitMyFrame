@@ -21,6 +21,8 @@ export type EventName =
 
 type Params = Record<string, string | number | boolean | undefined>;
 
+const RESERVED = new Set(['source', 'medium', 'campaign', 'term', 'content', 'campaign_id']);
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -31,7 +33,9 @@ declare global {
 export function track(name: EventName, params: Params = {}): void {
   if (typeof window === 'undefined') return;
   const clean: Params = {};
-  for (const [k, v] of Object.entries(params)) if (v !== undefined) clean[k] = v;
+  for (const [k, v] of Object.entries(params))
+    // GA reads these keys as the session's traffic source and would overwrite e.g. "chatgpt.com".
+    if (v !== undefined) clean[RESERVED.has(k) ? `${k}_value` : k] = v;
   if (typeof window.gtag === 'function') window.gtag('event', name, { ...clean, transport_type: 'beacon' });
   if (import.meta.env.DEV) console.debug('[analytics]', name, clean);
 }

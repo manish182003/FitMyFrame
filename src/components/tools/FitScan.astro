@@ -101,7 +101,7 @@ const t = useT(lang);
           ?.setAttribute('href', `${lhref('/try-on/')}?shape=${top.shape}`);
         track('scan_completed', {
           tool: 'fit_scan',
-          source: o.source,
+          input_method: o.source,
           face_shape: top.shape,
           pd_bucket: r.pd ? pdBucket(r.pd.pd) : undefined,
           frame_size: r.rec?.size,
