@@ -1,3 +1,5 @@
+import type { FrameStyle } from '../data/shapeAdvice';
+
 /**
  * Amazon Associates (US). Text links only: Amazon's Operating Agreement does not allow its
  * product images or prices on our site unless Amazon serves them (SiteStripe/Creators API),
@@ -59,34 +61,102 @@ export const amazonSearchUrl = (query: string): string =>
   `${amazon.host}/s?k=${encodeURIComponent(query).replace(/%20/g, '+')}&tag=${amazon.tag}`;
 
 /**
- * Specific Amazon products picked by the owner (SiteStripe links, 2026-12-06). Names are taken
- * from the words in Amazon's own product URL and shortened; they are not reviews. No images or
- * prices: Amazon only allows those when Amazon serves them (Creators API, after qualifying sales).
- * `style` only picks the drawing on the card, which is labeled as an illustration.
- * `lens` is set only when the listing itself states it.
+ * Specific Amazon products picked by the owner (SiteStripe links, 2026-12-06 and 2026-12-25).
+ * Names are taken from the words in Amazon's own product URL and shortened; they are not
+ * reviews. No images or prices: Amazon only allows those when Amazon serves them (Creators API,
+ * after qualifying sales). `style` only picks the drawing on the card, which is labeled as an
+ * illustration. `lens` is set only when the listing itself states it.
  */
-export type AmazonProductKind = 'reading' | 'blue-light' | 'sun-reader' | 'designer' | 'protective';
+export type AmazonProductKind =
+  'designer' | 'sunglasses' | 'reading' | 'blue-light' | 'sun-reader' | 'protective';
 
 export interface AmazonProduct {
   asin: string;
   name: string;
   brand: string;
   kind: AmazonProductKind;
-  style: 'rectangle' | 'rimless' | 'aviator';
+  style: FrameStyle;
   lens?: number;
   /** Shown under scan results (first 3). */
   featured?: boolean;
 }
 
 export const AMAZON_PRODUCT_KIND_LABELS: Record<AmazonProductKind, string> = {
+  designer: 'Designer frame',
+  sunglasses: 'Sunglasses',
   reading: 'Reading glasses',
   'blue-light': 'Blue light / computer',
   'sun-reader': 'Reading sunglasses',
-  designer: 'Designer frame',
   protective: 'Protective glasses',
 };
 
 export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
+  // Owner picks, 2026-12-25 (listed first, in the owner's order).
+  {
+    asin: 'B01BNLW2Q4',
+    featured: true,
+    brand: 'Ray-Ban',
+    name: 'Ray-Ban RX7075 eyeglasses, black on clear',
+    kind: 'designer',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B0CNQ555M4',
+    brand: 'Ray-Ban',
+    name: 'Ray-Ban RB4165 Justin classic sunglasses',
+    kind: 'sunglasses',
+    style: 'wayfarer',
+  },
+  {
+    asin: 'B07DS8668R',
+    brand: 'Pro Acme',
+    name: 'Pro Acme classic aviator sunglasses',
+    kind: 'sunglasses',
+    style: 'aviator',
+  },
+  {
+    asin: 'B0CNQ61S3L',
+    brand: 'Ray-Ban',
+    name: 'Ray-Ban RB3663 square sunglasses',
+    kind: 'sunglasses',
+    style: 'square',
+  },
+  {
+    asin: 'B0BYCSC2J4',
+    brand: 'Versace',
+    name: 'Versace sunglasses, gold frame',
+    kind: 'sunglasses',
+    style: 'aviator',
+  },
+  {
+    asin: 'B0DKZLD5DJ',
+    brand: 'Versace',
+    name: 'Versace VE1274 eyeglasses, gold',
+    kind: 'designer',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B09QKTZJT4',
+    brand: 'Versace',
+    name: 'Versace geometric sunglasses',
+    kind: 'sunglasses',
+    style: 'geometric',
+  },
+  {
+    asin: 'B09D3SL8Y1',
+    brand: 'Versace',
+    name: 'Versace VE1274 eyeglasses, matte',
+    kind: 'designer',
+    style: 'rectangle',
+  },
+  {
+    asin: 'B017AFV916',
+    brand: 'Versace',
+    name: 'Versace VE2166 sunglasses, gold',
+    kind: 'sunglasses',
+    style: 'square',
+  },
+  // Earlier picks (2026-12-06) that people clicked or that fill a gap.
   {
     asin: 'B0047H2DP2',
     featured: true,
@@ -97,21 +167,6 @@ export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
     lens: 53,
   },
   {
-    asin: 'B08GQCXT6J',
-    featured: true,
-    brand: 'FEIVSN',
-    name: 'FEIVSN rimless lightweight eyeglasses',
-    kind: 'reading',
-    style: 'rimless',
-  },
-  {
-    asin: 'B08TLRM5BV',
-    brand: 'SIGVAN',
-    name: 'SIGVAN blue light blocking reading glasses, multicolour',
-    kind: 'blue-light',
-    style: 'rectangle',
-  },
-  {
     asin: 'B09CT58CSP',
     featured: true,
     brand: 'SIGVAN',
@@ -120,25 +175,11 @@ export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
     style: 'rectangle',
   },
   {
-    asin: 'B0DYXXKPWS',
-    brand: 'YMRFW',
-    name: 'YMRFW blue light blocking computer glasses',
-    kind: 'blue-light',
-    style: 'rectangle',
-  },
-  {
-    asin: 'B0C1VFZ2BZ',
-    brand: 'Kerecsen',
-    name: 'Kerecsen blue light blocking computer glasses',
-    kind: 'blue-light',
-    style: 'rectangle',
-  },
-  {
-    asin: 'B0B5K7R2TD',
-    brand: 'Kerecsen',
-    name: 'Kerecsen fashion reading glasses',
+    asin: 'B08GQCXT6J',
+    brand: 'FEIVSN',
+    name: 'FEIVSN rimless lightweight eyeglasses',
     kind: 'reading',
-    style: 'rectangle',
+    style: 'rimless',
   },
   {
     asin: 'B0FQNPYKB5',
@@ -152,13 +193,6 @@ export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
     brand: 'Readers',
     name: 'Spring-hinge blue light blocking readers',
     kind: 'blue-light',
-    style: 'rectangle',
-  },
-  {
-    asin: 'B0CMDB38HG',
-    brand: 'Yexiya',
-    name: 'Yexiya lightweight glasses with adjustable diopters',
-    kind: 'reading',
     style: 'rectangle',
   },
   {
