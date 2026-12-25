@@ -90,6 +90,22 @@ Never write passwords or tokens here.
 | Impact  | GlassesUSA    | 2026-12-06   | **Declined** 2026-12-07 (email: "did not meet the application criteria and was auto-rejected"). Same as Zenni: new site, no traffic. Re-apply once Search Console shows steady clicks. Impact verification tag stays (`site.verification.impact`) | app.impact.com |
 | Impact  | Zenni Optical | 2026-12-06   | **Declined** within seconds (automatic, no reason given). Likely new site / no traffic or non-US publisher. Re-apply once the site has traffic                                                                                                    | app.impact.com |
 | CJ      | EyeBuyDirect  | 2026-12-06   | **In review** (submitted on account activation). CJ account active: W-8BEN and payment done by owner; org name FitMyFrames; network profile and website property 101951929 (Content/Blog primary, Product Comparison)                             | members.cj.com |
+| Awin    | (account)     | 2026-12-25   | **Sign-up started**: step 1 filled (company FitMyFrames, tax residency India, name). Owner to add email, password, reCAPTCHA, terms and the refundable deposit. Then join SmartBuyGlasses, Vint & York, Warby Parker, Zeelool                     | ui.awin.com    |
+
+### Re-application text (2026-12-25)
+
+Use this for Awin's "Promotional Space" description, and when re-applying on Impact or CJ.
+The numbers come from GA4 and Amazon Associates for 2026-12-06 to 2026-12-25. Update them before reuse.
+
+> FitMyFrames (fitmyframes.com) is a free glasses-fit website for US shoppers. Its browser tools
+> estimate face shape, pupillary distance and frame size from the camera (nothing is uploaded),
+> and a real-size virtual try-on shows frames at the right scale. Guides cover each face shape,
+> frame sizes and reading a prescription, in English and Spanish. The site launched on
+> 2026-12-06. In its first three weeks it had about 300 visitors (most from ChatGPT answers,
+> then Google and Bing), and 90+ people finished a face scan. Our Amazon Associates links
+> got 33 clicks and 6 orders, an 18% conversion rate. We place links in content and in a
+> "frames in your size" finder after a scan, with a clear affiliate disclosure. No paid search,
+> no brand bidding, no coupons or cashback, no email.
 
 ### Zenni Optical offer terms (read on Impact, 2026-12-06)
 
