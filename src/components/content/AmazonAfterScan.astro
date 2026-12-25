@@ -1,0 +1,80 @@
+---
+/**
+ * A few Amazon picks under scan results (English only; links go to amazon.com). Same rules as
+ * AmazonFrames: product names and our own drawings, no Amazon photos or prices, disclosure next
+ * to the links. The size hint is filled in by the scan script from the visitor's result.
+ */
+import FrameArt from './FrameArt.astro';
+import { AMAZON_PRODUCTS, AMAZON_PRODUCT_KIND_LABELS, amazon, amazonProductUrl } from '../../config/amazon';
+import { getLang } from '../../i18n';
+
+interface Props {
+  /** Analytics label for where the click came from. */
+  from: string;
+}
+const { from } = Astro.props;
+const picks = AMAZON_PRODUCTS.filter((p) => p.featured).slice(0, 3);
+const show = amazon.enabled && picks.length > 0 && getLang(Astro) === 'en';
+---
+
+{show && (
+  <section class="mt-10 border-t border-hairline pt-8" aria-labelledby={`amz-after-${from}`}>
+    <p class="eyebrow">Shop</p>
+    <h3 id={`amz-after-${from}`} class="mt-1 text-heading-md text-ink">
+      Ready-made glasses on Amazon
+    </h3>
+    <p class="mt-1 text-sm text-body">
+      Readers and blue-light glasses you can order today. Compare the size on each Amazon page with yours.
+      <span data-amz-size-hint></span>
+    </p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+      {picks.map((p) => (
+        <li class="flex flex-col overflow-hidden rounded-md border border-hairline bg-elevated">
+          <div class="relative grid aspect-[5/2] place-items-center bg-soft px-6">
+            <FrameArt
+              style={p.style}
+              class="h-10 w-full text-ink"
+              title={`Drawing of ${p.style} frames (not a product photo)`}
+            />
+            <span class="absolute right-2 bottom-1 text-[10px] text-mute">Illustration</span>
+          </div>
+          <div class="flex flex-1 flex-col p-3">
+            <p class="text-[11px] font-medium tracking-wide text-mute uppercase">
+              {AMAZON_PRODUCT_KIND_LABELS[p.kind]}
+            </p>
+            <p class="mt-1 text-sm font-medium text-ink">{p.name}</p>
+            <div class="mt-auto pt-3">
+              <a
+                href={amazonProductUrl(p.asin)}
+                rel="sponsored nofollow noopener"
+                target="_blank"
+                data-affiliate-link
+                data-store="amazon"
+                data-frame-id={`amazon-${p.asin}`}
+                data-from={from}
+                class="inline-flex h-9 w-full items-center justify-center rounded-pill bg-primary px-3 text-sm font-medium text-on-primary hover:opacity-90"
+              >
+                See it on Amazon
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3 text-xs text-mute">
+      {amazon.disclosure} We have not tested these.{' '}
+      <a href="/frames/#amazon-frames" class="underline underline-offset-4">
+        See all Amazon picks
+      </a>{' '}
+      ·{' '}
+      <a href="/affiliate-disclosure/" class="underline underline-offset-4">
+        How we earn money
+      </a>
+    </p>
+  </section>
+)}
+
+<script>
+  import '../../scripts/affiliateClicks';
+</script>

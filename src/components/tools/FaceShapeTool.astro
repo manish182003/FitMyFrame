@@ -1,6 +1,7 @@
 ---
 /** Face shape detector – camera or photo (processed locally). */
 import CameraView from './CameraView.astro';
+import AmazonAfterScan from '../content/AmazonAfterScan.astro';
 import { getLang, useT } from '../../i18n';
 import { localizeHref } from '../../i18n/routes';
 const lang = getLang(Astro);
@@ -8,7 +9,10 @@ const t = useT(lang);
 ---
 
 <CameraView id="face-shape-tool" title={t('fst.title')} allowUpload>
-  <div slot="results" data-fst-results></div>
+  <div slot="results">
+    <div data-fst-results></div>
+    <AmazonAfterScan from="face_shape_results" />
+  </div>
   <a
     slot="results-actions"
     href={localizeHref('/try-on/', lang)}

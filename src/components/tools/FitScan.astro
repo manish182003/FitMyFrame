@@ -2,6 +2,7 @@
 /** Home page: one camera session → face shape + PD + face width → Fit Profile. */
 import CameraView from './CameraView.astro';
 import FitProfileCard from './FitProfileCard.astro';
+import AmazonAfterScan from '../content/AmazonAfterScan.astro';
 import { getLang, useT } from '../../i18n';
 import { localizeHref } from '../../i18n/routes';
 const lang = getLang(Astro);
@@ -15,6 +16,7 @@ const t = useT(lang);
       <div class="mt-8">
         <FitProfileCard heading={t('fs.saved')} />
       </div>
+      <AmazonAfterScan from="fit_scan_results" />
     </div>
     <a
       slot="results-actions"
@@ -70,6 +72,11 @@ const t = useT(lang);
             `<div class="mt-10 border-t border-hairline pt-8"><p class="eyebrow">${t('c.yourFrameSize')}</p><p class="mt-2 text-sm text-body">${r.pd ? t('c.fromWidthPd', { w: Math.round(r.faceWidthMm!), pd: r.pd.pd }) : t('c.fromWidth', { w: Math.round(r.faceWidthMm!) })} ${t('c.compareArm')}</p><div class="mt-4">${frameRecHtml(r.rec)}</div></div>`,
           );
         out.innerHTML = parts.join('');
+        const hint = root.querySelector<HTMLElement>('[data-amz-size-hint]');
+        if (hint)
+          hint.textContent = r.rec
+            ? `Look for a lens width of ${r.rec.lens.min}–${r.rec.lens.max} mm and a bridge of ${r.rec.bridge.min}–${r.rec.bridge.max} mm.`
+            : '';
         const top = r.scores[0]!;
         const second = r.scores[1]!;
         saveFitProfile({

@@ -74,6 +74,8 @@ export interface AmazonProduct {
   kind: AmazonProductKind;
   style: 'rectangle' | 'rimless' | 'aviator';
   lens?: number;
+  /** Shown under scan results (first 3). */
+  featured?: boolean;
 }
 
 export const AMAZON_PRODUCT_KIND_LABELS: Record<AmazonProductKind, string> = {
@@ -87,6 +89,7 @@ export const AMAZON_PRODUCT_KIND_LABELS: Record<AmazonProductKind, string> = {
 export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
   {
     asin: 'B0047H2DP2',
+    featured: true,
     brand: 'Versace',
     name: 'Versace VE1175B eyeglasses, gold',
     kind: 'designer',
@@ -95,6 +98,7 @@ export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
   },
   {
     asin: 'B08GQCXT6J',
+    featured: true,
     brand: 'FEIVSN',
     name: 'FEIVSN rimless lightweight eyeglasses',
     kind: 'reading',
@@ -109,6 +113,7 @@ export const AMAZON_PRODUCTS: readonly AmazonProduct[] = [
   },
   {
     asin: 'B09CT58CSP',
+    featured: true,
     brand: 'SIGVAN',
     name: 'SIGVAN blue light blocking reading glasses, tortoiseshell',
     kind: 'blue-light',
